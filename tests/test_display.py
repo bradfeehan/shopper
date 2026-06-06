@@ -10,6 +10,7 @@ from shop.display import (
     price_bar_fill_count,
     stock_visual,
     unit_price_bar,
+    unit_price_bounds,
 )
 from shop.models import Observation
 from shop.offers import BuyOnceOffer, SubscriptionOffer
@@ -154,6 +155,26 @@ def test_price_bar_fill_count(
     assert (
         price_bar_fill_count(price, min_price, max_price, width=width) == expected
     )
+
+
+def test_summary_bar_uses_full_section_range() -> None:
+    """Top-N summary bars must match full-table scale, not rescale to the subset."""
+    full = [
+        DisplayRow(_obs(unit_price=18.98, pack_size=3, pack_unit="kg"), rank=1),
+        DisplayRow(_obs(unit_price=22.33, pack_size=3, pack_unit="kg"), rank=2),
+        DisplayRow(_obs(unit_price=25.70, pack_size=3, pack_unit="kg"), rank=3),
+        DisplayRow(_obs(unit_price=38.66, pack_size=1.5, pack_unit="kg"), rank=13),
+    ]
+    top3 = full[:3]
+    section_range = unit_price_bounds(full)
+    assert section_range is not None
+    top3_only_range = unit_price_bounds(top3)
+    assert top3_only_range is not None
+
+    full_fill = price_bar_fill_count(25.70, *section_range, width=8)
+    top3_fill = price_bar_fill_count(25.70, *top3_only_range, width=8)
+    assert full_fill < top3_fill
+    assert full_fill == 3
 
 
 @pytest.mark.parametrize(

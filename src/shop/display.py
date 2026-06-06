@@ -86,6 +86,18 @@ def price_bar_fill_count(
     return max(0, min(width, round(ratio * width)))
 
 
+def unit_price_bounds(rows: list[DisplayRow]) -> tuple[float, float] | None:
+    """Min/max shelf unit price across rows, or None when no priced rows."""
+    unit_prices = [
+        unit_price
+        for row in rows
+        if (unit_price := row.shelf_unit_price) is not None
+    ]
+    if not unit_prices:
+        return None
+    return min(unit_prices), max(unit_prices)
+
+
 def unit_price_bar(
     unit_price: float,
     min_unit_price: float,
@@ -197,7 +209,12 @@ class DisplayRow:
         return self.best
 
 
-def deals_table(rows: list[DisplayRow], *, title: str | None = None) -> Table:
+def deals_table(
+    rows: list[DisplayRow],
+    *,
+    title: str | None = None,
+    unit_price_range: tuple[float, float] | None = None,
+) -> Table:
     """Rich table for ranked deal rows."""
     show_rank = any(r.rank is not None for r in rows)
 
@@ -214,13 +231,8 @@ def deals_table(rows: list[DisplayRow], *, title: str | None = None) -> Table:
     table.add_column("Offer")
     table.add_column("URL", style="dim", overflow="fold")
 
-    unit_prices = [
-        unit_price
-        for row in rows
-        if (unit_price := row.shelf_unit_price) is not None
-    ]
-    min_unit = min(unit_prices) if unit_prices else 0.0
-    max_unit = max(unit_prices) if unit_prices else 0.0
+    bounds = unit_price_range if unit_price_range is not None else unit_price_bounds(rows)
+    min_unit, max_unit = bounds if bounds is not None else (0.0, 0.0)
 
     for row in rows:
         row_style = "bold" if row.is_best else ""

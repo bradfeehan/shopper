@@ -8,7 +8,7 @@ from typing import Protocol
 
 from shop.config import load_products
 from shop.console import out_console
-from shop.display import DisplayRow, deals_table, render_warnings
+from shop.display import DisplayRow, deals_table, render_warnings, unit_price_bounds
 from shop.models import Observation
 from shop.offers import SubscriptionOffer
 from shop.storage import Observations
@@ -322,10 +322,16 @@ class SummaryRichFormatter:
                 )
                 out_console.print()
                 continue
+            all_rows = [_display_row(d) for d in section.deals]
             deals = section.deals[: self.max_deals]
             rows = [_display_row(d) for d in deals]
+            bar_range = unit_price_bounds(all_rows)
             out_console.print(
-                deals_table(rows, title=_section_table_title(section, max_deals=self.max_deals)),
+                deals_table(
+                    rows,
+                    title=_section_table_title(section, max_deals=self.max_deals),
+                    unit_price_range=bar_range,
+                ),
             )
             out_console.print()
 
