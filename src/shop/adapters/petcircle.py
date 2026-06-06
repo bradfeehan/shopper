@@ -10,19 +10,13 @@ from dataclasses import dataclass, replace
 from typing import Any, cast
 from urllib.parse import quote_plus, urlparse
 
-from shop.adapters.base import HttpAdapter
+from shop.adapters.base import BrowserAdapter
 from shop.adapters.registry import register
 from shop.config import Retailer
 from shop.discovery_urls import discovery_seed_url
-from shop.http import create_http_client
 from shop.models import CatalogEntry, Fetch
 from shop.offers import BuyOnceOffer, IntroOffer, Offer, SubscriptionOffer
 from shop.types import RetailerId
-
-_BROWSER_UA = (
-    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-)
 
 _LD_JSON_RE = re.compile(
     r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
@@ -256,16 +250,9 @@ def _offers(
 
 
 @register("petcircle")
-class PetcircleAdapter(HttpAdapter):
+class PetcircleAdapter(BrowserAdapter):
     def __init__(self, retailer_id: RetailerId, config: Retailer) -> None:
         super().__init__(retailer_id, config)
-        self._client.close()
-        self._client = create_http_client(
-            headers={
-                "User-Agent": _BROWSER_UA,
-                "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-            }
-        )
         self.base_url = f"https://www.{config.domain}"
 
     def _product_page_url(self, slug: str, sku: str | None = None) -> str:
@@ -316,13 +303,13 @@ class PetcircleAdapter(HttpAdapter):
 
     def fetch(self, url_or_sku: str) -> Fetch:
         parsed = _parse_url(url_or_sku, self.base_url)
-        resp = self._get(parsed.url)
-        return self._parse_product(resp.text, parsed)
+        html = self.fetch_html(parsed.url)
+        return self._parse_product(html, parsed)
 
     def iter_variants(self, url: str) -> Iterator[CatalogEntry]:
         seed = discovery_seed_url(url, self.retailer_id)
-        resp = self._get(seed)
-        product_group = _product_group(resp.text)
+        html = self.fetch_html(seed)
+        product_group = _product_group(html)
         variants_raw = product_group.get("hasVariant", [])
         variants = variants_raw if isinstance(variants_raw, list) else []
         for variant in variants:
@@ -352,8 +339,8 @@ class PetcircleAdapter(HttpAdapter):
 
     def search(self, query: str) -> list[Fetch]:
         url = f"{self.base_url}/search?searchTerm={quote_plus(query)}"
-        resp = self._get(url)
-        decoded = _decode_rsc(resp.text)
+        html = self.fetch_html(url)
+        decoded = _decode_rsc(html)
         seen: set[str] = set()
         results: list[Fetch] = []
         for match in _SEARCH_URL_RE.finditer(decoded):

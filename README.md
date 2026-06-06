@@ -42,7 +42,7 @@ Re-record after site changes (`once` only creates *missing* cassettes; use `rewr
 uv run pytest tests/test_adapter_fetch.py --record-mode=rewrite
 ```
 
-**Playwright tier (started):** shared `BrowserAdapter` in `adapters/base.py` — persistent `data/browser-profile/`, route blocking, `fetch_html()` for retailer subclasses (PC, BP, SD still need bespoke parsers).
+**Browser tier (started):** shared `BrowserAdapter` in `adapters/base.py` — persistent `data/browser-profile/`, route blocking, `fetch_html()` for retailer subclasses. Live today: Pet Stock, Budget Pet Products, Pet Circle. SD still needs a browser parser.
 
 Not yet implemented: shipping optimizer, markdown report file, retailer Playwright adapters, search/match, AGENTS.md skill.
 
