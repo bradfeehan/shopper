@@ -115,7 +115,7 @@ def test_process_failure_saves_error_result_and_cache_log(tmp_path, monkeypatch)
 
     assert not result.ok
     assert result.observation is None
-    assert result.error == ListingError(kind="RuntimeError", message="fetch failed")
+    assert result.error == ListingError(kind="RuntimeError", message="RuntimeError: fetch failed")
     assert result.cache == f"cache/{listing.ref}.log"
 
     saved = load_result(run.run_id, listing.ref)

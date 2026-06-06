@@ -14,6 +14,7 @@ from tenacity import retry, stop_after_attempt, wait_exponential
 from shop.browser_async import AsyncLoop
 from shop.config import Retailer, project_root
 from shop.http import create_http_client
+from shop.http_errors import request_error_summary
 from shop.models import Fetch
 from shop.nodriver_compat import import_nodriver
 from shop.parsers.embeds import (
@@ -101,8 +102,24 @@ class HttpAdapter:
         self.config = config
         self._client = create_http_client()
 
-    @retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=1, min=1, max=8))
     def _get(self, url: str) -> httpx.Response:
+        try:
+            return self._get_with_retry(url)
+        except Exception as exc:
+            logger.exception(
+                "HTTP GET failed for %s (%s): %s",
+                url,
+                self.retailer_id,
+                request_error_summary(exc),
+            )
+            raise
+
+    @retry(
+        stop=stop_after_attempt(3),
+        wait=wait_exponential(multiplier=1, min=1, max=8),
+        reraise=True,
+    )
+    def _get_with_retry(self, url: str) -> httpx.Response:
         logger.debug("HTTP GET %s (%s)", url, self.retailer_id)
         resp = self._client.get(url)
         logger.debug("HTTP %s %s -> %d", resp.request.method, url, resp.status_code)
@@ -251,7 +268,6 @@ class BrowserAdapter:
         tab = await browser.get(url, new_tab=False)
         return await self._resolve_page_html(tab, url)
 
-    @retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=1, min=1, max=8))
     def fetch_html(
         self,
         url: str,
@@ -260,6 +276,23 @@ class BrowserAdapter:
     ) -> str:
         """Load ``url`` in headless Chrome via nodriver and return page HTML."""
         del wait_until  # nodriver waits for DOM events internally
+        try:
+            return self._fetch_html_with_retry(url)
+        except Exception as exc:
+            logger.exception(
+                "browser fetch failed for %s (%s): %s",
+                url,
+                self.retailer_id,
+                request_error_summary(exc),
+            )
+            raise
+
+    @retry(
+        stop=stop_after_attempt(3),
+        wait=wait_exponential(multiplier=1, min=1, max=8),
+        reraise=True,
+    )
+    def _fetch_html_with_retry(self, url: str) -> str:
         return self._async.run(self._fetch_html_async(url))
 
     def fetch(self, url_or_sku: str) -> Fetch:

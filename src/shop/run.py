@@ -7,6 +7,8 @@ import traceback
 from contextlib import suppress
 from dataclasses import dataclass, field
 
+import httpx
+
 from shop.adapters.base import RetailerAdapter
 from shop.adapters.registry import get_adapter
 from shop.config import Product, Retailer, load_products, load_retailers
@@ -18,6 +20,7 @@ from shop.storage import (
     save_result,
     update_listing_from_observation,
 )
+from shop.http_errors import request_error_root, request_error_summary
 from shop.types import RetailerId
 from shop.unit import COUNT, Pack
 
@@ -95,19 +98,24 @@ class Run:
             return result
 
         except Exception as exc:
-            logger.exception("fetch failed for %s: %s", ref, exc)
+            root = request_error_root(exc)
+            summary = request_error_summary(exc)
+            if isinstance(root, httpx.HTTPStatusError | httpx.RequestError):
+                logger.error("fetch failed for %s: %s", ref, summary)
+            else:
+                logger.exception("fetch failed for %s: %s", ref, summary)
             raw = traceback.format_exc()
             cache_rel: str | None = None
             with suppress(Exception):
                 cache_rel = save_cache(self.run_id, ref, raw, ext="log")
-            page_html = getattr(exc, "html", None)
+            page_html = getattr(root, "html", None)
             if isinstance(page_html, str) and page_html:
                 with suppress(Exception):
                     cache_rel = save_cache(self.run_id, ref, page_html, ext="html")
             result = ListingResult(
                 ref=ref,
                 ok=False,
-                error=ListingError(kind=type(exc).__name__, message=str(exc)),
+                error=ListingError(kind=type(root).__name__, message=summary),
                 cache=cache_rel,
             )
             save_result(self.run_id, result)
