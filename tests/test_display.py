@@ -3,6 +3,7 @@ from datetime import UTC, datetime
 
 from shop.display import DisplayRow
 from shop.models import Observation
+from shop.offers import BuyOnceOffer, SubscriptionOffer
 
 
 def _obs(**kwargs) -> Observation:
@@ -32,6 +33,36 @@ def _rows(*observations: Observation) -> list[DisplayRow]:
 def test_skip_placeholder_weight():
     assert DisplayRow(_obs(weight_grams=999000)).weight == ""
     assert DisplayRow(_obs(weight_grams=2030)).weight == "2.03kg"
+
+
+def test_subscription_retailer_label_and_deal_price():
+    obs = _obs(
+        ref="l_PS_litter",
+        retailer="PS",
+        price=31.99,
+        pack_size=30,
+        pack_unit="L",
+        unit_price=31.99 / 30,
+        offers=(
+            BuyOnceOffer(price=31.99),
+            SubscriptionOffer(price=28.79, cadence_weeks=2),
+            SubscriptionOffer(price=28.79, cadence_weeks=16),
+        ),
+    )
+    row = DisplayRow(
+        observation=obs,
+        rank=1,
+        marker=" *",
+        offer_kind="subscription",
+        price=28.79,
+        unit_price=28.79 / 30,
+        cadence_weeks=(2, 16),
+    )
+    line = row.format()
+
+    assert "PS sub 2-16wk" in line
+    assert "$28.79" in line
+    assert "$31.99" not in line
 
 
 def test_aligned_decimal_columns():

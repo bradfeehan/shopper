@@ -1,9 +1,10 @@
 import json
 from datetime import UTC, datetime
 
-from shop.compare import Report
+from shop.compare import Report, expand_deals
 from shop.config import Product
 from shop.models import ListingResult, Observation
+from shop.offers import BuyOnceOffer, SubscriptionOffer
 from shop.storage import save_result
 
 
@@ -27,17 +28,111 @@ def _obs(**kwargs) -> Observation:
     return Observation(**defaults)
 
 
+def _deal(
+    rank: int,
+    obs: Observation,
+    *,
+    best: bool = False,
+    offer_kind: str = "once",
+    price: float | None = None,
+    unit_price: float | None = None,
+    cadence_weeks: tuple[int, int] | None = None,
+) -> Report.DealRow:
+    return Report.DealRow(
+        rank=rank,
+        observation=obs,
+        offer_kind=offer_kind,
+        price=price if price is not None else obs.price,
+        unit_price=unit_price if unit_price is not None else obs.unit_price,
+        cadence_weeks=cadence_weeks,
+        best=best,
+    )
+
+
+def _ps_litter_obs() -> Observation:
+    subs = tuple(
+        SubscriptionOffer(price=28.79, cadence_weeks=w, name=f"Delivery every {w} Weeks")
+        for w in (2, 3, 4, 5, 6, 7, 8, 12, 16)
+    )
+    return _obs(
+        ref="l_PS_litter",
+        retailer="PS",
+        url="https://www.petstock.com.au/products/litter",
+        title="Breeder's Choice 30L",
+        canonical_id="litter-test",
+        category="litter",
+        price=31.99,
+        pack_size=30,
+        pack_unit="L",
+        unit_price=31.99 / 30,
+        offers=(BuyOnceOffer(price=31.99), *subs),
+    )
+
+
 def test_section_warnings_single_option():
     obs = _obs()
     section = Report.Section(
         product_id="dry-test",
         name="Test",
         category="dry",
-        deals=[Report.DealRow(1, obs, True)],
+        deals=[_deal(1, obs, best=True)],
     )
     warnings = section.warnings
     assert any("only 1 pack option" in w.message for w in warnings)
     assert str(warnings[0]) == f"{warnings[0].product_id}: {warnings[0].message}"
+
+
+def test_expand_deals_collapses_subscription_cadences():
+    deals = expand_deals(_ps_litter_obs())
+    assert len(deals) == 2
+    assert deals[0].offer_kind == "once"
+    assert deals[1].offer_kind == "subscription"
+    assert deals[1].price == 28.79
+    assert deals[1].cadence_weeks == (2, 16)
+
+
+def test_subscription_ranks_above_once(tmp_path, monkeypatch):
+    run_id = "2026-sub"
+    monkeypatch.setattr("shop.storage._RUNS_DIR", tmp_path)
+    monkeypatch.setattr(
+        "shop.compare.load_products",
+        lambda: [
+            Product(id="litter-test", name="Litter", category="litter", base_unit="L"),
+        ],
+    )
+    save_result(
+        run_id,
+        ListingResult(ref="l_PS_litter", ok=True, observation=_ps_litter_obs()),
+    )
+
+    report = Report.from_run(run_id, offers="all")
+    deals = report.sections[0].deals
+
+    assert len(deals) == 2
+    assert deals[0].offer_kind == "subscription"
+    assert deals[0].best
+    assert deals[1].offer_kind == "once"
+
+
+def test_offers_filter_once(tmp_path, monkeypatch):
+    run_id = "2026-filter"
+    monkeypatch.setattr("shop.storage._RUNS_DIR", tmp_path)
+    monkeypatch.setattr(
+        "shop.compare.load_products",
+        lambda: [
+            Product(id="litter-test", name="Litter", category="litter", base_unit="L"),
+        ],
+    )
+    save_result(
+        run_id,
+        ListingResult(ref="l_PS_litter", ok=True, observation=_ps_litter_obs()),
+    )
+
+    report = Report.from_run(run_id, offers="once")
+    deals = report.sections[0].deals
+
+    assert len(deals) == 1
+    assert deals[0].offer_kind == "once"
 
 
 def test_report_from_run(tmp_path, monkeypatch):
@@ -139,6 +234,7 @@ def test_report_format_json(tmp_path, monkeypatch):
     assert len(dry["deals"]) == 2
     assert dry["deals"][0]["rank"] == 1
     assert dry["deals"][0]["best"] is True
+    assert dry["deals"][0]["offer_kind"] == "once"
     assert dry["deals"][0]["observation"]["ref"] == "l_cheap"
     assert dry["deals"][1]["rank"] == 2
     assert dry["deals"][1]["best"] is False

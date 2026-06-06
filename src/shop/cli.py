@@ -28,9 +28,16 @@ from shop.storage import (
     save_outcome,
     update_latest_symlink,
 )
-from shop.types import RetailerId, RunStatus
+from shop.types import OfferFilter, RetailerId, RunStatus
 
 app = typer.Typer(no_args_is_help=True, help="Pet supplies value comparator")
+
+_OFFERS_OPTION = typer.Option(
+    "all",
+    "--offers",
+    help="Filter deal rows: all, once, subscription",
+)
+
 run_app = typer.Typer(help="Kickstarter pipeline: fetch all, write files, report")
 app.add_typer(run_app, name="run")
 
@@ -91,7 +98,11 @@ def run_status(
             typer.echo(f"Failed: {' '.join(outcome.failed_refs)}")
 
 
-def execute_run(resume: str | None = None) -> int:
+def execute_run(
+    resume: str | None = None,
+    *,
+    offers: OfferFilter = "all",
+) -> int:
     """Fetch all configured listings, write outcome, print comparison."""
     ensure_data_dirs()
     listings = Run.bootstrap_listings()
@@ -141,7 +152,7 @@ def execute_run(resume: str | None = None) -> int:
 
     run.close_adapters()
 
-    report = Report.from_run(run_id)
+    report = Report.from_run(run_id, offers=offers)
 
     outcome = Outcome(
         run_id=run_id,
@@ -172,11 +183,12 @@ def execute_run(resume: str | None = None) -> int:
 def run_main(
     ctx: typer.Context,
     resume: str | None = typer.Option(None, "--resume", help="Resume run id (default: latest)"),
+    offers: OfferFilter = _OFFERS_OPTION,
 ) -> None:
     """Full pipeline: fetch all configured listings, write outcome."""
     if ctx.invoked_subcommand is not None:
         return
-    raise typer.Exit(execute_run(resume))
+    raise typer.Exit(execute_run(resume, offers=offers))
 
 
 @app.command("results")
@@ -274,13 +286,14 @@ def run_discover(
 @app.command("compare")
 def run_compare(
     json_out: bool = typer.Option(False, "--json"),
+    offers: OfferFilter = _OFFERS_OPTION,
 ) -> None:
     """Rank pack options per product from latest run (* = best in-stock deal)."""
     run_id = latest_run_id()
     if not run_id:
         console.print("No runs yet. Try: shop run")
         raise typer.Exit(2)
-    report = Report.from_run(run_id)
+    report = Report.from_run(run_id, offers=offers)
     if json_out:
         typer.echo(report.format_json())
     else:

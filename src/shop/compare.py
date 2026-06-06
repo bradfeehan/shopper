@@ -9,8 +9,67 @@ from typing import Protocol
 from shop.config import load_products
 from shop.display import DisplayRow
 from shop.models import Observation
+from shop.offers import SubscriptionOffer
 from shop.storage import Observations
-from shop.types import Category
+from shop.types import Category, OfferFilter, OfferKind
+from shop.unit import Pack
+
+_NO_UNIT_PRICE = 1e9
+
+
+def _display_row(deal: Report.DealRow) -> DisplayRow:
+    return DisplayRow(
+        observation=deal.observation,
+        rank=deal.rank,
+        marker=" *" if deal.best else "",
+        offer_kind=deal.offer_kind,
+        price=deal.price,
+        unit_price=deal.unit_price,
+        cadence_weeks=deal.cadence_weeks,
+    )
+
+
+def _deal_rank_key(deal: Report.DealRow) -> tuple[bool, float]:
+    return (not deal.observation.in_stock, deal.unit_price or _NO_UNIT_PRICE)
+
+
+def expand_deals(obs: Observation) -> list[Report.DealRow]:
+    """Turn one observation into once and collapsed subscription deal rows."""
+    deals: list[Report.DealRow] = [
+        Report.DealRow(
+            rank=0,
+            observation=obs,
+            offer_kind="once",
+            price=obs.price,
+            unit_price=obs.unit_price,
+        )
+    ]
+
+    subs = [o for o in obs.offers if isinstance(o, SubscriptionOffer)]
+    if not subs:
+        return deals
+
+    pack = Pack.from_observation(obs)
+    by_price: dict[float, list[SubscriptionOffer]] = {}
+    for sub in subs:
+        by_price.setdefault(sub.price, []).append(sub)
+
+    for price in sorted(by_price):
+        group = by_price[price]
+        weeks = [s.cadence_weeks for s in group]
+        unit_price = pack.unit_price_at(price) if pack else None
+        deals.append(
+            Report.DealRow(
+                rank=0,
+                observation=obs,
+                offer_kind="subscription",
+                price=price,
+                unit_price=unit_price,
+                cadence_weeks=(min(weeks), max(weeks)),
+            )
+        )
+
+    return deals
 
 
 @dataclass(frozen=True)
@@ -27,6 +86,10 @@ class Report:
     class DealRow:
         rank: int
         observation: Observation
+        offer_kind: OfferKind
+        price: float
+        unit_price: float | None
+        cadence_weeks: tuple[int, int] | None = None
         best: bool = False
 
     @dataclass(frozen=True)
@@ -42,7 +105,8 @@ class Report:
             if not self.deals:
                 out.append(Report.Warning(self.product_id, "no options fetched"))
                 return tuple(out)
-            if len(self.deals) == 1:
+            refs = {d.observation.ref for d in self.deals}
+            if len(refs) == 1:
                 out.append(
                     Report.Warning(
                         self.product_id,
@@ -61,16 +125,31 @@ class Report:
     sections: list[Report.Section] = field(default_factory=list)
 
     @classmethod
-    def from_run(cls, run_id: str) -> Report:
+    def from_run(cls, run_id: str, *, offers: OfferFilter = "all") -> Report:
         products = {p.id: p for p in load_products()}
         by_product = Observations.from_run(run_id).by_canonical_id()
 
         sections: list[Report.Section] = []
         for product_id, product in products.items():
-            ranked = by_product.get(product_id, Observations()).ranked()
+            candidates: list[Report.DealRow] = []
+            for obs in by_product.get(product_id, Observations()).items:
+                candidates.extend(expand_deals(obs))
+
+            if offers != "all":
+                candidates = [d for d in candidates if d.offer_kind == offers]
+
+            ranked = sorted(candidates, key=_deal_rank_key)
             deals = [
-                Report.DealRow(rank=i, observation=obs, best=i == 1 and obs.in_stock)
-                for i, obs in enumerate(ranked, 1)
+                Report.DealRow(
+                    rank=i,
+                    observation=d.observation,
+                    offer_kind=d.offer_kind,
+                    price=d.price,
+                    unit_price=d.unit_price,
+                    cadence_weeks=d.cadence_weeks,
+                    best=i == 1 and d.observation.in_stock,
+                )
+                for i, d in enumerate(ranked, 1)
             ]
             sections.append(
                 Report.Section(
@@ -103,6 +182,12 @@ class Report:
                         {
                             "rank": d.rank,
                             "best": d.best,
+                            "offer_kind": d.offer_kind,
+                            "price": d.price,
+                            "unit_price": d.unit_price,
+                            "cadence_weeks": list(d.cadence_weeks)
+                            if d.cadence_weeks
+                            else None,
                             "observation": d.observation.model_dump(mode="json"),
                         }
                         for d in s.deals
@@ -133,10 +218,7 @@ class TextFormatter:
                 lines.append("  (no successful fetches)")
                 lines.append("")
                 continue
-            rows = [
-                DisplayRow(d.observation, rank=d.rank, marker=" *" if d.best else "")
-                for d in section.deals
-            ]
+            rows = [_display_row(d) for d in section.deals]
             widths = DisplayRow.Widths.for_rows(rows)
             lines.extend(row.format(widths) for row in rows)
             lines.append("")

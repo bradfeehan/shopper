@@ -1,4 +1,4 @@
-"""Purchase offers — discriminated buy-once vs subscription variants."""
+"""Purchase offers — discriminated once vs subscription variants."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ SellingPlan = dict[str, object]
 
 
 class BuyOnceOffer(BaseModel):
-    kind: Literal["buy_once"] = "buy_once"
+    kind: Literal["once"] = "once"
     price: float
 
     @classmethod
@@ -36,7 +36,7 @@ class SubscriptionOffer(BaseModel):
     @classmethod
     def from_selling_plan(
         cls,
-        buy_once_price: float,
+        once_price: float,
         plan: SellingPlan,
     ) -> SubscriptionOffer | None:
         name = str(plan.get("name") or "")
@@ -45,7 +45,7 @@ class SubscriptionOffer(BaseModel):
             return None
         raw_pct = plan.get("adjustmentPercentage")
         pct = float(raw_pct) if isinstance(raw_pct, (int, float)) else 0.0
-        price = round(buy_once_price * (1 - pct / 100), 2)
+        price = round(once_price * (1 - pct / 100), 2)
         return cls(
             price=price,
             cadence_weeks=weeks,
@@ -56,13 +56,13 @@ class SubscriptionOffer(BaseModel):
     @classmethod
     def from_selling_plans(
         cls,
-        buy_once_price: float,
+        once_price: float,
         selling_plans: list[SellingPlan],
     ) -> tuple[SubscriptionOffer, ...]:
         return tuple(
             offer
             for plan in selling_plans
-            if (offer := cls.from_selling_plan(buy_once_price, plan)) is not None
+            if (offer := cls.from_selling_plan(once_price, plan)) is not None
         )
 
 

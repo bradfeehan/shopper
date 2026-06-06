@@ -8,7 +8,7 @@ from shop.offers import BuyOnceOffer, Offer, SubscriptionOffer, default_offers
 
 def test_discriminated_union_round_trip():
     adapter = TypeAdapter(Offer)
-    buy = adapter.validate_python({"kind": "buy_once", "price": 31.99})
+    buy = adapter.validate_python({"kind": "once", "price": 31.99})
     sub = adapter.validate_python(
         {
             "kind": "subscription",
@@ -21,7 +21,7 @@ def test_discriminated_union_round_trip():
     assert isinstance(buy, BuyOnceOffer)
     assert isinstance(sub, SubscriptionOffer)
     assert sub.cadence_weeks == 4
-    assert json.loads(adapter.dump_json(buy)) == {"kind": "buy_once", "price": 31.99}
+    assert json.loads(adapter.dump_json(buy)) == {"kind": "once", "price": 31.99}
 
 
 @pytest.mark.parametrize(
@@ -57,7 +57,7 @@ def test_subscription_offers_from_selling_plans():
     assert subs[1].cadence_weeks == 12
 
 
-def test_default_offers_is_buy_once_only():
+def test_default_offers_is_once_only():
     offers = default_offers(10.0)
     assert len(offers) == 1
     assert offers[0] == BuyOnceOffer.from_price(10.0)
