@@ -3,9 +3,15 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import lru_cache
+from pathlib import Path
+
+import yaml
 
 from shop.config import Retailer, ShippingPolicy
 from shop.types import BaseUnit
+
+_CASSETTES = Path(__file__).parent.parent / "cassettes" / "test_adapter_fetch"
 
 PC_RETAILER = Retailer(
     name="Pet Circle",
@@ -69,3 +75,16 @@ PC_LISTING_CASES: tuple[PcListingCase, ...] = (
         3,
     ),
 )
+
+
+@lru_cache(maxsize=None)
+def pc_page_html(slug: str) -> str:
+    """Product page HTML replayed from VCR cassettes (browser adapter, no live Chrome in tests)."""
+    cassette = _CASSETTES / f"test_pc_fetch_listing[{slug}].yaml"
+    data = yaml.safe_load(cassette.read_text())
+    body = data["interactions"][0]["response"]["body"]
+    html = body.get("string")
+    if not isinstance(html, str):
+        msg = f"No HTML body in cassette for {slug}"
+        raise ValueError(msg)
+    return html

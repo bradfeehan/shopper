@@ -18,7 +18,7 @@ from fixtures.hb import (
     load_hb_product_json,
 )
 from fixtures.pb import PB_LISTING_CASES, PB_RETAILER, PbListingCase, pb_product_html
-from fixtures.pc import PC_LISTING_CASES, PC_RETAILER, PcListingCase
+from fixtures.pc import PC_LISTING_CASES, PC_RETAILER, PcListingCase, pc_page_html
 from fixtures.po import PO_LISTING_CASES, PO_RETAILER, PoListingCase
 from fixtures.ps import (
     PS_LISTING_CASES,
@@ -45,6 +45,7 @@ __all__ = [
     "PC_LISTING_CASES",
     "PC_RETAILER",
     "PcListingCase",
+    "pc_page_html",
     "PO_LISTING_CASES",
     "PO_RETAILER",
     "PoListingCase",

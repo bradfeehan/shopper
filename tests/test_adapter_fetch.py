@@ -13,6 +13,7 @@ from adapter_fixtures import (
     HB_RETAILER,
     PC_LISTING_CASES,
     PC_RETAILER,
+    pc_page_html,
     PO_LISTING_CASES,
     PO_RETAILER,
     PS_LISTING_CASES,
@@ -155,9 +156,13 @@ def test_ps_fetch_listing(
     assert len(fetch.offers) == 1 + case.selling_plan_count
 
 
-@pytest.mark.vcr
 @pytest.mark.parametrize("case", PC_LISTING_CASES, ids=lambda c: c.slug)
-def test_pc_fetch_listing(pc_adapter: PetcircleAdapter, case: PcListingCase) -> None:
+def test_pc_fetch_listing(
+    pc_adapter: PetcircleAdapter,
+    case: PcListingCase,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(pc_adapter, "fetch_html", lambda _url: pc_page_html(case.slug))
     fetch = pc_adapter.fetch(case.url)
 
     assert fetch.price == case.price
