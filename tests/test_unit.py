@@ -88,3 +88,16 @@ def test_parse(
 def test_unit_price_at():
     pack = Pack(2.0, COUNT)
     assert pack.unit_price_at(109.99) == 54.995
+
+
+@pytest.mark.parametrize(
+    ("pack", "price", "expected"),
+    [
+        (Pack(1, COUNT), 2.55, "$2.55/ea"),
+        (Pack(12, COUNT), 2.33, "$2.33/ea"),
+        (Pack(30, LITRE), 1.07, "$1.07/L"),
+        (Pack(3, KG), 18.98, "$18.98/kg"),
+    ],
+)
+def test_format_unit_price(pack: Pack, price: float, expected: str) -> None:
+    assert pack.format_unit_price(price) == expected

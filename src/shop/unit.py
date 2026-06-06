@@ -162,6 +162,8 @@ class Pack:
         return self.format()
 
     def format_unit_price(self, price: float) -> str:
+        if self.unit.id == "count":
+            return f"${price:.2f}/ea"
         return self.unit.format_unit_price(price)
 
     def unit_price_at(self, price: float) -> float | None:
