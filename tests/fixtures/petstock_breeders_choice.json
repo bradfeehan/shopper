@@ -1,0 +1,25 @@
+{
+  "product": {
+    "id": 6661723291784,
+    "title": "Breeder's Choice Recycled Paper Cat Litter",
+    "handle": "breeders-choice-recycled-paper-cat-litter",
+    "variants": [
+      {
+        "id": 41859387490440,
+        "sku": "132214000002",
+        "title": "30L",
+        "option1": "30L",
+        "price": "31.99",
+        "grams": 11000,
+        "available": true
+      },
+      {
+        "id": 43886224310408,
+        "sku": "110000010716",
+        "price": "58.00",
+        "grams": 22000,
+        "available": true
+      }
+    ]
+  }
+}

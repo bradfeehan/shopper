@@ -8,18 +8,18 @@ HB:
     threshold: 99.0
     fallback_flat: 9.95
 
-PO:
-  name: Peto
-  domain: peto.com.au
-  adapter: bigcommerce
-  postcode: "2000"
-  shipping:
-    type: flat
-    amount: 9.95
+# PO:
+#   name: Peto
+#   domain: peto.com.au
+#   adapter: bigcommerce
+#   postcode: "2000"
+#   shipping:
+#     type: flat
+#     amount: 9.95
 
 PS:
   name: Pet Stock
-  domain: petstock.com.au
+  domain: petstockv2.myshopify.com
   adapter: petstock
   postcode: "2000"
   shipping:
@@ -27,52 +27,52 @@ PS:
     threshold: 49.0
     fallback_flat: 9.95
 
-PC:
-  name: Pet Circle
-  domain: petcircle.com.au
-  adapter: petcircle
-  postcode: "2000"
-  shipping:
-    type: free_over
-    threshold: 49.0
-    fallback_flat: 7.95
+# PC:
+#   name: Pet Circle
+#   domain: petcircle.com.au
+#   adapter: petcircle
+#   postcode: "2000"
+#   shipping:
+#     type: free_over
+#     threshold: 49.0
+#     fallback_flat: 7.95
 
-PB:
-  name: Petbarn
-  domain: petbarn.com.au
-  adapter: petbarn
-  postcode: "2000"
-  shipping:
-    type: tiered
-    tiers:
-      - max: 49.99
-        amount: 9.95
-      - max: null
-        amount: 0.0
+# PB:
+#   name: Petbarn
+#   domain: petbarn.com.au
+#   adapter: petbarn
+#   postcode: "2000"
+#   shipping:
+#     type: tiered
+#     tiers:
+#       - max: 49.99
+#         amount: 9.95
+#       - max: null
+#         amount: 0.0
 
-MW:
-  name: My Pet Warehouse
-  domain: mypetwarehouse.com.au
-  adapter: mypetwarehouse
-  postcode: "2000"
-  shipping:
-    type: flat
-    amount: 9.95
+# MW:
+#   name: My Pet Warehouse
+#   domain: mypetwarehouse.com.au
+#   adapter: mypetwarehouse
+#   postcode: "2000"
+#   shipping:
+#     type: flat
+#     amount: 9.95
 
-BP:
-  name: Budget Pet Products
-  domain: budgetpetproducts.com.au
-  adapter: budgetpetproducts
-  postcode: "2000"
-  shipping:
-    type: flat
-    amount: 9.95
+# BP:
+#   name: Budget Pet Products
+#   domain: budgetpetproducts.com.au
+#   adapter: budgetpetproducts
+#   postcode: "2000"
+#   shipping:
+#     type: flat
+#     amount: 9.95
 
-SD:
-  name: Pet Shop Direct
-  domain: petshopdirect.com.au
-  adapter: petshopdirect
-  postcode: "2000"
-  shipping:
-    type: flat
-    amount: 9.95
+# SD:
+#   name: Pet Shop Direct
+#   domain: petshopdirect.com.au
+#   adapter: petshopdirect
+#   postcode: "2000"
+#   shipping:
+#     type: flat
+#     amount: 9.95

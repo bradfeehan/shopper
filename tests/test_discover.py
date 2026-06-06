@@ -4,10 +4,12 @@ from shop.config import (
     Discover,
     Product,
     ProductListing,
-    Retailer as ConfigRetailer,
     ShippingPolicy,
     load_products,
     save_products,
+)
+from shop.config import (
+    Retailer as ConfigRetailer,
 )
 from shop.discover import Report, Retailer
 from shop.models import CatalogEntry

@@ -13,6 +13,8 @@ products:
         url: https://habitatpets.com.au/products/breeders-choice-plus-probiotic-cat-litter-24l
       - retailer: HB
         url: https://habitatpets.com.au/products/breeders-choice-plus-probiotic-litter-10l
+      - retailer: PS
+        url: https://www.petstock.com.au/products/breeders-choice-recycled-paper-cat-litter-variant-132214000002
 
   - id: dry-hills-td-cat
     name: Hill's Prescription Diet Cat t/d Dental Care
@@ -26,6 +28,10 @@ products:
         url: https://habitatpets.com.au/products/hills-prescription-diet-cat-t-d-dental-care-dry-food-1-5kg
       - retailer: HB
         url: https://habitatpets.com.au/products/hills-prescription-diet-cat-t-d-dental-care-dry-food-3kg
+      - retailer: PS
+        url: https://www.petstock.com.au/products/hills-prescription-diet-t-d-dental-chicken-dry-cat-food-variant-133211000065
+      - retailer: PS
+        url: https://www.petstock.com.au/products/hills-prescription-diet-t-d-dental-chicken-dry-cat-food-variant-133211000066
 
   - id: wet-royal-canin-instinctive-indoor-7-gravy
     name: Royal Canin Instinctive Indoor 7+ with Gravy Wet Food
@@ -39,3 +45,7 @@ products:
         url: https://habitatpets.com.au/products/royal-canin-cat-indoor-7-with-gravy-wet-food-pouch-85g
       - retailer: HB
         url: https://habitatpets.com.au/products/royal-canin-cat-indoor-7-with-gravy-wet-food-pouches-85g-x-12
+      - retailer: PS
+        url: https://www.petstock.com.au/products/royal-canin-indoor-7-adult-gravy-wet-cat-food-variant-100000023153
+      - retailer: PS
+        url: https://www.petstock.com.au/products/royal-canin-indoor-7-adult-gravy-wet-cat-food-variant-110000010036

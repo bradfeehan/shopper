@@ -6,6 +6,7 @@ from datetime import UTC, datetime
 
 from pydantic import BaseModel, Field
 
+from shop.offers import Offer
 from shop.types import BaseUnit, Category, RetailerId, RunStatus
 
 _NO_UNIT_PRICE = 1e9
@@ -30,6 +31,7 @@ class Observation(BaseModel):
     pack_unit: BaseUnit | None = None
     unit_price: float | None = None
     weight_grams: int | None = None
+    offers: tuple[Offer, ...] = ()
     observed_at: datetime
     source: str
 
@@ -62,6 +64,7 @@ class Observation(BaseModel):
             pack_unit=pack_unit,
             unit_price=unit_price,
             weight_grams=fetch.weight_grams,
+            offers=fetch.offers,
             observed_at=datetime.now(UTC),
             source=fetch.source,
         )
@@ -101,6 +104,7 @@ class Fetch(BaseModel):
     was_price: float | None = None
     weight_grams: int | None = None
     pack_text: str | None = None
+    offers: tuple[Offer, ...] = ()
     source: str
 
 

@@ -22,17 +22,17 @@ This spike validates:
 - uv project scaffold (Python 3.13+, ruff, pytest)
 - Pydantic models + YAML config loading
 - Filesystem data layer (`data/listings/`, `data/runs/`, `data/history/`)
-- Generic Shopify adapter (Habitat Pets)
+- Generic Shopify adapter (Habitat Pets) + Pet Stock wrapper (`petstockv2.myshopify.com`)
 - `shop run` kickstarter with continue-on-failure + `run.json` manifest
 - Pack normalization with unit tests
 
-**Discover:** `shop discover <retailer> <product-id>` crawls the retailer catalog (Shopify `/products.json` for HB) using `discover.terms` / `discover.exclude` in `config/products.yaml`. Pass `--apply` to append new pack URLs so `shop run` picks them up automatically.
+**Discover:** `shop discover <retailer> <product-id>` crawls the retailer catalog (Shopify `/products.json` for HB and PS) using `discover.terms` / `discover.exclude` in `config/products.yaml`. Pass `--apply` to append new pack URLs so `shop run` picks them up automatically.
 
 **Report model:** `shop.report` builds a `ComparisonReport` dataclass; `TextReportFormatter` renders CLI output. Add `MarkdownReportFormatter` later for `reports/*.md`.
 
 Dev install is editable (`uv sync`); code changes apply without reinstall.
 
-Not yet implemented: shipping optimizer, markdown report file, BigCommerce/Pet Stock adapters, Playwright tier, search/match, AGENTS.md skill.
+Not yet implemented: shipping optimizer, markdown report file, BigCommerce adapter, Playwright tier, search/match, AGENTS.md skill.
 
 ## Layout
 

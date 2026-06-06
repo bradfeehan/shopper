@@ -11,6 +11,7 @@ from shop.adapters.base import HttpAdapter
 from shop.adapters.registry import register
 from shop.config import Retailer
 from shop.models import CatalogEntry, Fetch
+from shop.offers import default_offers
 from shop.types import RetailerId
 
 
@@ -38,6 +39,10 @@ class ShopifyAdapter(HttpAdapter):
     def _product_json_url(self, handle: str) -> str:
         return f"{self.base_url}/products/{handle}.json"
 
+    @property
+    def catalog_base_url(self) -> str:
+        return self.base_url
+
     def _load_catalog(self) -> list[CatalogEntry]:
         if self._catalog is not None:
             return self._catalog
@@ -55,7 +60,7 @@ class ShopifyAdapter(HttpAdapter):
                     CatalogEntry(
                         handle=handle,
                         title=product["title"],
-                        url=f"{self.base_url}/products/{handle}",
+                        url=f"{self.catalog_base_url}/products/{handle}",
                         price=_to_aud(variant["price"]),
                         in_stock=bool(variant.get("available", False)),
                     )
@@ -101,6 +106,7 @@ class ShopifyAdapter(HttpAdapter):
             was_price=was_price,
             weight_grams=int(grams) if grams else None,
             pack_text=pack_text,
+            offers=default_offers(price),
             source="shopify-products-json",
         )
 
