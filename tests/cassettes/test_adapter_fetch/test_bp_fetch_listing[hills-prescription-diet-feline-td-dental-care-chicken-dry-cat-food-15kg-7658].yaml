@@ -1,0 +1,30 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Host:
+      - www.budgetpetproducts.com.au
+    method: GET
+    uri: https://www.budgetpetproducts.com.au/product/hills-prescription-diet-feline-td-dental-care-chicken-dry-cat-food-15kg/7658
+  response:
+    body:
+      string: <!DOCTYPE html><html><head><script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Hills
+        Prescription Diet Feline td Dental Care Chicken Dry Cat Food 1.5kg","description":"Hills
+        Prescription Diet Feline td Dental Care Chicken Dry Cat Food 1.5kg","image":"https://cdnpublic.budgetpetproducts.com.au/products_pictures/2023/08/28/thumb/c1c60fd4-70b5-405d-93b8-3521f5965494.jpg","@id":"https://www.budgetpetproducts.com.au/product/hills-prescription-diet-feline-td-dental-care-chicken-dry-cat-food-15kg/7658","url":"https://www.budgetpetproducts.com.au/product/hills-prescription-diet-feline-td-dental-care-chicken-dry-cat-food-15kg/7658","sku":7658,"productID":7658,"offers":[{"@type":"Offer","price":56.53,"priceCurrency":"AUD","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","url":"https://www.budgetpetproducts.com.au/product/hills-prescription-diet-feline-td-dental-care-chicken-dry-cat-food-15kg/7658","seller":{"@type":"Organization","name":"Budget
+        Pet Products"},"priceValidUntil":"2026-07-06"},{"@type":"Offer","price":53.7,"priceCurrency":"AUD","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","url":"https://www.budgetpetproducts.com.au/product/hills-prescription-diet-feline-td-dental-care-chicken-dry-cat-food-15kg/7658","seller":{"@type":"Organization","name":"Budget
+        Pet Products"},"description":"5.01% Off with Auto Delivery subscription. Cancel
+        anytime.","priceValidUntil":"2026-07-06"}],"brand":"Hills Prescription Diet"}</script></head><body></body></html>
+    headers:
+      Content-Type:
+      - text/html; charset=UTF-8
+      Date:
+      - Sat, 06 Jun 2026 10:50:00 GMT
+    status:
+      code: 200
+      message: OK

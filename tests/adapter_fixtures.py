@@ -2,6 +2,14 @@
 
 from __future__ import annotations
 
+from fixtures.bp import (
+    BP_LISTING_CASES,
+    BP_RETAILER,
+    BpListingCase,
+    bp_page_html,
+    bp_search_html,
+    load_bp_product_ld,
+)
 from fixtures.common import ListingCase
 from fixtures.hb import (
     HB_LISTING_CASES,
@@ -24,6 +32,9 @@ from fixtures.ps import (
 from fixtures.sd import SD_LISTING_CASES, SD_RETAILER, SdListingCase
 
 __all__ = [
+    "BP_LISTING_CASES",
+    "BP_RETAILER",
+    "BpListingCase",
     "HB_LISTING_CASES",
     "HB_RETAILER",
     "HbListingCase",
@@ -46,6 +57,9 @@ __all__ = [
     "SD_LISTING_CASES",
     "SD_RETAILER",
     "SdListingCase",
+    "bp_page_html",
+    "bp_search_html",
+    "load_bp_product_ld",
     "load_hb_product_json",
     "load_ps_product_json",
     "load_ps_selling_plans",

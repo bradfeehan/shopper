@@ -1,0 +1,31 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Host:
+      - www.budgetpetproducts.com.au
+    method: GET
+    uri: https://www.budgetpetproducts.com.au/product/royal-canin-indoor-sterilised-mature-senior-7-in-gravy-pouches-wet-cat-food-85g-x-12/17191
+  response:
+    body:
+      string: <!DOCTYPE html><html><head><script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Royal
+        Canin Indoor Sterilised Mature Senior 7+ In Gravy Pouches Wet Cat Food 85g
+        x 12","description":"Royal Canin Indoor Sterilised Mature Senior 7+ In Gravy
+        Pouches Wet Cat Food 85g x 12","image":"https://cdnpublic.budgetpetproducts.com.au/products_pictures/2023/08/25/thumb/06252806-2179-49fd-9856-d4ece3fabb48.jpg","@id":"https://www.budgetpetproducts.com.au/product/royal-canin-indoor-sterilised-mature-senior-7-in-gravy-pouches-wet-cat-food-85g-x-12/17191","url":"https://www.budgetpetproducts.com.au/product/royal-canin-indoor-sterilised-mature-senior-7-in-gravy-pouches-wet-cat-food-85g-x-12/17191","sku":17191,"productID":17191,"offers":[{"@type":"Offer","price":39.67,"priceCurrency":"AUD","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","url":"https://www.budgetpetproducts.com.au/product/royal-canin-indoor-sterilised-mature-senior-7-in-gravy-pouches-wet-cat-food-85g-x-12/17191","seller":{"@type":"Organization","name":"Budget
+        Pet Products"},"priceValidUntil":"2026-07-06"},{"@type":"Offer","price":37.69,"priceCurrency":"AUD","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","url":"https://www.budgetpetproducts.com.au/product/royal-canin-indoor-sterilised-mature-senior-7-in-gravy-pouches-wet-cat-food-85g-x-12/17191","seller":{"@type":"Organization","name":"Budget
+        Pet Products"},"description":"4.99% Off with Auto Delivery subscription. Cancel
+        anytime.","priceValidUntil":"2026-07-06"}],"brand":"Royal Canin"}</script></head><body></body></html>
+    headers:
+      Content-Type:
+      - text/html; charset=UTF-8
+      Date:
+      - Sat, 06 Jun 2026 10:50:00 GMT
+    status:
+      code: 200
+      message: OK

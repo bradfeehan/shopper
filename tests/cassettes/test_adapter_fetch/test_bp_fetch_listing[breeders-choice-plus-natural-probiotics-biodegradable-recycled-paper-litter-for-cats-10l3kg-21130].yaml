@@ -1,0 +1,31 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Host:
+      - www.budgetpetproducts.com.au
+    method: GET
+    uri: https://www.budgetpetproducts.com.au/product/breeders-choice-plus-natural-probiotics-biodegradable-recycled-paper-litter-for-cats-10l3kg/21130
+  response:
+    body:
+      string: <!DOCTYPE html><html><head><script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Breeders
+        Choice Plus Natural Probiotics Biodegradable Recycled Paper Litter For Cats
+        10L/3kg","description":"Breeders Choice Plus Natural Probiotics Biodegradable
+        Recycled Paper Litter For Cats 10L/3kg","image":"https://cdnpublic.budgetpetproducts.com.au/products_pictures/2023/08/28/thumb/c28553c1-31e3-495b-adac-5895ce728620.jpg","@id":"https://www.budgetpetproducts.com.au/product/breeders-choice-plus-natural-probiotics-biodegradable-recycled-paper-litter-for-cats-10l3kg/21130","url":"https://www.budgetpetproducts.com.au/product/breeders-choice-plus-natural-probiotics-biodegradable-recycled-paper-litter-for-cats-10l3kg/21130","sku":21130,"productID":21130,"offers":[{"@type":"Offer","price":18.75,"priceCurrency":"AUD","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","url":"https://www.budgetpetproducts.com.au/product/breeders-choice-plus-natural-probiotics-biodegradable-recycled-paper-litter-for-cats-10l3kg/21130","seller":{"@type":"Organization","name":"Budget
+        Pet Products"},"priceValidUntil":"2026-07-06"},{"@type":"Offer","price":17.81,"priceCurrency":"AUD","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","url":"https://www.budgetpetproducts.com.au/product/breeders-choice-plus-natural-probiotics-biodegradable-recycled-paper-litter-for-cats-10l3kg/21130","seller":{"@type":"Organization","name":"Budget
+        Pet Products"},"description":"5.01% Off with Auto Delivery subscription. Cancel
+        anytime.","priceValidUntil":"2026-07-06"}],"brand":"Breeders Choice"}</script></head><body></body></html>
+    headers:
+      Content-Type:
+      - text/html; charset=UTF-8
+      Date:
+      - Sat, 06 Jun 2026 10:50:00 GMT
+    status:
+      code: 200
+      message: OK

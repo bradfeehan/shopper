@@ -1,0 +1,30 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Host:
+      - www.budgetpetproducts.com.au
+    method: GET
+    uri: https://www.budgetpetproducts.com.au/product/hills-prescription-diet-feline-td-dental-care-chicken-dry-cat-food-3kg/7657
+  response:
+    body:
+      string: <!DOCTYPE html><html><head><script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Hills
+        Prescription Diet Feline td Dental Care Chicken Dry Cat Food 3kg","description":"Hills
+        Prescription Diet Feline td Dental Care Chicken Dry Cat Food 3kg","image":"https://cdnpublic.budgetpetproducts.com.au/products_pictures/2023/08/28/thumb/13b80fc1-be74-4cf1-872d-b7af7622399d.jpg","@id":"https://www.budgetpetproducts.com.au/product/hills-prescription-diet-feline-td-dental-care-chicken-dry-cat-food-3kg/7657","url":"https://www.budgetpetproducts.com.au/product/hills-prescription-diet-feline-td-dental-care-chicken-dry-cat-food-3kg/7657","sku":7657,"productID":7657,"offers":[{"@type":"Offer","price":77.1,"priceCurrency":"AUD","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","url":"https://www.budgetpetproducts.com.au/product/hills-prescription-diet-feline-td-dental-care-chicken-dry-cat-food-3kg/7657","seller":{"@type":"Organization","name":"Budget
+        Pet Products"},"priceValidUntil":"2026-07-06"},{"@type":"Offer","price":73.25,"priceCurrency":"AUD","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","url":"https://www.budgetpetproducts.com.au/product/hills-prescription-diet-feline-td-dental-care-chicken-dry-cat-food-3kg/7657","seller":{"@type":"Organization","name":"Budget
+        Pet Products"},"description":"4.99% Off with Auto Delivery subscription. Cancel
+        anytime.","priceValidUntil":"2026-07-06"}],"brand":"Hills Prescription Diet"}</script></head><body></body></html>
+    headers:
+      Content-Type:
+      - text/html; charset=UTF-8
+      Date:
+      - Sat, 06 Jun 2026 10:50:00 GMT
+    status:
+      code: 200
+      message: OK

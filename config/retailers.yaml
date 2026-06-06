@@ -59,14 +59,14 @@ MW:
     type: flat
     amount: 9.95
 
-# BP:
-#   name: Budget Pet Products
-#   domain: budgetpetproducts.com.au
-#   adapter: budgetpetproducts
-#   postcode: "2000"
-#   shipping:
-#     type: flat
-#     amount: 9.95
+BP:
+  name: Budget Pet Products
+  domain: budgetpetproducts.com.au
+  adapter: budgetpetproducts
+  postcode: "2000"
+  shipping:
+    type: flat
+    amount: 9.95
 
 SD:
   name: Pet Shop Direct

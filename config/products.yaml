@@ -29,6 +29,12 @@ products:
         url: https://www.mypetwarehouse.com.au/breeders-choice-cat-litter/?mpn=132214000002
       - retailer: MW
         url: https://www.mypetwarehouse.com.au/breeders-choice-plus-probiotic-cat-litter/
+      - retailer: BP
+        url: https://www.budgetpetproducts.com.au/product/breeders-choice-biodegradable-recycled-paper-litter-for-cats-30l12kg/7783
+      - retailer: BP
+        url: https://www.budgetpetproducts.com.au/product/breeders-choice-plus-natural-probiotics-biodegradable-recycled-paper-litter-for-cats-10l3kg/21130
+      - retailer: BP
+        url: https://www.budgetpetproducts.com.au/product/breeders-choice-plus-natural-probiotics-biodegradable-recycled-paper-litter-for-cats-20l6kg/21571
       - retailer: PO
         url: https://peto.com.au/breeders-choice-cat-litter/
       - retailer: SD
@@ -64,6 +70,10 @@ products:
         url: https://www.mypetwarehouse.com.au/hills-prescription-diet-t-d-dental-care-dry-cat-food/?mpn=133211000065
       - retailer: MW
         url: https://www.mypetwarehouse.com.au/hills-prescription-diet-t-d-dental-care-dry-cat-food/?mpn=133211000066
+      - retailer: BP
+        url: https://www.budgetpetproducts.com.au/product/hills-prescription-diet-feline-td-dental-care-chicken-dry-cat-food-15kg/7658
+      - retailer: BP
+        url: https://www.budgetpetproducts.com.au/product/hills-prescription-diet-feline-td-dental-care-chicken-dry-cat-food-3kg/7657
       - retailer: PO
         url: https://peto.com.au/hills-prescription-diet-t-d-dental-care-dry-cat-food/
 
@@ -91,6 +101,8 @@ products:
         url: https://www.petbarn.com.au/p/royal-canin-indoor-7-adult-cat-pouch-85gx12
       - retailer: MW
         url: https://www.mypetwarehouse.com.au/royal-canin-adult-indoor-7-in-gravy-wet-cat-food-pouches/
+      - retailer: BP
+        url: https://www.budgetpetproducts.com.au/product/royal-canin-indoor-sterilised-mature-senior-7-in-gravy-pouches-wet-cat-food-85g-x-12/17191
       - retailer: PO
         url: https://peto.com.au/royal-canin-adult-indoor-7-in-gravy-wet-cat-food-pouches/
       - retailer: SD
