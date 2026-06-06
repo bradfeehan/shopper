@@ -1,0 +1,1367 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Host:
+      - www.petshopdirect.com.au
+    method: GET
+    uri: https://www.petshopdirect.com.au/shop/item/breeders-choice-cat-litter-30-litre/kitty-litter
+  response:
+    body:
+      string: "<!DOCTYPE html>\n<html lang=\"en\">\n\n<head>\n    <title>Breeders
+        Choice Cat Litter 30 Litre</title>\n\n  <meta name=\"viewport\" content=\"width=device-width,
+        initial-scale=1, maximum-scale=5\">\n  <meta name=\"keywords\" content=\"Breeders
+        Choice Cat Litter 30 Litre, breeders choice, breederschoice, B17010, cat litter,
+        kitty litter, buy online, australia, breeders choice 30 litre, Breeders Choice
+        Cat Litter\"> \n  <meta name=\"description\" content=\"Breeders Choice Cat
+        Litter 30L at Pet Shop Direct | Australian-made recycled paper litter. Super
+        absorbent, virtually dust-free, biodegradable.\">\n            \n    <meta
+        name=\"apple-mobile-web-app-title\" content=\"Pet Shop Direct\">\n<link rel=\"icon\"
+        type=\"image/png\" href=\"/manifest/favicon-96x96.png\" sizes=\"96x96\">\n<link
+        rel=\"icon\" type=\"image/svg+xml\" href=\"/manifest/favicon.svg\">\n<link
+        rel=\"shortcut icon\" href=\"/manifest/favicon.ico\">\n<link rel=\"apple-touch-icon\"
+        sizes=\"180x180\" href=\"/manifest/apple-touch-icon.png\">\n<link rel=\"manifest\"
+        href=\"/manifest/site.webmanifest\">  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n
+        \ <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n
+        \ <link rel=\"stylesheet\"href=\"https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap\">\n
+        \ <link rel=\"stylesheet\" media=\"all\" href=\"/auto/theme/petshop/assets/style.css?v=1780642841\">\n
+        \ <link rel=\"stylesheet\" media=\"all\" href=\"/auto/theme/petshop/assets/assets.css?v=1780642841\">\n\n
+        \ \n<script src=\"//sscdn.net/js/jquery.loader.js\"></script>\n<script src=\"/auto/theme/petshop/assets/jquery.js\"></script>\n
+        \ <script src=\"/auto/theme/petshop/assets/global.js?v=1780642841\"></script>\n\n<link
+        rel=\"canonical\" href=\"https://www.petshopdirect.com.au/shop/item/breeders-choice-cat-litter-30-litre\"
+        />\n\n<script>\r\n  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){\r\n
+        \ (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),\r\n
+        \ m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)\r\n
+        \ })(window,document,'script','//www.google-analytics.com/analytics.js','ga');\r\n\r\n
+        \ ga('create', 'UA-53668447-1', 'auto');\r\n  ga('send', 'pageview');\r\n\r\n</script><meta
+        name=\"google-site-verification\" content=\"HUAzMWpspmvjTKnqaodH0SLr-eD0gLY7eQ8FV-fCz0M\"
+        /></head>\n\n<body>\n\n<header id=\"headerBlock\" role=\"banner\">\n\t<div
+        id=\"topBar\"><ul class=\"topMsg\"><li><p>Australia's largest range of specialty
+        pet products</p></li></ul></div>\n\t<div id=\"headerBar\">\n\t\t<a href=\"/\"
+        class=\"logoBar\" title=\"Pet Shop Direct\">\n\t\t\t<img src=\"/auto/theme/petshop/assets/logo-petshop-direct.webp\"
+        height=\"112\" width=\"360\" alt=\"Pet Shop Direct\" />\n\t\t</a>\n\t\t<div
+        class=\"logoBG\">&nbsp;</div>\n\t\t<div id=\"searchBox\" class=\"searchBox\">\n\t\t\t<form
+        name=\"productsSearch\" id=\"productsSearch\" action=\"/shop/category/\" method=\"post\">\n\t\t\t\t<input
+        type=\"text\" name=\"search_custom_tsv\" placeholder=\"Search Product\" />\n\t\t\t\t<button
+        name=\"submit\" title=\"Search\"><i class=\"fa fa-search\"></i></button>\n\t\t\t</form>\n\t\t</div>\n\t\t<div
+        id=\"headerRight\">\n\t\t\t<ul id=\"headerLinks\">\n\t\t\t\t<li class=\"notLoggedIn
+        userLink\"><a href=\"/app/auth/account\" rel=\"nofollow\" title=\"Login\"><i
+        class=\"fa fa-user\"></i><span>Login</span></a><!-- <a href=\"/app/user/register\"
+        rel=\"nofollow\"><i class=\"fa fa-edit\"></i><span>Register</span></a> --></li>\n\t\t\t\t<li
+        class=\"loggedIn userLink\" style=\"display: none;\"><a href=\"/app/auth/account\"
+        rel=\"nofollow\" title=\"My Account\"><i class=\"fa fa-user\"></i><span>My
+        Account</span></a><!--  <a href=\"/auth/NetChantLOGOUTPAGE\" rel=\"nofollow\"
+        title=\"Logout\"><i class=\"fa fa-unlock\"></i><span>Logout</span></a> --></li>\n\t\t\t\t<li
+        class=\"userLink\"><a href=\"/app/auth/wishlist/items/list\" rel=\"nofollow\"
+        title=\"Wishlist\"><i class=\"fa fa-heart-o\"></i><span>Wishlist</span></a></li>\n\t\t\t\t<li
+        class=\"miniCart\"><a href=\"/app/shop/shopfront/cart_view\" rel=\"nofollow\"
+        title=\"Shopping Cart\"><i class=\"fa fa-shopping-cart\"></i><span> <span
+        class=\"cartCurrency\">$</span><span class=\"cartTotalCost\">0</span> (<span
+        class=\"cartTotalQuantity\">0</span>)</span></a></li>\n\t\t\t</ul>\n\t\t\t<div
+        class=\"cLear\"></div>\n\t\t</div>\n\t\t<div class=\"cLear\"></div>\n\t</div>\n</header>\n\n<nav
+        id=\"navBlock\" role=\"navigation\">\n\t<div id=\"navBar\">\n\t\t<button class=\"homeBtn\"
+        title=\"Menu\"><i class=\"fa fa-navicon\"></i></button>\n\n<ul class=\"mainNav
+        mainMenu level1\">\n  <li class=\"first\">\n    <a href=\"/\">Home</a>\n  </li>\n
+        \ <li>\n    <a href=\"/shop/category/dog\" target=\"_self\">Dog</a>\n    <ul
+        class=\"level2\">\n      <li class=\"first\">\n        <a href=\"/shop/category/dog-food\">Dog
+        Food</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/dog-treats\">Dog
+        Treats</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/dog-toys\">Dog
+        Toys</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/dog-flea-tick-worming\">Dog
+        Flea Tick Worming</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/dog-health-care\">Dog
+        Health Care</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/dog-grooming\">Dog
+        Grooming</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/dog-cleaning--odour\">Dog
+        Cleaning & Odour</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/dog-waste-products\">Dog
+        Waste Products</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/dog-behavioural\">Dog
+        Behavioural</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/dog-collars-harnesses-leads\">Dog
+        Collars Harnesses Leads</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/dog-beds\">Dog
+        Beds</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/dog-bowls--fountains\">Dog
+        Bowls & Fountains</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/dog-crates-kennels-puppy-pens\">Dog
+        Crates, Kennels & Puppy Pens</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/dog-carriers--travel\">Dog
+        Carriers & Travel</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/pet-ramps-steps-dog-doors\">Pet
+        Ramps, Steps & Dog Doors</a>\n      </li>\n      <li class=\"last\">\n        <a
+        href=\"/shop/category/dog-coats--vests\">Dog Coats & Vests</a>\n      </li>\n
+        \   </ul>\n  </li>\n  <li>\n    <a href=\"/shop/category/cat\">Cat</a>\n    <ul
+        class=\"level2\">\n      <li class=\"first\">\n        <a href=\"/shop/category/cat-food\">Cat
+        Food</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/cat-treats\">Cat
+        Treats</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/cat-toys\">Cat
+        Toys</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/cat-litter\">Cat
+        Litter</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/cat-flea-tick-worming\">Cat
+        Flea Tick Worming</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/cat-health-care\">Cat
+        Health Care</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/cat-scratching-post\">Cat
+        Scratching Post</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/cat-grooming\">Cat
+        Grooming</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/cat-collars-harnesses-leads\">Cat
+        Collars Harnesses Leads</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/cat-behavioural\">Cat
+        Behavioural</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/cat-beds\">Cat
+        Beds</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/cat-bowls--fountains\">Cat
+        Bowls & Fountains</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/cat-carriers--travel\">Cat
+        Carriers & Travel</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/cat-cleaning--odour\">Cat
+        Cleaning & Odour</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/cat-doors\">Cat
+        Doors</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/cat-litter-trays--boxes\">Cat
+        Litter Trays & Boxes</a>\n      </li>\n      <li class=\"last\">\n        <a
+        href=\"/shop/category/cat-cat-litter-litter-trays\">Cat Litter & Litter Trays</a>\n
+        \     </li>\n    </ul>\n  </li>\n  <li>\n    <a href=\"/shop/category/bird\"
+        target=\"_self\">Bird</a>\n    <ul class=\"level2\">\n      <li class=\"first\">\n
+        \       <a href=\"/shop/category/bird-food\">Bird Food</a>\n      </li>\n
+        \     <li>\n        <a href=\"/shop/category/bird-treats\">Bird Treats</a>\n
+        \     </li>\n      <li>\n        <a href=\"/shop/category/bird-toys\">Bird
+        Toys</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/bird-cages\">Bird
+        Cages</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/bird-health-care\">Bird
+        Health Care</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/bird-feeders\">Bird
+        Feeders</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/bird-perches\">Bird
+        Perches</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/bird-breeding\">Bird
+        Breeding</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/bird-carriers\">Bird
+        Carriers</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/bird-litter-sand--grit\">Bird
+        Litter, Sand & Grit</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/bird-heating--lighting\">Bird
+        Heating & Lighting</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/bird-diapers-harnesses\">Bird
+        Diapers & Harnesses</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/bird-huts--houses\">Bird
+        Huts & Houses</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/cage-tidies--covers\">Cage
+        Tidies & Covers</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/bird-baths\">Bird
+        Baths</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/bird-training\">Bird
+        Training</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/disinfectant-cleaners\">Disinfectant-Cleaners</a>\n
+        \     </li>\n      <li>\n        <a href=\"/shop/category/bird-nets\">Bird
+        Nets</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/poultry-supplies\">Poultry
+        Supplies</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/bird-bird-accessories\">Bird
+        Accessories</a>\n      </li>\n      <li class=\"last\">\n        <a href=\"/shop/category/bird-pest-control\">Pest
+        Control</a>\n      </li>\n    </ul>\n  </li>\n  <li>\n    <a href=\"/shop/category/fish\">Fish</a>\n
+        \   <ul class=\"level2\">\n      <li class=\"first\">\n        <a href=\"/shop/category/fish-food\">Fish
+        Food</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/fish-tank-ornaments\">Fish
+        Tank Ornaments</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/fish-medications\">Fish
+        Medications</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/aquarium-water-treatments\">Aquarium
+        Water Treatments</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/aquariums--fish-tanks\">Aquariums
+        & Fish Tanks</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/aquarium-spare-parts\">Aquarium
+        Spare Parts</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/aquarium-cleaning--maintenance\">Aquarium
+        Cleaning & Maintenance</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/aquarium-filters\">Aquarium
+        Filters</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/aquarium-heaters\">Aquarium
+        Heaters</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/aquarium-lighting\">Aquarium
+        Lighting</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/air-pumps--airware\">Air
+        Pumps & Airware</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/filter-media\">Filter
+        Media</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/water-test-kits\">Water
+        Test Kits</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/aquarium-plant-care\">Aquarium
+        Plant Care</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/powerheads\">Powerheads</a>\n
+        \     </li>\n      <li>\n        <a href=\"/shop/category/pond-food-and-water-treatments\">Pond
+        Food & Water Treatments</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/pond-filtration\">Pond
+        Filtration</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/fighter-fish-bettas\">Fighter
+        Fish Bettas</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/hermit-crab-supplies\">Hermit
+        Crab Supplies</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/fish-frozen-fish-food---click-collect-only\">Frozen
+        Fish Food - Click & Collect Only</a>\n      </li>\n      <li>\n        <a
+        href=\"/shop/category/fish-aquarium-water-care\">Aquarium Water Care</a>\n
+        \     </li>\n      <li class=\"last\">\n        <a href=\"/shop/category/fish-breeding\">Fish
+        Breeding</a>\n      </li>\n    </ul>\n  </li>\n  <li>\n    <a href=\"/shop/category/small-animal\">Small
+        Animal</a>\n    <ul class=\"level2\">\n      <li class=\"first\">\n        <a
+        href=\"/shop/category/rabbit-guinea-pig-food\">Rabbit & Guinea Pig Food</a>\n
+        \     </li>\n      <li>\n        <a href=\"/shop/category/treats\">Treats</a>\n
+        \     </li>\n      <li>\n        <a href=\"/shop/category/toys\">Toys</a>\n
+        \     </li>\n      <li>\n        <a href=\"/shop/category/small-animal-health-care\">Health
+        Care</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/cages-hutches\">Cages
+        & Hutches</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/bedding-litter\">Bedding
+        & Litter</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/grooming\">Grooming</a>\n
+        \     </li>\n      <li>\n        <a href=\"/shop/category/hides-houses\">Hides
+        & Houses</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/small-animal-disinfectant-cleaners\">Disinfectant-Cleaners</a>\n
+        \     </li>\n      <li>\n        <a href=\"/shop/category/bowls-bottles\">Bowls
+        & Bottles</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/harnesses-leads\">Harnesses
+        & Leads</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/carriers\">Carriers</a>\n
+        \     </li>\n      <li>\n        <a href=\"/shop/category/rat--mouse-supplies\">Rat
+        & Mouse Supplies</a>\n      </li>\n      <li class=\"last\">\n        <a href=\"/shop/category/ferret-supplies\">Ferret
+        Supplies</a>\n      </li>\n    </ul>\n  </li>\n  <li class=\"last\">\n    <a
+        href=\"/shop/category/reptile\" target=\"_self\">Reptile</a>\n    <ul class=\"level2\">\n
+        \     <li class=\"first\">\n        <a href=\"/shop/category/reptile-food\">Reptile
+        Food</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/reptile-health-care\">Reptile
+        Health Care</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/heating--lighting\">Reptile
+        Heating & Lighting</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/decorations--hide-outs\">Decorations
+        & Hide-Outs</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/reptile-water-treatments\">Reptile
+        Water Treatments</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/reptile-cleaning-and-maintenance\">Reptile
+        Cleaning & Maintenance</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/reptile-tank-filters\">Reptile
+        Tank Filters</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/substrates\">Substrates</a>\n
+        \     </li>\n      <li>\n        <a href=\"/shop/category/reptile-dishes\">Reptile
+        Dishes</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/husbandry-equipment\">Husbandry
+        Equipment</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/reptile-starter-kits\">Reptile
+        Starter Kits</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/turtle-supplies\">Turtle
+        Supplies</a>\n      </li>\n      <li>\n        <a href=\"/shop/category/reptile-live-frozen-food---click-collect-only\">Live
+        & Frozen Food - Click & Collect Only</a>\n      </li>\n      <li class=\"last\">\n
+        \       <a href=\"/shop/category/reptile-enclosures-click-collect-only\">Reptile
+        Enclosures - Click & Collect Only</a>\n      </li>\n    </ul>\n  </li>\n</ul>\n\n\t\t<div
+        id=\"mobileNavSet\"><div id=\"mobileNav\"></div></div>\n\t</div>\n</nav>\n
+        \ <section id=\"pageHeader\">\n\t<div class=\"contentArea\">\n\t\t<ul>\r\n<li><a
+        href=\"/same-day-processing.html\"> <img src=\"/images/icn-same-day-processing.png\"
+        height=\"20\" width=\"24\" alt=\"Same Day Processing Before 2pm\" />Same Day
+        Processing</a></li>\r\n<li><a href=\"/shipping.html\"> <img src=\"/images/icn-fast-shipping.png\"
+        height=\"23\" width=\"27\" alt=\"Fast Shipping Australia Wide Icon\" />Fast
+        Shipping Australia Wide</a></li>\r\n<li><a href=\"/shipping.html\"> <img src=\"/images/icn-free-delivery.png\"
+        height=\"23\" width=\"36\" alt=\"Free Delivery on orders over $500*\" /> </a>
+        <a href=\"/free-shipping.html\">Free Shipping* Sydney Metro</a></li>\r\n<li><img
+        src=\"/images/icn-aus-owned.png\" height=\"25\" width=\"24\" alt=\"Australian
+        Owned Icon\" /> <a href=\"/about-us.html\">Australian Owned</a></li>\r\n</ul>\t</div>\n</section>\n\n<main
+        id=\"mainBlock\" role=\"main\">\n\t<div class=\"contentBar\">\n\t\t\n\n\n\t\t\t\t\n\t\n\t\n<style
+        type=\"text/css\">\n\n#mainBlock { max-width: 1500px; }\n\n.productItem *
+        { box-sizing: border-box; }\n.productItem hr { color: #ccc; background: #ccc;
+        clear: both; }\n.productItem h1 { margin: 0 0 10px 0; clear: both; }\n.productItem
+        img { max-width: 100%; width: auto; height: auto; }\n\n.productMain { display:flex;flex-direction:row;max-width:
+        1550px; margin: 0 auto; }\n\n.productImages { float: left; width: 40%; }\n.productImages
+        #ss-product-images { float: none; margin: 0 auto 1em auto; }\n.productImages
+        img { max-width: 100%; width: auto; height: auto; box-shadow: none; border:
+        1px solid #ccc; }\n.productImages a { display: inline-block; }\n.productImages
+        .ss-product-detail-image-thumbs ul { list-style: none; padding: 0; margin:
+        0; font-size: 0; line-height: 0; }\n.productImages .ss-product-detail-image-thumbs
+        li { padding: 5px; margin: 0; width: 20%; display: inline-block; box-sizing:
+        border-box; }\n\n.productDetails { float: right; width: 58%; padding: 0 0
+        0 60px; }\n.productCode { display: inline-block; font-size: 14px; color: #555;
+        }\n\n.productStars { display: block; font-size: 14px; color: #555; padding:
+        10px 0; }\n.productStars i { margin: 0 6px 0 0; color: #eee; }\n.productStars
+        i.star { color: #fc0; font-size: 16px; }\n.productStars a { color: #cc0000;
+        }\n\n.productPricing { font-size: 30px; font-weight: 700; line-height: 1.3em;
+        color: #333; padding: 0; position: relative; display: inline-block; margin:
+        15px 0; vertical-align: top; }\n.productPricing span { display: inline-block;
+        }\n.productRRP { text-decoration: line-through; font-size: 20px; line-height:
+        1.3em; margin: 0 10px 0 0; font-weight: 400; }\n.productPrice { color: #000;
+        }\n.productPriceTxt { color: #777; font-size: 22px; font-weight: 400; }\n\n/*\n.productTags
+        { display: inline-block; margin: 15px; vertical-align: middle; }\n.productTags
+        span.tagClearance,\n.productTags span.tagShipping,\n.productTags span.tagBestValue,\n.productTags
+        span.tagTotl { background-size: 100% !important; display: inline-block; }\n.productTags
+        span.tagClearance { width: 100px; height: 29px; background: url(/auto/theme/jvtech/assets/tag-clearance.png)
+        left center no-repeat; }\n.productTags span.tagShipping { width: 70px; height:
+        69px; background: url(/auto/theme/jvtech/assets/tag-free-shipping.png) left
+        center no-repeat; }\n.productTags span.tagBestValue { width: 63px; height:
+        61px; background: url(/auto/theme/jvtech/assets/tag-best-value.png) left center
+        no-repeat; }\n.productTags span.tagTotl { width: 63px; height: 61px; background:
+        url(/auto/theme/jvtech/assets/tag-top-of-the-line.png) left center no-repeat;
+        }*/\n\n.wishList { display: inline-block; line-height: 42px; vertical-align:
+        middle; margin: 0 20px; }\n.wishList i { line-height: 42px; }\n.wishList:hover
+        { color: #000; text-decoration: none; }\n\n.productInfo { clear: both; border-top:
+        1px solid #e0e3e4; }\n.productExtraInfoBox { border-bottom: 1px solid #e0e3e4;
+        }\n.productExtraInfoTitle { clear: both; position: relative; padding: 15px
+        0; cursor: pointer; margin: 0 0; }\n.productExtraInfoTitle:hover h3 { color:
+        #000; }\n.productExtraInfoTitle h3 { font-size: 18px; font-weight: 600; display:
+        inline-block; margin: 0; color: #000; }\n.productExtraInfoTitle span { font-size:
+        24px; font-weight: 700; display: inline-block; color: #000; text-align: right;
+        float: right; }\n.productExtraInfoContent { padding: 20px 0; }\n.productExtraInfoContent.hidden
+        { display: none; }\n\ndiv.bgGrey { background: #f7f8f8; }\n\n.productRelated,\n.productRecent
+        { padding: 40px 0; max-width: 1300px; margin: 0 auto; clear: both; text-align:
+        center; }\n.productRelated h3,\n.productRecent h3 { font-size: 24px; line-height:
+        24px; font-weight: 400; border-bottom: 1px solid #ccc; position: relative;
+        text-align: center; margin: 0 0 2em 0; }\n.productRelated h3 span,\n.productRecent
+        h3 span { display: block; background: #fff; margin: 0 auto -12px auto; font-size:
+        24px; line-height: 24px; max-width: 320px; }\n\n.productShare { display: inline-block;
+        vertical-align: middle; }\n.productShare a,\n.productShare span { display:
+        inline-block; color: #000; font-size: 14px; line-height: 40px; padding: 0
+        4px; vertical-align: middle; }\n.productShare a i { font-size: 30px; vertical-align:
+        middle; }\n.productShare a:hover { color: #c00; text-decoration: none; }\n\n/*
+        @media (max-width: 1024px) {\n\t.productMain { float: none; width: auto; }\n}
+        */\n@media (max-width: 840px) {\n\t.productMain {flex-direction: column;}\n\t\t.productImages
+        { width: auto; }\n\t\t.productDetails { width: auto; padding: 0 0 20px 0;
+        }\n\t.productTabs .tabBtns li span { padding: 10px; font-size: 12px; line-height:
+        12px; }\n\t.productTabs .tabBoxes .tabContent { padding: 10px; }\n}\n@media
+        (max-width: 720px) {\n\t.productTabs .tabBtns li { display: block; }\n\t.productTabs
+        .tabBtns li span { margin: 0; }\n}\n@media (max-width: 520px) {\n\t.productItem
+        h1 { font: 700 25px/30px 'Inter', sans-serif; }\n}\n\n#productForm * { box-sizing:
+        border-box; vertical-align: top; }\n#productForm a.buTTon,\n#productForm button.buTTon
+        { \n\tdisplay: inline-block;\n\tpadding: 0 40px;\n\tborder: none;\n\tbackground:
+        #d7006d;\n\tcolor: #0054a5;\n\tfont-size: 18px;\n\tline-height: 42px;\n\tbox-shadow:
+        none;\n\ttext-shadow: none;\n\ttext-decoration: none;\n\tmargin: 0 0 1em 0;\n\tborder-radius:
+        25px; }\n#productForm a.buTTon:hover,\n#productForm button.buTTon:hover {
+        background: #fff; color: #d7006d; box-shadow: inset 0 0 0 2px #d7006d; }\n#productForm
+        button.buTTon.cartAdd { background: #d7006d; color: #fff; cursor: pointer;
+        line-height: 42px }\n#productForm button.buTTon.cartAdd:hover { background:
+        #fff; color: #d7006d; box-shadow: inset 0 0 0 2px #d7006d; text-decoration:
+        none; }\n#productForm button.buTTon.cartAdd[disabled] { background: #999;
+        color: #555; cursor: default; box-shadow: none; }\n\n#productForm label {
+        font-weight: bold; }\n#productForm input,\n#productForm select { padding:
+        10px; margin: 0 0 1em 0; }\n#productForm select small { font-size: 10px; }\n\n#productForm
+        span.productStatus { display: inline-block; vertical-align: middle; font-size:
+        18px; font-style: italic; line-height: 40px; padding: 0 5px; }\n\n.stock_notify_option
+        { padding: 10px; }\n#stock_notify { display: inline-block; padding: 0; margin:
+        0; cursor: pointer; font-size: 14px; font-style: italic; line-height: 30px;
+        color: #1964a5; }\n#stock_notify i { line-height: 30px; padding: 0; margin:
+        0; width: 30px; text-align: center; background: #1964a5; color: #fff; border-radius:
+        99em; }\n#stock_notify:hover { color: #000; }\n#stock_notify:hover i { background:
+        #000; }\n\n.productVariations { list-style: none; padding: 0; margin: 0 2px
+        20px 2px; }\n.productVariations ul { list-style: none; padding: 0; margin:
+        0 2px 20px 2px; }\n.productVariations ul li { display: inline-block; margin:
+        0; text-align: center; padding: 2px; font-size: 10px; line-height: 10px; vertical-align:
+        top; position: relative; }\n\n.productVariations ul li label.text {\n\tbackground:
+        #f4f4f4;\n\tborder: 1px solid #ccc;\n\tcolor: #000;\n\tcursor: pointer;\n\tdisplay:
+        inline-block;\n\tmin-width: 45px;\n\tpadding: 10px;\n\tfont-size: 16px;\n\tline-height:
+        18px; }\n.productVariations ul li label.text span {\n\tfont-size: 16px;\n\tline-height:
+        18px;\n\tdisplay: block;\n\tpadding: 4px 2px;\n\tfont-weight: initial; }\n.productVariations
+        ul li.active label.text { border: 2px solid #333; background: #fff; color:
+        #333; }\n\n.productVariations ul li label.colour span { display: none; }\n.productVariations
+        ul li:hover label.colour span { display: block; position: absolute; top: -10px;
+        right: 3px; width: 65px; background: #fff; padding: 5px; border: 1px solid
+        #999; cursor: pointer; }\n\n.productVariations ul li .swatch { display: block;
+        margin: 0 auto 2px auto; outline: none; width: 100%; cursor: pointer; }\n.productVariations
+        ul li .thumbnail { width: 75px; height: 75px; border: 2px solid #ddd; border-radius:
+        99em; overflow: hidden; }\n.productVariations ul li.active .thumbnail { border:
+        2px solid #333; }\n.productVariations ul li img.thumbnail { border-radius:
+        0; }\n\n.productVariations div.error { color: red; font-weight: bold; }\n.productVariations
+        li img { margin: 0; width: auto; max-width: 100%; height: auto; display: block;
+        }\n.productVariations input[type=\"radio\"] { position: absolute; top: 10;
+        visibility: hidden; }\n#productVariationsError {}\n\n#productForm .cartHideActions
+        input::-webkit-outer-spin-button,\n#productForm .cartHideActions input::-webkit-inner-spin-button
+        {\n\t-webkit-appearance: none;\n\tmargin: 0; }\n#productForm .cartHideActions
+        input[type=number] { -moz-appearance: textfield; }\n\n#productForm .cartHideActions
+        input.lists-qty { text-align: center; line-height: 42px; padding: 0 10px;
+        vertical-align: top; box-sizing: border-box; }\n#productForm .cartHideActions
+        .ss-qty-add,\n#productForm .cartHideActions .ss-qty-rem { \n\tdisplay: inline-block;\n\theight:
+        36px;\n\tline-height: 36px;\n\tfont-size: 22px;\n\twidth: 36px;\n\tpadding:
+        0;\n\ttext-align: center;\n\tbackground: #ccc;\n\tcursor: pointer;\n\tcolor:
+        #000;\n\tborder: none;\n\tbox-sizing: border-box;\n\tvertical-align: top;\n\tmargin:
+        4px 0 0 0; }\n#productForm .cartHideActions .ss-qty-add:hover,\n#productForm
+        .cartHideActions .ss-qty-rem:hover { background: #fff; box-shadow: inset 0
+        0 0 2px #d7006d; color: #d7006d; }\n#productForm .cartHideActions .ss-qty-add
+        { margin: 4px 15px 0 0; }\n\n</style>\n\n\t\t\t<div class=\"breadCrumbs\">\n\t<ul>\n\t\t<li><a
+        href=\"/\">Home</a></li>\n\t\t<li><a href=\"/shop/category/cat\">Cat</a></li>\n\t\t<li><a
+        href=\"/shop/category/cat-litter\">Cat Litter</a></li>\n\t\t<li><a href=\"/shop/category/kitty-litter\">Kitty
+        Litter</a></li>\n\t</ul>\n</div>\n\t\t<div class=\"productItem\">\n\t\t\t<div
+        class=\"productMain\">\n\t\t\t\t<div class=\"productImages\">\n\t\t\t\t\t\n
+        \ \n  <div id=\"ss-product-images\">\n    <div class=\"panel\">\n      <div
+        class=\"ss-product-detail-image\">\n        <a href=\"/persistent/catalogue_images/products/breeders-choice-paper-cat-litter-30-litre-1.jpg\"
+        class=\"ss-product-detail-image-link prefetch modal viewImg\" rel=\"group\">\n
+        \         <img src=\"/auto/thumbnail/persistent/catalogue_images/products/breeders-choice-paper-cat-litter-30-litre-1.jpg?style=normal&maxwidth=800\"
+        height=\"600\" width=\"600\" alt=\"Breeders Choice Cat Litter 30 Litre\" />\n
+        \       </a>\n      </div>\n\n    \n                  <div id=\"img_set_BREEDERSCHOICE_P\"
+        class=\"ss-product-detail-image-thumbs secondary-images\" data-colour=\"group-BREEDERSCHOICE_P\"
+        style=\"display: none;\">\n    <ul>\n                        </ul>\n  </div>\n
+        \                   <div id=\"img_set_B17010\" class=\"ss-product-detail-image-thumbs
+        secondary-images\" data-colour=\"group-B17010\" style=\"display: none;\">\n
+        \   <ul>\n                        </ul>\n  </div>\n                    <div
+        id=\"img_set_B92052\" class=\"ss-product-detail-image-thumbs secondary-images\"
+        data-colour=\"group-B92052\" style=\"display: none;\">\n    <ul>\n                        </ul>\n
+        \ </div>\n        </div>\n</div>\n\n\t\t\t\t</div>\n\t\t\t\t<div class=\"productDetails\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t<h1
+        id=\"productTitle\">Breeders Choice Cat Litter 30 Litre</h1>\n\t\t\t\t\t<p><span
+        class=\"productCode\" id=\"productItemCode\">B17010</span></p>\n\n\t\t\t\t\t<span
+        class=\"productStars\" title=\"Not reviewed\">\n\t<i class=\"fa fa-star\"></i>\n\t<i
+        class=\"fa fa-star\"></i>\n\t<i class=\"fa fa-star\"></i>\n\t<i class=\"fa
+        fa-star\"></i>\n\t<i class=\"fa fa-star\"></i>\n\t<span class=\"ss-star-reviews-desc\">0&nbsp;Reviews</span>\n</span>\n\t\t\t\t\t\n<div
+        class=\"productPricing\">\n<span class=\"\">\n$<span id=\"price_1\">33.95</span>\n<span
+        class=\"productPriceTxt\"> inc GST</span>\n</span>\n</div>\n<style>\n.specialPrice
+        { color: #d7006d; }\n</style>\n\n\n\n\n<div id=\"price_set_BREEDERSCHOICE_P\"
+        class=\"productPricing\" style=\"display: none;\">\n\n<span class=\"\">\n$<span
+        id=\"price_1\">20.95</span>\n<span class=\"productPriceTxt\"> inc GST</span>\n</span>\n\n</div>\n\n\n<div
+        id=\"price_set_B17010\" class=\"productPricing\" style=\"display: none;\">\n\n<span
+        class=\"\">\n$<span id=\"price_1\">33.95</span>\n<span class=\"productPriceTxt\">
+        inc GST</span>\n</span>\n\n</div>\n\n\n<div id=\"price_set_B92052\" class=\"productPricing\"
+        style=\"display: none;\">\n\n<span class=\"\">\n$<span id=\"price_1\">20.95</span>\n<span
+        class=\"productPriceTxt\"> inc GST</span>\n</span>\n\n</div>\n\n\n\n\n\t\t\t\t\t<div
+        class=\"productQuickDesc\">\n\t\t\t\t\t\t<span id=\"productShortDesc\">\n\t\t\t\t\t\t\t\t\t\t\t\t</span>\n\n\t\t\t\t\t\t\t\t\t\t\t\t<div
+        id=\"bulkPricing\" style=\"margin: 0 0 1em 0; font-style: italic;\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<!--\t<span>No
+        bulk options available</span> -->\n\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t<div
+        class=\"productActions\">\n\t\t\t\t\t\t<div class=\"ss-add-to-cart\" id=\"productForm\">\n\t<form
+        class=\"lists-add-to-cart\" method=\"post\" id=\"frm-add-to-cart\" name=\"add-to-cart\"
+        action=\"/app/shop/shopfront/cart_add\">\n\n\n\n\n\n\n                                      <script
+        type=\"text/javascript\">\n      // var product_descriptions = {};\n      //
+        Assign JSON data from variations to variables\n      var parent_code = 'BREEDERSCHOICE-P',\n
+        \         variations  = [[\"17760431\",\"B17010\",0,\"available\",{\"Volume\":\"30L\"},null,null,null,[\"33.95\"],[\"breeders-choice-paper-cat-litter-30-litre-1.jpg\"]],[\"17707768\",\"B92052\",0,\"available\",{\"Volume\":\"15L\"},null,null,null,[\"20.95\"],[\"breeders-choice-paper-cat-litter-15-litre-1.jpg\"]]],\n
+        \         varies_by   = [\"Volume\"],\n          attributes  = {\"Volume\":[\"15L\",\"30L\"]},\n
+        \         children    = {\"17760431\":{\"title\":\"Breeders Choice Cat Litter
+        30 Litre\"},\"17707766\":{\"title\":\"Breeders Choice Cat Litter\"},\"17707768\":{\"title\":\"Breeders
+        Choice Cat Litter 15 Litre\"}};\n\n      // Helpers to index the attributes
+        data structure\n      var ID    = 0,\n          CODE  = 1,\n          STOCK
+        = 2,\n          STAT  = 3,\n          ATTR  = 4, // 4.colour 4.size\n          PRICE
+        = 8,\n          BASE_PRICE = 33.95;\n\n      $(function(){\n        $('.ss-attr-size
+        input:radio:checked').parent().parent().addClass('active');\n\n        //
+        $('.ss-variations').on('click', 'img, input:radio', function() {\n        $('.ss-variations').on('change',
+        'input:radio', function() {\n          $('#ss-variations-error').removeClass('alert
+        alert-danger').html('');\n          var that = $(this).closest('.ss-variations');\n
+        \         var current_values = [];\n          that.find('input:radio:checked').each(function()
+        { current_values.push($(this).val()) });\n          //console.log(current_values);\n
+        \         that.find('input:radio:checked').parent().parent().addClass('active').siblings().removeClass('active');\n\n
+        \         var found = -1;\n          outer:\n          for( var i=0; i < variations.length;
+        i++) {\n            inner:\n            for( var j=0; j < varies_by.length;
+        j++) {\n              if (!current_values[j] || variations[i][ATTR][varies_by[j]].trim()
+        != current_values[j].trim()) {\n                continue outer;\n              }\n
+        \           }\n            if(parent_code == variations[i][CODE]){\n              //
+        Skip the parent product if it is in the variations data\n              continue
+        outer;\n            }\n            // If we got here, then we found the product
+        matching product\n            found = i;\n            break outer;\n          }\n\n
+        \         if(typeof variations[found] != \"undefined\") { // Product exists\n
+        \           if(variations[found][STAT] == 'out_of_stock') {\n              $('#stockStatus').text(\"OUT
+        OF STOCK\");\n\t\t\t\t\t\t\t$('#stockStatus').css('color','#d7006d');\n\t\t\t\t\t\t\t$('#showStockNotify').show();\n
+        \           } else if(variations[found][STAT] == 'pre_order') {\n              $('#stockStatus').text(\"In
+        Stock at Supplier\");\n\t\t\t\t\t\t\t$('#stockStatus').css('color','#333');\n\t\t\t\t\t\t\t$('#showStockNotify').hide();\n
+        \           } else if(variations[found][STAT] == 'back_order') {\n              $('#stockStatus').text(\"Back-Order\");\n\t\t\t\t\t\t\t$('#stockStatus').css('color','#333');\n\t\t\t\t\t\t\t$('#showStockNotify').hide();\n
+        \           } else if(variations[found][STAT] == 'available') {\n              $('#stockStatus').text(\"In
+        Stock\");\n\t\t\t\t\t\t\t$('#stockStatus').css('color','#333');\n\t\t\t\t\t\t\t$('#showStockNotify').hide();\n
+        \           }\n\n\n            //  if(variations[found][STOCK] < 1){\n            //
+        \ \t$('#stockStatus').text(\"Out Of Stock\").removeAttr('class').addClass('label
+        label-danger');\n            //  }\n\n            // if (found == -1 || (variations[found][STOCK]
+        < 1 && variations[found][STAT] != 'back_order')) { // Out of Stock and Not
+        Back Order\n            if (found == -1 || variations[found][STAT] == 'out_of_stock')
+        { // Not found or Out of Stock\n              if(variations[found][STAT] !=
+        \"pre_order\") {\n                that.closest('form').find('input[type=\"submit\"]').attr('disabled','disabled');\n
+        \               that.closest('form').find('button[type=\"submit\"]').attr('disabled','disabled');\n
+        \               $('#ss-variations-error').addClass('alert alert-danger').html('That
+        item is not available');\n              }\n              // that selection
+        is not available\n              if(typeof variations[found] != \"undefined\")
+        {\n                $('#price_1').html(variations[found][PRICE][0]);\n              }
+        else {\n                $('#price_1').html(BASE_PRICE);\n              }\n
+        \             if(variations[found] && variations[found][ID]){\n                $('#product_id_1').val(variations[found][ID]);\n
+        \               $('#productTitle').text(children[variations[found][ID]].title);\n
+        \         \t  }\n            } else { // Out of Stock\n              // console.log(variations[found][STAT],variations[found][STOCK]);\n
+        \             // if(variations[found][STAT] == \"out_of_stock\") {\n              //
+        \  $('#stockStatus').text(\"Out of Stock\").removeAttr('class').addClass('label
+        label-danger');\n              // } else if(variations[found][STAT] == 'available')
+        {\n              //   $('#stockStatus').text(\"Available\").removeAttr('class').addClass('label
+        label-success');\n              // }\n              that.closest('form').find('input[type=\"submit\"]').removeAttr('disabled');\n
+        \             that.closest('form').find('button[type=\"submit\"]').removeAttr('disabled');\n\n
+        \             if(typeof variations[found] != \"undefined\") {\n                $('#price_1').html(parseFloat(variations[found][PRICE][0]).toFixed(2));\n
+        \             } else {\n                $('#price_1').html(BASE_PRICE);\n
+        \             }\n              $('#product_id_1').val(variations[found][ID]);\n
+        \             $('#productTitle').text(children[variations[found][ID]].title);\n
+        \           }\n          }else{\n            // No Such Variation\n            $('#stockStatus').text(\"That
+        item is not available\")\n            that.closest('form').find('input[type=\"submit\"]').attr('disabled','disabled');\n
+        \           that.closest('form').find('button[type=\"submit\"]').attr('disabled','disabled');\n
+        \           $('#ss-variations-error').addClass('alert alert-danger').html('That
+        item is not available');\n            $('#price_1').html(BASE_PRICE.toFixed(2));\n
+        \         }\n\n          if(found >= 0) {\n            $('.productCode').text(variations[found][CODE]).trigger('change');\n
+        \         } else {\n            $('.productCode').text(parent_code).trigger('change');\n
+        \         }\n\n          // If we have more then one attribute set, we need
+        to update the availability of each choice based on the current selection\n
+        \         if (varies_by.length > 1) {\n            // Grey out all attributes\n
+        \           that.find('li').addClass('out-of-stock');\n\n            // Find
+        out what attributes are valid options and make them active again\n            var
+        valid_attributes = [];\n            for( var i=0; i < variations.length; i++)
+        {\n              var these_attributes = variations[i][ATTR];\n              for(
+        var j=0; j < varies_by.length; j++) {\n                var this_attr = varies_by[j];\n
+        \               if (these_attributes[this_attr] == current_values[j]) {\n
+        \                 // This variation has the same attribute as is already selected,
+        so the other attributes\n                  // for this variation are valid
+        choices and should not be greyed out\n                  // Fragile: Please
+        tread carefully -K\n                  for( var k=0; k < varies_by.length;
+        k++) {\n                    //console.log(variations[i][CODE] +\":\"+ variations[i][STOCK]);\n
+        \                   if(variations[i][STOCK] > 0) {\n                      //that.find('input:radio[value=\"'
+        + these_attributes[varies_by[k]] + '\"].attr_' + (k + 1)).closest('li').removeClass('out-of-stock');\n
+        \                     var selection_id = '';\n                      $('input.attr_'+(k
+        + 1)+'[type=\"radio\"]').each(function(){\n                        if($(this).val()
+        == these_attributes[varies_by[k]]){\n                          selection_id
+        = $(this).attr('id');\n                        }\n                      });\n
+        \                     that.find('#'+selection_id).closest('li:not(.active)').removeClass('out-of-stock');\n
+        \                     //console.log('#'+selection_id);\n                    }
+        else {\n                      // that.find('input:radio[value=\"' + these_attributes[varies_by[k]]
+        + '\"].attr_' + (k + 1)).closest('li:not(.active)').removeClass('out-of-stock');\n
+        \                   }\n                  }\n                }\n              }\n
+        \           }\n          }\n          // console.log(found+\",\"+variations[found]+\",\"+variations[found][STOCK]);\n
+        \         if(found >= 0 && variations[found] && variations[found][STOCK] >
+        0){\n            $('li.active').removeClass('out-of-stock');\n          }\n
+        \       });\n\n        if(varies_by.length > 1){\n          // setTimeout(function(){$('li.active
+        img').trigger('click');},500);\n        } else {\n          $('li a').each(function(){\n
+        \           if($(this).data('stock') < 1){\n              $(this).parent().addClass('out-of-stock');\n
+        \           }\n          });\n        }\n\n        // setTimeout(function(){$('li.active
+        img').trigger('click');},500);\n        // setTimeout(function(){$('.ss-variations
+        input:checkbox').each(function() { $(this).prop('checked', true).triggerHandler('change');
+        });},500);\n        set_opt(800);\n      });\n      function set_opt(timeout){\n
+        \       timeout = timeout || 800;\n        setTimeout(function(){\n          if($('#btnAddCart').hasClass('loading')){\n
+        \           set_opt(250);\n          }else{\n            $('.ss-variations
+        input:checked').attr('checked',true).trigger('click').trigger('change');\n
+        \         }\n        }, timeout);\n      }\n\n      function find_variation
+        (current_values) {\n        var that = $('.ss-variations');\n        if(!current_values){\n
+        \         current_values = [];\n          that.find('input:radio:checked').each(function()
+        { current_values.push($(this).val()) });\n        }\n        console.log(current_values);\n
+        \       that.find('input:radio:checked').parent().parent().addClass('active').siblings().removeClass('active');\n\n
+        \       var found = -1;\n        outer:\n        for( var i=0; i < variations.length;
+        i++) {\n          inner:\n          for( var j=0; j < varies_by.length; j++)
+        {\n            if (variations[i][ATTR][varies_by[j]].trim() != current_values[j].trim())
+        {\n              //console.log(variations[i][ATTR][varies_by[j]], 'not equal',
+        current_values[j].trim());\n              continue outer;\n            }\n
+        \         }\n          // If we got here, then we found the product matching
+        product\n          found = i;\n          break outer;\n        }\n        if(found>-1){\n
+        \         return variations[found]\n        }else{\n          return undefined;\n
+        \       }\n      }\n    </script>\n\n<!-- Get Attributes Sorted By sort_order
+        -->\n    <div class=\"ss-variations productVariations\">\n\n      <label>VOLUME:</label><br
+        />\n      \n      <!-- Get Valid Attributes For Item -->\n                                        \n
+        \     <ul class=\"ss-attr-volume\">\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            <li>\n\n\n
+        \             <label for=\"attr_volume_val_15l\" class=\"text\">\n\n\n\t\t\t\t\t\t\t
+        \         \t\t\t\t          \t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t                <input
+        data-attribute=\"Volume\" type=\"radio\" name=\"attr_1_1\" value=\"15L\" class=\"attr_1\"
+        id=\"attr_volume_val_15l\"\t\t\t\t\t\t\t\t\tdata-original=\"B92052\"\n\t\t\t\t\t\t\t\t\tdata-title=\"Breeders
+        Choice Cat Litter 15 Litre\"\n\t\t\t\t\t\t\t\t\tdata-sdesc=\"\"\n\t\t\t\t\t\t\t\t\tdata-flags=\"0\"\n
+        \                 data-source=\"/auto/thumbnail/persistent/catalogue_images/products/breeders-choice-paper-cat-litter-15-litre-1.jpg?maxheight=800&style=cropped&maxwidth=800\"\n\t\t\t\t\t\t\t\t\tdata-simages=\"group-15L\"\n\t\t\t\t\t\t\t\t>\n
+        \               <span>15L</span>\n              </label>\n\n        </li>\n
+        \                               <li>\n\n\n              <label for=\"attr_volume_val_30l\"
+        class=\"text\">\n\n\n\t\t\t\t\t\t\t          \t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t
+        \               <input data-attribute=\"Volume\" type=\"radio\" name=\"attr_1_1\"
+        value=\"30L\" class=\"attr_1\" id=\"attr_volume_val_30l\" checked=\"checked\"\t\t\t\t\t\t\t\t\tdata-original=\"B17010\"\n\t\t\t\t\t\t\t\t\tdata-title=\"Breeders
+        Choice Cat Litter 30 Litre\"\n\t\t\t\t\t\t\t\t\tdata-sdesc=\"\"\n\t\t\t\t\t\t\t\t\tdata-flags=\"0\"\n
+        \                 data-source=\"/auto/thumbnail/persistent/catalogue_images/products/breeders-choice-paper-cat-litter-30-litre-1.jpg?maxheight=800&style=cropped&maxwidth=800\"\n\t\t\t\t\t\t\t\t\tdata-simages=\"group-30L\"\n\t\t\t\t\t\t\t\t>\n
+        \               <span>30L</span>\n              </label>\n\n        </li>\n
+        \                                                                     </ul>\n\n
+        \   <!-- div id=\"ss-variations-error\"></div -->\n\n  </div>\n\t  <img id=\"main_image_BREEDERSCHOICE_P\"
+        src=\"/auto/thumbnail/persistent/catalogue_images/products/breeders-choice-paper-cat-litter.jpg?maxheight=800&style=cropped&maxwidth=800\"
+        style=\"display:none\">\n\t<div id=\"bulk_prices_BREEDERSCHOICE_P\" style=\"display:none\">\n\t\t<!--\t<span>No
+        bulk options available</span> -->\n\t</div>\n\t  <img id=\"main_image_B17010\"
+        src=\"/auto/thumbnail/persistent/catalogue_images/products/breeders-choice-paper-cat-litter-30-litre-1.jpg?maxheight=800&style=cropped&maxwidth=800\"
+        style=\"display:none\">\n\t<div id=\"bulk_prices_B17010\" style=\"display:none\">\n\t\t<!--\t<span>No
+        bulk options available</span> -->\n\t</div>\n\t  <img id=\"main_image_B92052\"
+        src=\"/auto/thumbnail/persistent/catalogue_images/products/breeders-choice-paper-cat-litter-15-litre-1.jpg?maxheight=800&style=cropped&maxwidth=800\"
+        style=\"display:none\">\n\t<div id=\"bulk_prices_B92052\" style=\"display:none\">\n\t\t<!--\t<span>No
+        bulk options available</span> -->\n\t</div>\n\n\n<script>\n\n  $(function(){\n\n
+        \   $('#stockStatus').css({opacity:1});\n\n    $('.thumbnail').on('click',function(){\n
+        \     $(this).parent().parent().parent().find('li.active').removeClass('active');\n
+        \     $(this).parent().parent().addClass('active');\n      var element         =
+        $(this);\n//      var elementThumbSrc = $(element).data('source') || '/persistent/catalogue_images/products/breeders-choice-paper-cat-litter-30-litre-1.jpg'
+        || '/default/images/noImage.svg';\n      $(element).parent().parent().find('input[type=\"radio\"]').prop('checked',1);\n
+        \     $(element).parent().parent().find('input[type=\"radio\"]:checked').trigger('change');\n//
+        \     $('.ss-product-detail-image img').each(function() {\n//        $(this).attr('src',elementThumbSrc);\n//
+        \     });\n//      var source = elementThumbSrc.replace(/\\?.+/,'').replace('/auto/thumbnail','');\n//
+        \     $('.ss-product-detail-image a').attr('href',source);\n//\t\t\t$('.ss-product-detail-image
+        a').attr('rel',($(this).data('simages')));\n\n\t\t\t// $('#productTitle').text($(this).data('title'));\n\t\t\t$('#productShortDesc').html($(this).data('sdesc'));\n\n//
+        \         $('.secondary-images').hide();\n//          $('.secondary-images[data-colour=\"'+$(this).data('simages')+'\"]').show();\n//\t\t\t\t\t$('.secondary-initial').hide();\n\n
+        \   });\n\n    $('input[type=\"radio\"]').on('click',function(){\n      $(this).parent().parent().parent().find('li.active').removeClass('active');\n
+        \     $(this).parent().parent().addClass('active');\n      // var element
+        \   = $(this).parent().parent().find('img');\n      // var elementSrc = $('#main_image_'+$('#productItemCode').text().replace(/\\W/g,
+        '_')).attr('src') || $(element).data('source') || $(this).data('source') ||
+        '/persistent/catalogue_images/products/breeders-choice-paper-cat-litter-30-litre-1.jpg'
+        || '/default/images/noImage.svg';\n      // $('.ss-product-detail-image img').each(function(){\n
+        \     //   $(this).attr('src',elementSrc);\n      // });\n      // var source
+        = elementSrc.replace(/\\?.+/,'').replace('/auto/thumbnail','');\n      //
+        $('.ss-product-detail-image a').attr('href',source);\n\n\t\t\t// $('#productTitle').text($(this).data('title'));\n\t\t\t$('#productShortDesc').html($(this).data('sdesc'));\n\n//
+        \         $('.secondary-images').hide();\n//          $('.secondary-images[data-colour=\"'+$(this).data('simages')+'\"]').show();\n//\t\t\t\t\t$('.secondary-initial').hide();\n\n\n
+        \   });\n\n    $('.ss-product-detail-image img.zoomImg').on('change',function(){$(this).css('width','800px').css('height','800px')});\n
+        \ });\n\n\t$('#productItemCode').on('change', function() { updates() });\n\n\tfunction
+        updates () {\n\t\tupdate_wishlist_url();\n\t\tupdate_bulk_pricing();\n\t\tupdate_full_decriptions();\n\t\tupdate_price_set();\n
+        \   update_image();\n\t\tupdate_cart_check();\n\t\tshow_action();\n\t}\n\n\tfunction
+        update_wishlist_url () {\n\t\tvar wishlistUrl = '/app/auth/wishlist/registry/add_to_wishlist?&qty_1=1&product_1='
+        + $('#product_id_1').val();\n\t\t$('#wishListBtn').attr('href',wishlistUrl);\n\t}\n\n\tfunction
+        update_bulk_pricing () {\n\t\tif($('#bulkPricing').length){\n\t\t\t$('#bulkPricing').html($('#bulk_prices_'+$('#productItemCode').text().replace(/\\W/g,
+        '_')).html());\n\t\t}\n\t}\n\n\tfunction update_full_decriptions () {\n//\t\tif($('#productExtraInfoData').length){\n//\t\t\t$('#productExtraInfoData').html($('#full_desc_'+$('#productItemCode').text().replace(/\\W/g,
+        '_')).html());\n//\t\t}\n\t\t$('.full_desc_data').css('display','none');\n\t\t$('#full_desc_'+$('#productItemCode').text().replace(/\\W/g,
+        '_')).css('display','block');\n\t}\n\n\tfunction update_price_set () {\n\t\t$('.productPricing').css('display','none');\n\t\t$('#price_set_'+$('#productItemCode').text().replace(/\\W/g,
+        '_')).css('display','block');\n\t}\n\n  function update_image () {\n    var
+        elementSrc = $('#main_image_'+$('#productItemCode').text().replace(/\\W/g,
+        '_')).attr('src');\n    $('.ss-product-detail-image img').each(function(){\n
+        \     $(this).attr('src',elementSrc);\n    });\n    var source = elementSrc.replace(/\\?.+/,'').replace('/auto/thumbnail','');\n
+        \   $('.ss-product-detail-image a').attr('href',source);\n\n\t\t$('.secondary-images').css('display','none');\n\t\t$('#img_set_'+$('#productItemCode').text().replace(/\\W/g,
+        '_')).css('display','block');\n\n  }\n\n\tif($('#bulkPricing').length){\n\t\t$('#bulkPricing').html($('#bulk_prices_17760431').html());\n\t}\n\n\tfunction
+        update_cart_check() {\n    var itemcode = $('#productItemCode').text();\n
+        \   var _items = window.current_cart_items || {};\n    $('.cartCheckBlock').attr('id',
+        itemcode);\n    var form_button_text = (_items[itemcode] && _items[itemcode]
+        > 0) ? 'UPDATE' : 'ADD TO CART';\n    var form_amount_value = (_items[itemcode]
+        && _items[itemcode] > 0) ? _items[itemcode] : 1;\n    $('.cartAdd').text(form_button_text);\n
+        \   $('input.lists-qty').attr('value',form_amount_value).val(form_amount_value);\n
+        \   checkCart();\n\t}\n\n\tfunction show_action () {\n\t\t$('.cartHideActions').show();\n\t\t$('.cartPrompt').hide();\n\t}\n\n\n\t$(document).on('ready',
+        function(){\n\t\t$('#stock_notify').on('click', function(){\n\t\t\tvar notifyUrl
+        = '/auth/stock/create_request?product_code=' + $('#productItemCode').text();\n\t\t\t$.ajax
+        ({\n\t\t\t    url: notifyUrl,\n\t\t\t    success: function(data) {\n\t\t\t
+        \       var jsona = data;\n\t\t\t        if(jsona.status == 1){\n\t\t\t        \t$('#stock_notify').html(\"<i
+        class='fa fa-check'></i> You will be notified when this item is back in stock\");\n\t\t\t\t\t\t\t\talert(\"You
+        will be notified when this item is back in stock\");\n\t\t\t        }else{\n\t\t\t
+        \       \t$('#stock_notify').html(\"<i class='fa fa-info'></i> Could not subscribe
+        to notifications at this time, \" + json.message);\n\t\t\t\t\t\t\t\talert(\"Could
+        not subscribe to notifications at this time, \" + json.message);\n\t\t\t        }\n\t\t\t
+        \   },\n\t\t\t    error: function(data){\n\t\t\t    \t$('#stock_notify').html(\"<i
+        class='fa fa-info'></i> Could not subscribe to notifications at this time.
+        You may need to login and try again.\");\n\t\t\t\t\t\talert(\"Could not subscribe
+        to notifications at this time. You may need to login and try again.\");\n\t\t\t
+        \   }\n\t\t\t});\n\t\t});\n\t});\n\n\n</script>\n\n\n<div class=\"cartHideActions\"><div
+        class=\"cartCheckBlock\" id=\"B17010\">\n\n\n\t\t\t<button type=\"button\"
+        class=\"ss-qty-rem\">-</button>\n\t\t\t<input type=\"number\" min=\"1\" step=\"1\"
+        id=\"qty_1\" name=\"qty_1\" size=\"4\" value=\"1\" class=\"lists-qty\" />\n\t\t\t<button
+        type=\"button\" class=\"ss-qty-add\">+</button>\n\n\n\t\t\t<input type=\"hidden\"
+        name=\"product_1\" value=\"\" id=\"product_id_1\" />\n\t\t\t<button type=\"submit\"
+        class=\"buTTon cartAdd\" id=\"addToCartBtn\">ADD TO CART</button>\n\t\t\t<a
+        href=\"/app/auth/wishlist/registry/add_to_wishlist?product_1=17760431&qty_1=1\"
+        class=\"wishList\" id=\"wishListBtn\" rel=\"nofollow\"><i class=\"fa fa-heart-o\"></i>
+        <span>Add To Wishlist</span></a>\n</div></div>\n\n\n\n\t\t\t<span id=\"stockStatus\"
+        class=\"productStatus\">In Stock</span>\n\n\t\t\t<span class=\"stock_notify_option\"
+        style=\"display: none;\" id=\"showStockNotify\">\n\t\t\t\t<br /><span id=\"stock_notify\"><i
+        class=\"fa fa-info\"></i> Please notify me when this item is back in stock</span>\n\t\t\t</span>\n\n<br
+        />\n\n\n<div class=\"cartPrompt\">\n<p>Please choose an option to continue</p>\n</div>\n<style>\n.cartPrompt
+        { padding: 10px; margin: 0 0 1em 0; }\n.cartHideActions { display: none; }\n</style>\n\n<!--
+        //\n\t\t\t<a class=\"buTTon\" id=\"showPriceMatch\">PRICEMATCH</a>\n\t\t\t<a
+        href=\"/app/auth/wishlist/registry/add_to_wishlist?product_1=17760431&qty_1=1\"
+        class=\"buTTon\" id=\"wishListBtn\">WISHLIST</a>\n// -->\n\n\n\t</form>\n</div>\n\n\n\n\n<div
+        class=\"productPriceMatch\">\n<form id=\"priceMatchForm\" name=\"priceMatchForm\"
+        method=\"post\" action=\"/main/\">\n<input type=\"hidden\" name=\"c\" value=\"sb\"
+        />\n<input type=\"hidden\" name=\"sb_task\" value=\"form_submit\" />\n<input
+        type=\"hidden\" name=\"form_type\" value=\"pricematch\" />\n<input type=\"hidden\"
+        name=\"destination\" value=\"/shop/item/breeders-choice-cat-litter-30-litre?matchprice=1\"
+        />\n<input type=\"hidden\" name=\"product_title\" value=\"Breeders Choice
+        Cat Litter 30 Litre\" />\n<input type=\"hidden\" name=\"product_url\" value=\"/shop/item/breeders-choice-cat-litter-30-litre\"
+        />\n<input type=\"hidden\" name=\"product_price\" value=\"33.95\" />\n<h3>Request
+        Price Match</h3>\n<label>PRICE:</label><input type=\"text\" name=\"price_requested\"
+        value=\"\" /><br />\n<label>SOURCE:</label><input type=\"text\" name=\"source_requested\"
+        value=\"\" /><br /><label>&nbsp;</label><small>Please include full website
+        address</small><br />\n<label>YOUR NAME:</label><input type=\"text\" name=\"full_name\"
+        value=\"\" class=\"required\" /><br />\n<label>YOUR EMAIL:</label><input type=\"text\"
+        name=\"email\" value=\"\" class=\"required email\" /><br />\n<label>&nbsp;</label><button
+        type=\"submit\" name=\"submit\">REQUEST</button>\n</form>\n</div>\n<style>\n#productForm
+        a.buTTon { cursor: pointer; }\n#productForm a.buTTon.active { color: #999;
+        border-color: #999; }\n.productPriceMatch { padding: 9px; background: #fafafa;
+        display: none; border: 1px solid #efefef; margin: 0 0 1em 0; }\n.productPriceMatch
+        h3 { margin: 0; font-size: 18px; text-transform: uppercase; }\n.productPriceMatch
+        form { padding: 0; margin: 0; }\n.productPriceMatch label { display: inline-block;
+        min-width: 110px; font-size: 14px; }\n.productPriceMatch input { display:
+        inline-block; padding: 8px 10px !important; margin: 2px 0; min-width: 50%;
+        border: 1px solid #ccc; box-shadow: none !important; }\n.productPriceMatch
+        button { display: inline-block; border: none; background: #e6021c; color:
+        #fff; padding: 10px 20px; cursor: pointer; margin: 2px 0; border-radius: 0;
+        font-weight: bold; }\n.productPriceMatch button:hover { background: #000;
+        }\n</style>\n<script>\n$(document).ready(function() {\n\t$('#showPriceMatch').on('click',
+        function(){\n\t\t$('.productPriceMatch').slideToggle();\n\t\tif ($(this).hasClass('active'))
+        {\n\t\t\t$(this).removeClass('active');\n\t\t}\n\t\telse {\n\t\t\t$(this).addClass('active');\n\t\t}\n\t});\n});\n</script>\t\t\t\t\t</div>\n\t\t\t\t\t<p>&nbsp;</p>\n\t\t\t\t\t<div
+        class=\"productInfo\">\n\t\t\t\t\t\t\n\n\n\n<script type=\"text/javascript\">\n$(document).ready(function()
+        {\n\t$('div.productExtraInfoTitle').on('click', function(){\n\t\t$(this).siblings('div.productExtraInfoContent').slideToggle();\n\t\tif
+        ($(this).hasClass('hidden')) {\n\t\t\t$(this).removeClass('hidden');\n\t\t\t$(this).find('span').html('<i
+        class=\\\"fa fa-minus\\\"></i>');\n\t\t}\n\t\telse {\n\t\t\t$(this).addClass('hidden');\n\t\t\t$(this).find('span').html('<i
+        class=\\\"fa fa-plus\\\"></i>');\n\t\t}\n\t});\n});\n</script>\n\n<div id=\"productExtraInfo\">\n\n\t<div
+        class=\"full_desc_data\" id=\"full_desc_B17010\" data-area=\"descriptions\"
+        data-variation=\"B17010\" >\n\t\t<!-- div class=\"productExtraInfoBox\">\n\t\t\t<div
+        class=\"productExtraInfoTitle\"><h3>Description</h3> <span><i class=\"fa fa-minus\"></i></span></div>\n\t\t\t<div
+        class=\"productExtraInfoContent\">\n\t\t\t\t\t\t\t</div>\n\t\t</div -->\n\t\t\t\t\t\t\t\t<div
+        class=\"productExtraInfoBox\">\n\t\t\t\t<div class=\"productExtraInfoTitle\"><h3>Description</h3>
+        <span><i class=\"fa fa-minus\"></i></span></div>\n\t\t\t\t<div class=\"productExtraInfoContent\">\n\n<h2>Breeders
+        Choice Cat Litter 30 Litre</h2>\n<p>Breeders Choice Cat Litter 30 Litre is
+        made from 99% recycled paper, making it one of the most environmentally friendly
+        cat litters available. This lightweight, absorbent litter is virtually dust
+        free, making it ideal for cats and owners with respiratory sensitivities.
+        Breeders Choice absorbs moisture quickly and helps control odours naturally.</p>\n<p>Breeders
+        Choice is gentle on paws and suitable for cats and kittens of all ages. It
+        is also widely used for rabbits, guinea pigs and other small animals as bedding.
+        The litter is biodegradable and can be composted after use, reducing landfill
+        waste.</p>\n<p><strong>Key Benefits:</strong></p>\n<ul>\n<li>Made from 99%
+        recycled paper &ndash; eco-friendly choice</li>\n<li>Virtually dust free for
+        cleaner air</li>\n<li>Lightweight and easy to handle</li>\n<li>Absorbent with
+        natural odour control</li>\n<li>Gentle on paws &ndash; suitable for all ages</li>\n<li>Biodegradable
+        and compostable</li>\n</ul>\n<script type=\"application/ld+json\">// <![CDATA[\n{\n\"@context\":
+        \"https://schema.org\",\n\"@type\": \"Product\",\n\"name\": \"Breeders Choice
+        Cat Litter 30 Litre\",\n\"image\": \"https://www.petshopdirect.com.au/auto/thumbnail/persistent/catalogue_images/products/breeders-choice-cat-litter-30-litre.jpg\",\n\"description\":
+        \"Breeders Choice Cat Litter 30 Litre by Breeders Choice. Buy online at Pet
+        Shop Direct Australia with fast shipping.\",\n\"sku\": \"B17010\",\n\"gtin13\":
+        \"9315087170104\",\n\"mpn\": \"B17010\",\n\"brand\": {\n  \"@type\": \"Brand\",\n
+        \ \"name\": \"Breeders Choice\"\n},\n\"manufacturer\": {\n  \"@type\": \"Organization\",\n
+        \ \"name\": \"Breeders Choice\"\n},\n\"category\": \"Kitty Litter\",\n\"offers\":
+        {\n  \"@type\": \"Offer\",\n  \"url\": \"https://www.petshopdirect.com.au/shop/item/breeders-choice-cat-litter-30-litre\",\n
+        \ \"priceCurrency\": \"AUD\",\n  \"price\": \"33.95\",\n  \"priceValidUntil\":
+        \"2026-12-31\",\n  \"availability\": \"https://schema.org/InStock\",\n  \"itemCondition\":
+        \"https://schema.org/NewCondition\",\n  \"seller\": {\n    \"@type\": \"Organization\",\n
+        \   \"name\": \"Pet Shop Direct\"\n  },\n  \"shippingDetails\": {\n    \"@type\":
+        \"OfferShippingDetails\",\n    \"shippingDestination\": {\n      \"@type\":
+        \"DefinedRegion\",\n      \"addressCountry\": \"AU\"\n    }\n  }\n}\n}\n//
+        ]]></script>\n<script type=\"application/ld+json\">// <![CDATA[\n{\n\"@context\":
+        \"https://schema.org\",\n\"@type\": \"BreadcrumbList\",\n\"itemListElement\":
+        [\n  {\n    \"@type\": \"ListItem\",\n    \"position\": 1,\n    \"name\":
+        \"Home\",\n    \"item\": \"https://www.petshopdirect.com.au\"\n  },\n  {\n
+        \   \"@type\": \"ListItem\",\n    \"position\": 2,\n    \"name\": \"Cat\",\n
+        \   \"item\": \"https://www.petshopdirect.com.au/shop/category/cat\"\n  },\n
+        \ {\n    \"@type\": \"ListItem\",\n    \"position\": 3,\n    \"name\": \"Cat
+        Litter\",\n    \"item\": \"https://www.petshopdirect.com.au/shop/category/cat-litter\"\n
+        \ },\n  {\n    \"@type\": \"ListItem\",\n    \"position\": 4,\n    \"name\":
+        \"Breeders Choice Cat Litter 30 Litre\",\n    \"item\": \"https://www.petshopdirect.com.au/shop/item/breeders-choice-cat-litter-30-litre\"\n
+        \ }\n]\n}\n// ]]></script>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t\t\t\t\t\t\t\t<div
+        class=\"productExtraInfoBox\">\n\t\t\t\t<div class=\"productExtraInfoTitle
+        hidden\"><h3>Additional Info</h3> <span><i class=\"fa fa-plus\"></i></span></div>\n\t\t\t\t<div
+        class=\"productExtraInfoContent hidden\">\n\n<table>\n<tbody>\n<tr><td><strong>Brand</strong></td><td>Breeders
+        Choice</td></tr>\n<tr><td><strong>Product Code</strong></td><td>B17010</td></tr>\n<tr><td><strong>Litter
+        Type</strong></td><td>Recycled paper</td></tr>\n<tr><td><strong>Clumping</strong></td><td>No
+        (absorbent)</td></tr>\n<tr><td><strong>Scent</strong></td><td>Unscented</td></tr>\n<tr><td><strong>Net
+        Weight</strong></td><td>30Litre</td></tr>\n<tr><td><strong>Flushable</strong></td><td>No</td></tr>\n<tr><td><strong>Dust
+        Level</strong></td><td>Virtually dust-free</td></tr>\n<tr><td><strong>Suitable
+        For</strong></td><td>Cats and kittens</td></tr>\n</tbody>\n</table>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t\t\t\t\t\t\t\t<div
+        class=\"productExtraInfoBox\">\n\t\t\t\t<div class=\"productExtraInfoTitle
+        hidden\"><h3>Ingredients</h3> <span><i class=\"fa fa-plus\"></i></span></div>\n\t\t\t\t<div
+        class=\"productExtraInfoContent hidden\">\n\n<p><strong>Ingredients:</strong></p>\n<p>100%
+        recycled paper</p>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t\t\t\t\t\t\t\t<div class=\"productExtraInfoBox\">\n\t\t\t\t<div
+        class=\"productExtraInfoTitle hidden\"><h3>FAQ</h3> <span><i class=\"fa fa-plus\"></i></span></div>\n\t\t\t\t<div
+        class=\"productExtraInfoContent hidden\">\n\n<div class=\"product-faq\">\n<h3>Frequently
+        Asked Questions</h3>\n<div class=\"faq-item\">\n<p><strong>Is Breeders Choice
+        cat litter dust free?</strong></p>\n<p>Breeders Choice is virtually dust free,
+        making it an excellent choice for cats and owners with respiratory sensitivities.
+        The recycled paper composition produces minimal airborne particles.</p>\n</div>\n<div
+        class=\"faq-item\">\n<p><strong>Can Breeders Choice be used for rabbits?</strong></p>\n<p>Yes,
+        Breeders Choice is commonly used as bedding for rabbits, guinea pigs and other
+        small animals. It is safe, absorbent and gentle on small animal feet.</p>\n</div>\n<div
+        class=\"faq-item\">\n<p><strong>Is Breeders Choice environmentally friendly?</strong></p>\n<p>Yes,
+        Breeders Choice is made from 99% recycled paper and is itself biodegradable
+        and compostable. It diverts paper waste from landfill and can be composted
+        after use.</p>\n</div>\n<div class=\"faq-item\">\n<p><strong>How often should
+        I change Breeders Choice litter?</strong></p>\n<p>Remove solid waste daily
+        and replace the entire contents every 5-7 days for one cat. Multi-cat households
+        may need to change more frequently. Top up as needed between full changes.</p>\n</div>\n<div
+        class=\"faq-item\">\n<p><strong>Does Breeders Choice clump?</strong></p>\n<p>Breeders
+        Choice is a non-clumping litter. It absorbs moisture into the paper fibres
+        rather than forming clumps. This means you remove solid waste by scooping
+        and replace all litter periodically.</p>\n</div>\n</div>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\n\n\t\t\t<div
+        class=\"productExtraInfoBox\">\n\t\t\t\t<div class=\"productExtraInfoTitle
+        hidden\"><h3>Reviews</h3> <span><i class=\"fa fa-plus\"></i></span></div>\n\t\t\t\t<div
+        class=\"productExtraInfoContent hidden\">\n\n\n<div class=\"panel ss-comments\">\n<link
+        rel=\"stylesheet\" rev=\"stylesheet\" type=\"text/css\" href=\"/default/assets/comments_module/1.0/commenting.css\"
+        />\n<script type=\"text/javascript\" src=\"//sscdn.net/js/jquery.loader.js\"></script>\n<script
+        type=\"text/javascript\">\n    loader.jQuery({\n      version  : '1.8.2',\n
+        \     callback : function ($) {\n        $.plugin('comments', function(){return;});\n
+        \       $.plugin('rating', function(){return;});\n      }\n    });\n</script>\n\n<div
+        id=\"comments\">\n\n<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\"
+        width=\"100%\">\n  <tr>\n        <td width=\"60%\"><h3>0 Posted Comments</h3>\n
+        \       </td>\n    <td align=\"right\" valign=\"bottom\"></td>\n  </tr>\n
+        \ <tr>\n  \t<td colspan=\"2\" class=\"hr\">&nbsp;</td>\n  </tr>\n</table>\n\n<ul
+        style=\"margin-top:20px;\">\n</ul>\n\n\n<div id=\"post_comment_enabled\">\n<h3>Post
+        a Comment</h3>\n<div class=\"hr\">&nbsp;</div>\n\n<form action=\"/app/comments/html/update/product_breeders-choice-cat-litter-30-litre/new\"
+        enctype=\"application/x-www-form-urlencoded\" id=\"comment_form\" method=\"post\"
+        name=\"edit_object\">  <section class=\"section section-first default\">\n
+        <table width=\"100%\" class=\"tableOptions\">\n\n\n   <tr>\n    <td width=\"25%\"
+        class=\"right\">\n<label for=\"comment_form_name\">Name</label>    <small
+        class=\"asterisk\">*</small></td>\n    <td><input class=\"c_input\" id=\"comment_form_name\"
+        maxlength=\"40\" name=\"name\" size=\"40\" type=\"text\" value=\"\" />    </td>\n
+        \  </tr>\n\n\n\n   <tr>\n    <td width=\"25%\" class=\"right\">\n<label for=\"comment_form_email\">Email</label>
+        \   <small class=\"asterisk\">*</small></td>\n    <td><input class=\"c_input\"
+        id=\"comment_form_email\" maxlength=\"128\" name=\"email\" size=\"40\" type=\"text\"
+        value=\"\" />    </td>\n   </tr>\n\n\n\n   <tr>\n    <td width=\"25%\" class=\"right\">\n<label
+        for=\"starrating_\">Rating</label>    </td>\n    <td><script src=\"//sscdn.net/js/jquery.loader.js\"
+        type=\"text/javascript\"></script>\n<script type=\"text/javascript\">\n<!--\n
+        \   loader.jQuery({\n      version  : '1.4.2',\n      callback : function
+        ($) {\n        $.plugin('rating',function(){ return });\n      }\n    });\n//
+        -->\n</script>\n<input class=\"star\" id=\"starrating__1\" name=\"rating\"
+        type=\"radio\" value=\"1\" />  <input class=\"star\" id=\"starrating__2\"
+        name=\"rating\" type=\"radio\" value=\"2\" />  <input class=\"star\" id=\"starrating__3\"
+        name=\"rating\" type=\"radio\" value=\"3\" />  <input class=\"star\" id=\"starrating__4\"
+        name=\"rating\" type=\"radio\" value=\"4\" />  <input class=\"star\" id=\"starrating__5\"
+        name=\"rating\" type=\"radio\" value=\"5\" />     </td>\n   </tr>\n\n\n\n\n\n\n
+        \  <tr>\n    <td width=\"25%\" class=\"right\">\n<label for=\"comment_form_message\">Comment</label>
+        \   <small class=\"asterisk\">*</small></td>\n    <td><textarea class=\"textarea\"
+        cols=\"58\" id=\"comment_form_message\" name=\"message\" rows=\"10\" style=\"float:left\"></textarea>
+        \   </td>\n   </tr>\n\n\n\n   <tr>\n    <td width=\"25%\" class=\"right\">\n<label
+        for=\"comment_form_captcha\">Security</label>    <small class=\"asterisk\">*</small></td>\n
+        \   <td><span>What is 13 + 7?</span>\n<input type=\"hidden\" name=\"comment_form_captcha_randquestion\"
+        id=\"comment_form_captcha_randquestion\" value=\"13 + 7\" />\n<input type=\"hidden\"
+        name=\"comment_form_captcha_randtotal\" id=\"comment_form_captcha_randtotal\"
+        value=\"{SHA}kQMq17vLbPcodejoIH3PuoAXP3w=\" />\n<input type=\"text\" name=\"comment_form_captcha\"
+        class=\"c_input\" id=\"comment_form_captcha\" size=\"6\" maxlength=\"6\" />\n
+        \   </td>\n   </tr>\n\n </table>\n</section>\n<p class=\"savePrefs\">\n<input
+        class=\"button\" id=\"comment_form_submit\" name=\"submit\" type=\"submit\"
+        value=\"Post Comment\" /></p>\n</form></div>\n\n\n</div>\n\n<script type=\"text/javascript\"
+        src=\"//sscdn.net/js/jquery.loader.js\"></script>\n<script type=\"text/javascript\">\n
+        \   loader.jQuery({\n      version  : '1.8.2',\n      callback : function
+        ($) {\n        $.plugin('comments',function(){\n\t\t\t\t\tinit_comments($);\n
+        \       });\n      }\n    });\n\n\nfunction init_comments ($) {\n\n\tvar url
+        = '/app/comments/ajax/update/product_breeders-choice-cat-litter-30-litre/new';\n\t$('#comment_form').ajaxForm({\n\t\turl
+        \    : url,\n\t\ttarget  : '#comments'\n\t});\n\n\n}\n\n</script>\n\n</div>\n<style
+        type=\"text/css\">\n/* #comments .tableOptions tr:nth-child(4) { display:
+        none; } */\n#comments .tableOptions tr td:nth-child(1) { width: auto !important;
+        min-width: 10%;  }\n#comments li { background: none; border: none; padding:
+        0; margin: 0 0 1em 0; }\n#comments div.c_info { background: none; padding:
+        5px; }\n#comments div.c_info i { color: #e6021c; }\n#comments div.c_body {
+        background: #fafafa; border: 1px solid #efefef; }\n#comments td.hr,\n#comments
+        div.hr { background: none; border-bottom: 1px solid #ccc; margin: 0 0 1em
+        0; }\n\n#comments h4 { margin: 0; font-size: 18px; text-transform: uppercase;
+        }\n#comments form { padding: 10px; margin: 0; background: #fafafa; border:
+        1px solid #efefef; }\n#comments label { display: inline-block; font-size:
+        14px; text-transform: uppercase; }\n#comments input,\n#comments textarea {
+        display: inline-block; padding: 8px 10px; margin: 2px 0; border: 1px solid
+        #ccc; box-shadow: none; }\n#comments #comment_form_submit { display: inline-block;
+        border: none; background: #d7006d; color: #fff; padding: 10px 20px; cursor:
+        pointer; margin: 2px 0; border-radius: 25px; font-weight: bold !important;
+        text-shadow: none !important; text-transform: uppercase; }\n#comments #comment_form_submit:hover
+        {\n  background: #fff;\n  color: #d7006d;\n  box-shadow: inset 0 0 0 2px #d7006d;\n
+        \ text-decoration: none;\n  }\n</style>\n<script type=\"text/javascript\">\njQuery(document).ready(function()
+        {\n  jQuery('#starrating__5').trigger('click');\n});\n</script>\n\n\t\t\t\t</div>\n\t\t\t</div>\n\n\n\n\n\t</div>\n\t\n\t\t\t<div
+        class=\"full_desc_data\" id=\"full_desc_BREEDERSCHOICE_P\" data-area=\"descriptions\"
+        data-variation=\"BREEDERSCHOICE-P\" style=\"display: none;\">\n\t\t<!-- div
+        class=\"productExtraInfoBox\">\n\t\t\t<div class=\"productExtraInfoTitle\"><h3>Description</h3>
+        <span><i class=\"fa fa-minus\"></i></span></div>\n\t\t\t<div class=\"productExtraInfoContent\">\n\t\t\t\t\t\t\t</div>\n\t\t</div
+        -->\n\t\t\t\t\t\t\t\t<div class=\"productExtraInfoBox\">\n\t\t\t\t<div class=\"productExtraInfoTitle\"><h3>Description</h3>
+        <span><i class=\"fa fa-minus\"></i></span></div>\n\t\t\t\t<div class=\"productExtraInfoContent\">\n\n<h2>Breeders
+        Choice Cat Litter</h2>\n<p>Breeders Choice Cat Litter is made from 99% recycled
+        paper, making it one of the most environmentally friendly cat litters available.
+        This lightweight, absorbent litter is virtually dust free, making it ideal
+        for cats and owners with respiratory sensitivities. Breeders Choice absorbs
+        moisture quickly and helps control odours naturally.</p>\n<p>Breeders Choice
+        is gentle on paws and suitable for cats and kittens of all ages. It is also
+        widely used for rabbits, guinea pigs and other small animals as bedding. The
+        litter is biodegradable and can be composted after use, reducing landfill
+        waste.</p>\n<p><strong>Key Benefits:</strong></p>\n<ul>\n<li>Made from 99%
+        recycled paper &ndash; eco-friendly choice</li>\n<li>Virtually dust free for
+        cleaner air</li>\n<li>Lightweight and easy to handle</li>\n<li>Absorbent with
+        natural odour control</li>\n<li>Gentle on paws &ndash; suitable for all ages</li>\n<li>Biodegradable
+        and compostable</li>\n</ul>\n<script type=\"application/ld+json\">// <![CDATA[\n{\n
+        \"@context\": \"https://schema.org\",\n \"@type\": \"Product\",\n \"name\":
+        \"Breeders Choice Cat Litter\",\n \"image\": \"https://www.petshopdirect.com.au/auto/thumbnail/persistent/catalogue_images/products/breeders-choice-cat-litter.jpg\",\n
+        \"description\": \"Breeders Choice Cat Litter by Breeders Choice. Buy online
+        at Pet Shop Direct Australia with fast shipping.\",\n \"sku\": \"BREEDERSCHOICE-P\",\n
+        \"mpn\": \"BREEDERSCHOICE-P\",\n \"brand\": {\n   \"@type\": \"Brand\",\n
+        \  \"name\": \"Breeders Choice\"\n },\n \"manufacturer\": {\n   \"@type\":
+        \"Organization\",\n   \"name\": \"Breeders Choice\"\n },\n \"category\": \"Kitten\",\n
+        \"offers\": {\n   \"@type\": \"Offer\",\n   \"url\": \"https://www.petshopdirect.com.au/shop/item/breeders-choice-cat-litter\",\n
+        \  \"priceCurrency\": \"AUD\",\n   \"price\": \"20.95\",\n   \"priceValidUntil\":
+        \"2026-12-31\",\n   \"availability\": \"https://schema.org/InStock\",\n   \"itemCondition\":
+        \"https://schema.org/NewCondition\",\n   \"seller\": {\n     \"@type\": \"Organization\",\n
+        \    \"name\": \"Pet Shop Direct\"\n   },\n   \"shippingDetails\": {\n     \"@type\":
+        \"OfferShippingDetails\",\n     \"shippingDestination\": {\n       \"@type\":
+        \"DefinedRegion\",\n       \"addressCountry\": \"AU\"\n     }\n   }\n }\n}\n//
+        ]]></script>\n<script type=\"application/ld+json\">// <![CDATA[\n{\n \"@context\":
+        \"https://schema.org\",\n \"@type\": \"BreadcrumbList\",\n \"itemListElement\":
+        [\n   {\n     \"@type\": \"ListItem\",\n     \"position\": 1,\n     \"name\":
+        \"Home\",\n     \"item\": \"https://www.petshopdirect.com.au\"\n   },\n   {\n
+        \    \"@type\": \"ListItem\",\n     \"position\": 2,\n     \"name\": \"Cat\",\n
+        \    \"item\": \"https://www.petshopdirect.com.au/shop/category/cat\"\n   },\n
+        \  {\n     \"@type\": \"ListItem\",\n     \"position\": 3,\n     \"name\":
+        \"Kitten\",\n     \"item\": \"https://www.petshopdirect.com.au/shop/category/kitten\"\n
+        \  },\n   {\n     \"@type\": \"ListItem\",\n     \"position\": 4,\n     \"name\":
+        \"Breeders Choice Cat Litter\",\n     \"item\": \"https://www.petshopdirect.com.au/shop/item/breeders-choice-cat-litter\"\n
+        \  }\n ]\n}\n// ]]></script>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t\t\t\t\t\t\t\t<div
+        class=\"productExtraInfoBox\">\n\t\t\t\t<div class=\"productExtraInfoTitle
+        hidden\"><h3>Additional Info</h3> <span><i class=\"fa fa-plus\"></i></span></div>\n\t\t\t\t<div
+        class=\"productExtraInfoContent hidden\">\n\n<table>\n<tbody>\n<tr><td><strong>Brand</strong></td><td>Breeders
+        Choice</td></tr>\n<tr><td><strong>Product Code</strong></td><td>BREEDERSCHOICE-P</td></tr>\n<tr><td><strong>Litter
+        Type</strong></td><td>Recycled paper</td></tr>\n<tr><td><strong>Clumping</strong></td><td>No
+        (absorbent)</td></tr>\n<tr><td><strong>Scent</strong></td><td>Unscented</td></tr>\n<tr><td><strong>Net
+        Weight</strong></td><td>5.8kg</td></tr>\n<tr><td><strong>Flushable</strong></td><td>No</td></tr>\n<tr><td><strong>Dust
+        Level</strong></td><td>Virtually dust-free</td></tr>\n<tr><td><strong>Suitable
+        For</strong></td><td>Cats and kittens</td></tr>\n</tbody>\n</table>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t\t\t\t\t\t\t\t<div
+        class=\"productExtraInfoBox\">\n\t\t\t\t<div class=\"productExtraInfoTitle
+        hidden\"><h3>Ingredients</h3> <span><i class=\"fa fa-plus\"></i></span></div>\n\t\t\t\t<div
+        class=\"productExtraInfoContent hidden\">\n\n<p><strong>Ingredients:</strong></p>\n<p>100%
+        recycled paper</p>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t\t\t\t\t\t\t\t<div class=\"productExtraInfoBox\">\n\t\t\t\t<div
+        class=\"productExtraInfoTitle hidden\"><h3>FAQ</h3> <span><i class=\"fa fa-plus\"></i></span></div>\n\t\t\t\t<div
+        class=\"productExtraInfoContent hidden\">\n\n<div class=\"product-faq\">\n<h3>Frequently
+        Asked Questions</h3>\n<div class=\"faq-item\">\n<p><strong>Is Breeders Choice
+        cat litter dust free?</strong></p>\n<p>Breeders Choice is virtually dust free,
+        making it an excellent choice for cats and owners with respiratory sensitivities.
+        The recycled paper composition produces minimal airborne particles.</p>\n</div>\n<div
+        class=\"faq-item\">\n<p><strong>Can Breeders Choice be used for rabbits?</strong></p>\n<p>Yes,
+        Breeders Choice is commonly used as bedding for rabbits, guinea pigs and other
+        small animals. It is safe, absorbent and gentle on small animal feet.</p>\n</div>\n<div
+        class=\"faq-item\">\n<p><strong>Is Breeders Choice environmentally friendly?</strong></p>\n<p>Yes,
+        Breeders Choice is made from 99% recycled paper and is itself biodegradable
+        and compostable. It diverts paper waste from landfill and can be composted
+        after use.</p>\n</div>\n<div class=\"faq-item\">\n<p><strong>How often should
+        I change Breeders Choice litter?</strong></p>\n<p>Remove solid waste daily
+        and replace the entire contents every 5-7 days for one cat. Multi-cat households
+        may need to change more frequently. Top up as needed between full changes.</p>\n</div>\n<div
+        class=\"faq-item\">\n<p><strong>Does Breeders Choice clump?</strong></p>\n<p>Breeders
+        Choice is a non-clumping litter. It absorbs moisture into the paper fibres
+        rather than forming clumps. This means you remove solid waste by scooping
+        and replace all litter periodically.</p>\n</div>\n</div>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\n\n\t\t\t<div
+        class=\"productExtraInfoBox\">\n\t\t\t\t<div class=\"productExtraInfoTitle
+        hidden\"><h3>Reviews</h3> <span><i class=\"fa fa-plus\"></i></span></div>\n\t\t\t\t<div
+        class=\"productExtraInfoContent hidden\">\n\n\n<div class=\"panel ss-comments\">\n<link
+        rel=\"stylesheet\" rev=\"stylesheet\" type=\"text/css\" href=\"/default/assets/comments_module/1.0/commenting.css\"
+        />\n<script type=\"text/javascript\" src=\"//sscdn.net/js/jquery.loader.js\"></script>\n<script
+        type=\"text/javascript\">\n    loader.jQuery({\n      version  : '1.8.2',\n
+        \     callback : function ($) {\n        $.plugin('comments', function(){return;});\n
+        \       $.plugin('rating', function(){return;});\n      }\n    });\n</script>\n\n<div
+        id=\"comments\">\n\n<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\"
+        width=\"100%\">\n  <tr>\n        <td width=\"60%\"><h3>0 Posted Comments</h3>\n
+        \       </td>\n    <td align=\"right\" valign=\"bottom\"></td>\n  </tr>\n
+        \ <tr>\n  \t<td colspan=\"2\" class=\"hr\">&nbsp;</td>\n  </tr>\n</table>\n\n<ul
+        style=\"margin-top:20px;\">\n</ul>\n\n\n<div id=\"post_comment_enabled\">\n<h3>Post
+        a Comment</h3>\n<div class=\"hr\">&nbsp;</div>\n\n<form action=\"/app/comments/html/update/product_breeders-choice-cat-litter-30-litre/new\"
+        enctype=\"application/x-www-form-urlencoded\" id=\"comment_form\" method=\"post\"
+        name=\"edit_object\">  <section class=\"section section-first default\">\n
+        <table width=\"100%\" class=\"tableOptions\">\n\n\n   <tr>\n    <td width=\"25%\"
+        class=\"right\">\n<label for=\"comment_form_name\">Name</label>    <small
+        class=\"asterisk\">*</small></td>\n    <td><input class=\"c_input\" id=\"comment_form_name\"
+        maxlength=\"40\" name=\"name\" size=\"40\" type=\"text\" value=\"\" />    </td>\n
+        \  </tr>\n\n\n\n   <tr>\n    <td width=\"25%\" class=\"right\">\n<label for=\"comment_form_email\">Email</label>
+        \   <small class=\"asterisk\">*</small></td>\n    <td><input class=\"c_input\"
+        id=\"comment_form_email\" maxlength=\"128\" name=\"email\" size=\"40\" type=\"text\"
+        value=\"\" />    </td>\n   </tr>\n\n\n\n   <tr>\n    <td width=\"25%\" class=\"right\">\n<label
+        for=\"starrating_\">Rating</label>    </td>\n    <td><script src=\"//sscdn.net/js/jquery.loader.js\"
+        type=\"text/javascript\"></script>\n<script type=\"text/javascript\">\n<!--\n
+        \   loader.jQuery({\n      version  : '1.4.2',\n      callback : function
+        ($) {\n        $.plugin('rating',function(){ return });\n      }\n    });\n//
+        -->\n</script>\n<input class=\"star\" id=\"starrating__1\" name=\"rating\"
+        type=\"radio\" value=\"1\" />  <input class=\"star\" id=\"starrating__2\"
+        name=\"rating\" type=\"radio\" value=\"2\" />  <input class=\"star\" id=\"starrating__3\"
+        name=\"rating\" type=\"radio\" value=\"3\" />  <input class=\"star\" id=\"starrating__4\"
+        name=\"rating\" type=\"radio\" value=\"4\" />  <input class=\"star\" id=\"starrating__5\"
+        name=\"rating\" type=\"radio\" value=\"5\" />     </td>\n   </tr>\n\n\n\n\n\n\n
+        \  <tr>\n    <td width=\"25%\" class=\"right\">\n<label for=\"comment_form_message\">Comment</label>
+        \   <small class=\"asterisk\">*</small></td>\n    <td><textarea class=\"textarea\"
+        cols=\"58\" id=\"comment_form_message\" name=\"message\" rows=\"10\" style=\"float:left\"></textarea>
+        \   </td>\n   </tr>\n\n\n\n   <tr>\n    <td width=\"25%\" class=\"right\">\n<label
+        for=\"comment_form_captcha\">Security</label>    <small class=\"asterisk\">*</small></td>\n
+        \   <td><span>What is 17 + 1?</span>\n<input type=\"hidden\" name=\"comment_form_captcha_randquestion\"
+        id=\"comment_form_captcha_randquestion\" value=\"17 + 1\" />\n<input type=\"hidden\"
+        name=\"comment_form_captcha_randtotal\" id=\"comment_form_captcha_randtotal\"
+        value=\"{SHA}nmpVtrRWPmUqI76dYjylBVw1aUA=\" />\n<input type=\"text\" name=\"comment_form_captcha\"
+        class=\"c_input\" id=\"comment_form_captcha\" size=\"6\" maxlength=\"6\" />\n
+        \   </td>\n   </tr>\n\n </table>\n</section>\n<p class=\"savePrefs\">\n<input
+        class=\"button\" id=\"comment_form_submit\" name=\"submit\" type=\"submit\"
+        value=\"Post Comment\" /></p>\n</form></div>\n\n\n</div>\n\n<script type=\"text/javascript\"
+        src=\"//sscdn.net/js/jquery.loader.js\"></script>\n<script type=\"text/javascript\">\n
+        \   loader.jQuery({\n      version  : '1.8.2',\n      callback : function
+        ($) {\n        $.plugin('comments',function(){\n\t\t\t\t\tinit_comments($);\n
+        \       });\n      }\n    });\n\n\nfunction init_comments ($) {\n\n\tvar url
+        = '/app/comments/ajax/update/product_breeders-choice-cat-litter-30-litre/new';\n\t$('#comment_form').ajaxForm({\n\t\turl
+        \    : url,\n\t\ttarget  : '#comments'\n\t});\n\n\n}\n\n</script>\n\n</div>\n<style
+        type=\"text/css\">\n/* #comments .tableOptions tr:nth-child(4) { display:
+        none; } */\n#comments .tableOptions tr td:nth-child(1) { width: auto !important;
+        min-width: 10%;  }\n#comments li { background: none; border: none; padding:
+        0; margin: 0 0 1em 0; }\n#comments div.c_info { background: none; padding:
+        5px; }\n#comments div.c_info i { color: #e6021c; }\n#comments div.c_body {
+        background: #fafafa; border: 1px solid #efefef; }\n#comments td.hr,\n#comments
+        div.hr { background: none; border-bottom: 1px solid #ccc; margin: 0 0 1em
+        0; }\n\n#comments h4 { margin: 0; font-size: 18px; text-transform: uppercase;
+        }\n#comments form { padding: 10px; margin: 0; background: #fafafa; border:
+        1px solid #efefef; }\n#comments label { display: inline-block; font-size:
+        14px; text-transform: uppercase; }\n#comments input,\n#comments textarea {
+        display: inline-block; padding: 8px 10px; margin: 2px 0; border: 1px solid
+        #ccc; box-shadow: none; }\n#comments #comment_form_submit { display: inline-block;
+        border: none; background: #d7006d; color: #fff; padding: 10px 20px; cursor:
+        pointer; margin: 2px 0; border-radius: 25px; font-weight: bold !important;
+        text-shadow: none !important; text-transform: uppercase; }\n#comments #comment_form_submit:hover
+        {\n  background: #fff;\n  color: #d7006d;\n  box-shadow: inset 0 0 0 2px #d7006d;\n
+        \ text-decoration: none;\n  }\n</style>\n<script type=\"text/javascript\">\njQuery(document).ready(function()
+        {\n  jQuery('#starrating__5').trigger('click');\n});\n</script>\n\n\t\t\t\t</div>\n\t\t\t</div>\n\n\n\n\n\t</div>\n\t\t\t\t<div
+        class=\"full_desc_data\" id=\"full_desc_B17010\" data-area=\"descriptions\"
+        data-variation=\"B17010\" style=\"display: none;\">\n\t\t<!-- div class=\"productExtraInfoBox\">\n\t\t\t<div
+        class=\"productExtraInfoTitle\"><h3>Description</h3> <span><i class=\"fa fa-minus\"></i></span></div>\n\t\t\t<div
+        class=\"productExtraInfoContent\">\n\t\t\t\t\t\t\t</div>\n\t\t</div -->\n\t\t\t\t\t\t\t\t<div
+        class=\"productExtraInfoBox\">\n\t\t\t\t<div class=\"productExtraInfoTitle\"><h3>Description</h3>
+        <span><i class=\"fa fa-minus\"></i></span></div>\n\t\t\t\t<div class=\"productExtraInfoContent\">\n\n<h2>Breeders
+        Choice Cat Litter 30 Litre</h2>\n<p>Breeders Choice Cat Litter 30 Litre is
+        made from 99% recycled paper, making it one of the most environmentally friendly
+        cat litters available. This lightweight, absorbent litter is virtually dust
+        free, making it ideal for cats and owners with respiratory sensitivities.
+        Breeders Choice absorbs moisture quickly and helps control odours naturally.</p>\n<p>Breeders
+        Choice is gentle on paws and suitable for cats and kittens of all ages. It
+        is also widely used for rabbits, guinea pigs and other small animals as bedding.
+        The litter is biodegradable and can be composted after use, reducing landfill
+        waste.</p>\n<p><strong>Key Benefits:</strong></p>\n<ul>\n<li>Made from 99%
+        recycled paper &ndash; eco-friendly choice</li>\n<li>Virtually dust free for
+        cleaner air</li>\n<li>Lightweight and easy to handle</li>\n<li>Absorbent with
+        natural odour control</li>\n<li>Gentle on paws &ndash; suitable for all ages</li>\n<li>Biodegradable
+        and compostable</li>\n</ul>\n<script type=\"application/ld+json\">// <![CDATA[\n{\n\"@context\":
+        \"https://schema.org\",\n\"@type\": \"Product\",\n\"name\": \"Breeders Choice
+        Cat Litter 30 Litre\",\n\"image\": \"https://www.petshopdirect.com.au/auto/thumbnail/persistent/catalogue_images/products/breeders-choice-cat-litter-30-litre.jpg\",\n\"description\":
+        \"Breeders Choice Cat Litter 30 Litre by Breeders Choice. Buy online at Pet
+        Shop Direct Australia with fast shipping.\",\n\"sku\": \"B17010\",\n\"gtin13\":
+        \"9315087170104\",\n\"mpn\": \"B17010\",\n\"brand\": {\n  \"@type\": \"Brand\",\n
+        \ \"name\": \"Breeders Choice\"\n},\n\"manufacturer\": {\n  \"@type\": \"Organization\",\n
+        \ \"name\": \"Breeders Choice\"\n},\n\"category\": \"Kitty Litter\",\n\"offers\":
+        {\n  \"@type\": \"Offer\",\n  \"url\": \"https://www.petshopdirect.com.au/shop/item/breeders-choice-cat-litter-30-litre\",\n
+        \ \"priceCurrency\": \"AUD\",\n  \"price\": \"33.95\",\n  \"priceValidUntil\":
+        \"2026-12-31\",\n  \"availability\": \"https://schema.org/InStock\",\n  \"itemCondition\":
+        \"https://schema.org/NewCondition\",\n  \"seller\": {\n    \"@type\": \"Organization\",\n
+        \   \"name\": \"Pet Shop Direct\"\n  },\n  \"shippingDetails\": {\n    \"@type\":
+        \"OfferShippingDetails\",\n    \"shippingDestination\": {\n      \"@type\":
+        \"DefinedRegion\",\n      \"addressCountry\": \"AU\"\n    }\n  }\n}\n}\n//
+        ]]></script>\n<script type=\"application/ld+json\">// <![CDATA[\n{\n\"@context\":
+        \"https://schema.org\",\n\"@type\": \"BreadcrumbList\",\n\"itemListElement\":
+        [\n  {\n    \"@type\": \"ListItem\",\n    \"position\": 1,\n    \"name\":
+        \"Home\",\n    \"item\": \"https://www.petshopdirect.com.au\"\n  },\n  {\n
+        \   \"@type\": \"ListItem\",\n    \"position\": 2,\n    \"name\": \"Cat\",\n
+        \   \"item\": \"https://www.petshopdirect.com.au/shop/category/cat\"\n  },\n
+        \ {\n    \"@type\": \"ListItem\",\n    \"position\": 3,\n    \"name\": \"Cat
+        Litter\",\n    \"item\": \"https://www.petshopdirect.com.au/shop/category/cat-litter\"\n
+        \ },\n  {\n    \"@type\": \"ListItem\",\n    \"position\": 4,\n    \"name\":
+        \"Breeders Choice Cat Litter 30 Litre\",\n    \"item\": \"https://www.petshopdirect.com.au/shop/item/breeders-choice-cat-litter-30-litre\"\n
+        \ }\n]\n}\n// ]]></script>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t\t\t\t\t\t\t\t<div
+        class=\"productExtraInfoBox\">\n\t\t\t\t<div class=\"productExtraInfoTitle
+        hidden\"><h3>Additional Info</h3> <span><i class=\"fa fa-plus\"></i></span></div>\n\t\t\t\t<div
+        class=\"productExtraInfoContent hidden\">\n\n<table>\n<tbody>\n<tr><td><strong>Brand</strong></td><td>Breeders
+        Choice</td></tr>\n<tr><td><strong>Product Code</strong></td><td>B17010</td></tr>\n<tr><td><strong>Litter
+        Type</strong></td><td>Recycled paper</td></tr>\n<tr><td><strong>Clumping</strong></td><td>No
+        (absorbent)</td></tr>\n<tr><td><strong>Scent</strong></td><td>Unscented</td></tr>\n<tr><td><strong>Net
+        Weight</strong></td><td>30Litre</td></tr>\n<tr><td><strong>Flushable</strong></td><td>No</td></tr>\n<tr><td><strong>Dust
+        Level</strong></td><td>Virtually dust-free</td></tr>\n<tr><td><strong>Suitable
+        For</strong></td><td>Cats and kittens</td></tr>\n</tbody>\n</table>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t\t\t\t\t\t\t\t<div
+        class=\"productExtraInfoBox\">\n\t\t\t\t<div class=\"productExtraInfoTitle
+        hidden\"><h3>Ingredients</h3> <span><i class=\"fa fa-plus\"></i></span></div>\n\t\t\t\t<div
+        class=\"productExtraInfoContent hidden\">\n\n<p><strong>Ingredients:</strong></p>\n<p>100%
+        recycled paper</p>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t\t\t\t\t\t\t\t<div class=\"productExtraInfoBox\">\n\t\t\t\t<div
+        class=\"productExtraInfoTitle hidden\"><h3>FAQ</h3> <span><i class=\"fa fa-plus\"></i></span></div>\n\t\t\t\t<div
+        class=\"productExtraInfoContent hidden\">\n\n<div class=\"product-faq\">\n<h3>Frequently
+        Asked Questions</h3>\n<div class=\"faq-item\">\n<p><strong>Is Breeders Choice
+        cat litter dust free?</strong></p>\n<p>Breeders Choice is virtually dust free,
+        making it an excellent choice for cats and owners with respiratory sensitivities.
+        The recycled paper composition produces minimal airborne particles.</p>\n</div>\n<div
+        class=\"faq-item\">\n<p><strong>Can Breeders Choice be used for rabbits?</strong></p>\n<p>Yes,
+        Breeders Choice is commonly used as bedding for rabbits, guinea pigs and other
+        small animals. It is safe, absorbent and gentle on small animal feet.</p>\n</div>\n<div
+        class=\"faq-item\">\n<p><strong>Is Breeders Choice environmentally friendly?</strong></p>\n<p>Yes,
+        Breeders Choice is made from 99% recycled paper and is itself biodegradable
+        and compostable. It diverts paper waste from landfill and can be composted
+        after use.</p>\n</div>\n<div class=\"faq-item\">\n<p><strong>How often should
+        I change Breeders Choice litter?</strong></p>\n<p>Remove solid waste daily
+        and replace the entire contents every 5-7 days for one cat. Multi-cat households
+        may need to change more frequently. Top up as needed between full changes.</p>\n</div>\n<div
+        class=\"faq-item\">\n<p><strong>Does Breeders Choice clump?</strong></p>\n<p>Breeders
+        Choice is a non-clumping litter. It absorbs moisture into the paper fibres
+        rather than forming clumps. This means you remove solid waste by scooping
+        and replace all litter periodically.</p>\n</div>\n</div>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\n\n\t\t\t<div
+        class=\"productExtraInfoBox\">\n\t\t\t\t<div class=\"productExtraInfoTitle
+        hidden\"><h3>Reviews</h3> <span><i class=\"fa fa-plus\"></i></span></div>\n\t\t\t\t<div
+        class=\"productExtraInfoContent hidden\">\n\n\n<div class=\"panel ss-comments\">\n<link
+        rel=\"stylesheet\" rev=\"stylesheet\" type=\"text/css\" href=\"/default/assets/comments_module/1.0/commenting.css\"
+        />\n<script type=\"text/javascript\" src=\"//sscdn.net/js/jquery.loader.js\"></script>\n<script
+        type=\"text/javascript\">\n    loader.jQuery({\n      version  : '1.8.2',\n
+        \     callback : function ($) {\n        $.plugin('comments', function(){return;});\n
+        \       $.plugin('rating', function(){return;});\n      }\n    });\n</script>\n\n<div
+        id=\"comments\">\n\n<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\"
+        width=\"100%\">\n  <tr>\n        <td width=\"60%\"><h3>0 Posted Comments</h3>\n
+        \       </td>\n    <td align=\"right\" valign=\"bottom\"></td>\n  </tr>\n
+        \ <tr>\n  \t<td colspan=\"2\" class=\"hr\">&nbsp;</td>\n  </tr>\n</table>\n\n<ul
+        style=\"margin-top:20px;\">\n</ul>\n\n\n<div id=\"post_comment_enabled\">\n<h3>Post
+        a Comment</h3>\n<div class=\"hr\">&nbsp;</div>\n\n<form action=\"/app/comments/html/update/product_breeders-choice-cat-litter-30-litre/new\"
+        enctype=\"application/x-www-form-urlencoded\" id=\"comment_form\" method=\"post\"
+        name=\"edit_object\">  <section class=\"section section-first default\">\n
+        <table width=\"100%\" class=\"tableOptions\">\n\n\n   <tr>\n    <td width=\"25%\"
+        class=\"right\">\n<label for=\"comment_form_name\">Name</label>    <small
+        class=\"asterisk\">*</small></td>\n    <td><input class=\"c_input\" id=\"comment_form_name\"
+        maxlength=\"40\" name=\"name\" size=\"40\" type=\"text\" value=\"\" />    </td>\n
+        \  </tr>\n\n\n\n   <tr>\n    <td width=\"25%\" class=\"right\">\n<label for=\"comment_form_email\">Email</label>
+        \   <small class=\"asterisk\">*</small></td>\n    <td><input class=\"c_input\"
+        id=\"comment_form_email\" maxlength=\"128\" name=\"email\" size=\"40\" type=\"text\"
+        value=\"\" />    </td>\n   </tr>\n\n\n\n   <tr>\n    <td width=\"25%\" class=\"right\">\n<label
+        for=\"starrating_\">Rating</label>    </td>\n    <td><script src=\"//sscdn.net/js/jquery.loader.js\"
+        type=\"text/javascript\"></script>\n<script type=\"text/javascript\">\n<!--\n
+        \   loader.jQuery({\n      version  : '1.4.2',\n      callback : function
+        ($) {\n        $.plugin('rating',function(){ return });\n      }\n    });\n//
+        -->\n</script>\n<input class=\"star\" id=\"starrating__1\" name=\"rating\"
+        type=\"radio\" value=\"1\" />  <input class=\"star\" id=\"starrating__2\"
+        name=\"rating\" type=\"radio\" value=\"2\" />  <input class=\"star\" id=\"starrating__3\"
+        name=\"rating\" type=\"radio\" value=\"3\" />  <input class=\"star\" id=\"starrating__4\"
+        name=\"rating\" type=\"radio\" value=\"4\" />  <input class=\"star\" id=\"starrating__5\"
+        name=\"rating\" type=\"radio\" value=\"5\" />     </td>\n   </tr>\n\n\n\n\n\n\n
+        \  <tr>\n    <td width=\"25%\" class=\"right\">\n<label for=\"comment_form_message\">Comment</label>
+        \   <small class=\"asterisk\">*</small></td>\n    <td><textarea class=\"textarea\"
+        cols=\"58\" id=\"comment_form_message\" name=\"message\" rows=\"10\" style=\"float:left\"></textarea>
+        \   </td>\n   </tr>\n\n\n\n   <tr>\n    <td width=\"25%\" class=\"right\">\n<label
+        for=\"comment_form_captcha\">Security</label>    <small class=\"asterisk\">*</small></td>\n
+        \   <td><span>What is 38 + 3?</span>\n<input type=\"hidden\" name=\"comment_form_captcha_randquestion\"
+        id=\"comment_form_captcha_randquestion\" value=\"38 + 3\" />\n<input type=\"hidden\"
+        name=\"comment_form_captcha_randtotal\" id=\"comment_form_captcha_randtotal\"
+        value=\"{SHA}dh8issFZPQu4fgtgb5kLpJdHBt4=\" />\n<input type=\"text\" name=\"comment_form_captcha\"
+        class=\"c_input\" id=\"comment_form_captcha\" size=\"6\" maxlength=\"6\" />\n
+        \   </td>\n   </tr>\n\n </table>\n</section>\n<p class=\"savePrefs\">\n<input
+        class=\"button\" id=\"comment_form_submit\" name=\"submit\" type=\"submit\"
+        value=\"Post Comment\" /></p>\n</form></div>\n\n\n</div>\n\n<script type=\"text/javascript\"
+        src=\"//sscdn.net/js/jquery.loader.js\"></script>\n<script type=\"text/javascript\">\n
+        \   loader.jQuery({\n      version  : '1.8.2',\n      callback : function
+        ($) {\n        $.plugin('comments',function(){\n\t\t\t\t\tinit_comments($);\n
+        \       });\n      }\n    });\n\n\nfunction init_comments ($) {\n\n\tvar url
+        = '/app/comments/ajax/update/product_breeders-choice-cat-litter-30-litre/new';\n\t$('#comment_form').ajaxForm({\n\t\turl
+        \    : url,\n\t\ttarget  : '#comments'\n\t});\n\n\n}\n\n</script>\n\n</div>\n<style
+        type=\"text/css\">\n/* #comments .tableOptions tr:nth-child(4) { display:
+        none; } */\n#comments .tableOptions tr td:nth-child(1) { width: auto !important;
+        min-width: 10%;  }\n#comments li { background: none; border: none; padding:
+        0; margin: 0 0 1em 0; }\n#comments div.c_info { background: none; padding:
+        5px; }\n#comments div.c_info i { color: #e6021c; }\n#comments div.c_body {
+        background: #fafafa; border: 1px solid #efefef; }\n#comments td.hr,\n#comments
+        div.hr { background: none; border-bottom: 1px solid #ccc; margin: 0 0 1em
+        0; }\n\n#comments h4 { margin: 0; font-size: 18px; text-transform: uppercase;
+        }\n#comments form { padding: 10px; margin: 0; background: #fafafa; border:
+        1px solid #efefef; }\n#comments label { display: inline-block; font-size:
+        14px; text-transform: uppercase; }\n#comments input,\n#comments textarea {
+        display: inline-block; padding: 8px 10px; margin: 2px 0; border: 1px solid
+        #ccc; box-shadow: none; }\n#comments #comment_form_submit { display: inline-block;
+        border: none; background: #d7006d; color: #fff; padding: 10px 20px; cursor:
+        pointer; margin: 2px 0; border-radius: 25px; font-weight: bold !important;
+        text-shadow: none !important; text-transform: uppercase; }\n#comments #comment_form_submit:hover
+        {\n  background: #fff;\n  color: #d7006d;\n  box-shadow: inset 0 0 0 2px #d7006d;\n
+        \ text-decoration: none;\n  }\n</style>\n<script type=\"text/javascript\">\njQuery(document).ready(function()
+        {\n  jQuery('#starrating__5').trigger('click');\n});\n</script>\n\n\t\t\t\t</div>\n\t\t\t</div>\n\n\n\n\n\t</div>\n\t\t\t\t<div
+        class=\"full_desc_data\" id=\"full_desc_B92052\" data-area=\"descriptions\"
+        data-variation=\"B92052\" style=\"display: none;\">\n\t\t<!-- div class=\"productExtraInfoBox\">\n\t\t\t<div
+        class=\"productExtraInfoTitle\"><h3>Description</h3> <span><i class=\"fa fa-minus\"></i></span></div>\n\t\t\t<div
+        class=\"productExtraInfoContent\">\n\t\t\t\t\t\t\t</div>\n\t\t</div -->\n\t\t\t\t\t\t\t\t<div
+        class=\"productExtraInfoBox\">\n\t\t\t\t<div class=\"productExtraInfoTitle\"><h3>Description</h3>
+        <span><i class=\"fa fa-minus\"></i></span></div>\n\t\t\t\t<div class=\"productExtraInfoContent\">\n\n<h2>Breeders
+        Choice Cat Litter 15 Litre</h2>\n<p>Breeders Choice Cat Litter 15 Litre is
+        made from 99% recycled paper, making it one of the most environmentally friendly
+        cat litters available. This lightweight, absorbent litter is virtually dust
+        free, making it ideal for cats and owners with respiratory sensitivities.
+        Breeders Choice absorbs moisture quickly and helps control odours naturally.</p>\n<p>Breeders
+        Choice is gentle on paws and suitable for cats and kittens of all ages. It
+        is also widely used for rabbits, guinea pigs and other small animals as bedding.
+        The litter is biodegradable and can be composted after use, reducing landfill
+        waste.</p>\n<p><strong>Key Benefits:</strong></p>\n<ul>\n<li>Made from 99%
+        recycled paper &ndash; eco-friendly choice</li>\n<li>Virtually dust free for
+        cleaner air</li>\n<li>Lightweight and easy to handle</li>\n<li>Absorbent with
+        natural odour control</li>\n<li>Gentle on paws &ndash; suitable for all ages</li>\n<li>Biodegradable
+        and compostable</li>\n</ul>\n<script type=\"application/ld+json\">// <![CDATA[\n{\n
+        \"@context\": \"https://schema.org\",\n \"@type\": \"Product\",\n \"name\":
+        \"Breeders Choice Cat Litter 15 Litre\",\n \"image\": \"https://www.petshopdirect.com.au/auto/thumbnail/persistent/catalogue_images/products/breeders-choice-cat-litter-15-litre.jpg\",\n
+        \"description\": \"Breeders Choice Cat Litter 15 Litre by Breeders Choice.
+        Buy online at Pet Shop Direct Australia with fast shipping.\",\n \"sku\":
+        \"B92052\",\n \"mpn\": \"B92052\",\n \"brand\": {\n   \"@type\": \"Brand\",\n
+        \  \"name\": \"Breeders Choice\"\n },\n \"manufacturer\": {\n   \"@type\":
+        \"Organization\",\n   \"name\": \"Breeders Choice\"\n },\n \"category\": \"Kitty
+        Litter\",\n \"offers\": {\n   \"@type\": \"Offer\",\n   \"url\": \"https://www.petshopdirect.com.au/shop/item/breeders-choice-cat-litter-15-litre\",\n
+        \  \"priceCurrency\": \"AUD\",\n   \"price\": \"20.95\",\n   \"priceValidUntil\":
+        \"2026-12-31\",\n   \"availability\": \"https://schema.org/InStock\",\n   \"itemCondition\":
+        \"https://schema.org/NewCondition\",\n   \"seller\": {\n     \"@type\": \"Organization\",\n
+        \    \"name\": \"Pet Shop Direct\"\n   },\n   \"shippingDetails\": {\n     \"@type\":
+        \"OfferShippingDetails\",\n     \"shippingDestination\": {\n       \"@type\":
+        \"DefinedRegion\",\n       \"addressCountry\": \"AU\"\n     }\n   }\n }\n}\n//
+        ]]></script>\n<script type=\"application/ld+json\">// <![CDATA[\n{\n \"@context\":
+        \"https://schema.org\",\n \"@type\": \"BreadcrumbList\",\n \"itemListElement\":
+        [\n   {\n     \"@type\": \"ListItem\",\n     \"position\": 1,\n     \"name\":
+        \"Home\",\n     \"item\": \"https://www.petshopdirect.com.au\"\n   },\n   {\n
+        \    \"@type\": \"ListItem\",\n     \"position\": 2,\n     \"name\": \"Cat\",\n
+        \    \"item\": \"https://www.petshopdirect.com.au/shop/category/cat\"\n   },\n
+        \  {\n     \"@type\": \"ListItem\",\n     \"position\": 3,\n     \"name\":
+        \"Cat Litter\",\n     \"item\": \"https://www.petshopdirect.com.au/shop/category/cat-litter\"\n
+        \  },\n   {\n     \"@type\": \"ListItem\",\n     \"position\": 4,\n     \"name\":
+        \"Breeders Choice Cat Litter 15 Litre\",\n     \"item\": \"https://www.petshopdirect.com.au/shop/item/breeders-choice-cat-litter-15-litre\"\n
+        \  }\n ]\n}\n// ]]></script>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t\t\t\t\t\t\t\t<div
+        class=\"productExtraInfoBox\">\n\t\t\t\t<div class=\"productExtraInfoTitle
+        hidden\"><h3>Additional Info</h3> <span><i class=\"fa fa-plus\"></i></span></div>\n\t\t\t\t<div
+        class=\"productExtraInfoContent hidden\">\n\n<table>\n<tbody>\n<tr><td><strong>Brand</strong></td><td>Breeders
+        Choice</td></tr>\n<tr><td><strong>Product Code</strong></td><td>B92052</td></tr>\n<tr><td><strong>Litter
+        Type</strong></td><td>Recycled paper</td></tr>\n<tr><td><strong>Clumping</strong></td><td>No
+        (absorbent)</td></tr>\n<tr><td><strong>Scent</strong></td><td>Unscented</td></tr>\n<tr><td><strong>Net
+        Weight</strong></td><td>15Litre</td></tr>\n<tr><td><strong>Flushable</strong></td><td>No</td></tr>\n<tr><td><strong>Dust
+        Level</strong></td><td>Virtually dust-free</td></tr>\n<tr><td><strong>Suitable
+        For</strong></td><td>Cats and kittens</td></tr>\n</tbody>\n</table>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t\t\t\t\t\t\t\t<div
+        class=\"productExtraInfoBox\">\n\t\t\t\t<div class=\"productExtraInfoTitle
+        hidden\"><h3>Ingredients</h3> <span><i class=\"fa fa-plus\"></i></span></div>\n\t\t\t\t<div
+        class=\"productExtraInfoContent hidden\">\n\n<p><strong>Ingredients:</strong></p>\n<p>100%
+        recycled paper</p>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t\t\t\t\t\t\t\t<div class=\"productExtraInfoBox\">\n\t\t\t\t<div
+        class=\"productExtraInfoTitle hidden\"><h3>FAQ</h3> <span><i class=\"fa fa-plus\"></i></span></div>\n\t\t\t\t<div
+        class=\"productExtraInfoContent hidden\">\n\n<div class=\"product-faq\">\n<h3>Frequently
+        Asked Questions</h3>\n<div class=\"faq-item\">\n<p><strong>Is Breeders Choice
+        cat litter dust free?</strong></p>\n<p>Breeders Choice is virtually dust free,
+        making it an excellent choice for cats and owners with respiratory sensitivities.
+        The recycled paper composition produces minimal airborne particles.</p>\n</div>\n<div
+        class=\"faq-item\">\n<p><strong>Can Breeders Choice be used for rabbits?</strong></p>\n<p>Yes,
+        Breeders Choice is commonly used as bedding for rabbits, guinea pigs and other
+        small animals. It is safe, absorbent and gentle on small animal feet.</p>\n</div>\n<div
+        class=\"faq-item\">\n<p><strong>Is Breeders Choice environmentally friendly?</strong></p>\n<p>Yes,
+        Breeders Choice is made from 99% recycled paper and is itself biodegradable
+        and compostable. It diverts paper waste from landfill and can be composted
+        after use.</p>\n</div>\n<div class=\"faq-item\">\n<p><strong>How often should
+        I change Breeders Choice litter?</strong></p>\n<p>Remove solid waste daily
+        and replace the entire contents every 5-7 days for one cat. Multi-cat households
+        may need to change more frequently. Top up as needed between full changes.</p>\n</div>\n<div
+        class=\"faq-item\">\n<p><strong>Does Breeders Choice clump?</strong></p>\n<p>Breeders
+        Choice is a non-clumping litter. It absorbs moisture into the paper fibres
+        rather than forming clumps. This means you remove solid waste by scooping
+        and replace all litter periodically.</p>\n</div>\n</div>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\n\n\t\t\t<div
+        class=\"productExtraInfoBox\">\n\t\t\t\t<div class=\"productExtraInfoTitle
+        hidden\"><h3>Reviews</h3> <span><i class=\"fa fa-plus\"></i></span></div>\n\t\t\t\t<div
+        class=\"productExtraInfoContent hidden\">\n\n\n<div class=\"panel ss-comments\">\n<link
+        rel=\"stylesheet\" rev=\"stylesheet\" type=\"text/css\" href=\"/default/assets/comments_module/1.0/commenting.css\"
+        />\n<script type=\"text/javascript\" src=\"//sscdn.net/js/jquery.loader.js\"></script>\n<script
+        type=\"text/javascript\">\n    loader.jQuery({\n      version  : '1.8.2',\n
+        \     callback : function ($) {\n        $.plugin('comments', function(){return;});\n
+        \       $.plugin('rating', function(){return;});\n      }\n    });\n</script>\n\n<div
+        id=\"comments\">\n\n<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\"
+        width=\"100%\">\n  <tr>\n        <td width=\"60%\"><h3>0 Posted Comments</h3>\n
+        \       </td>\n    <td align=\"right\" valign=\"bottom\"></td>\n  </tr>\n
+        \ <tr>\n  \t<td colspan=\"2\" class=\"hr\">&nbsp;</td>\n  </tr>\n</table>\n\n<ul
+        style=\"margin-top:20px;\">\n</ul>\n\n\n<div id=\"post_comment_enabled\">\n<h3>Post
+        a Comment</h3>\n<div class=\"hr\">&nbsp;</div>\n\n<form action=\"/app/comments/html/update/product_breeders-choice-cat-litter-30-litre/new\"
+        enctype=\"application/x-www-form-urlencoded\" id=\"comment_form\" method=\"post\"
+        name=\"edit_object\">  <section class=\"section section-first default\">\n
+        <table width=\"100%\" class=\"tableOptions\">\n\n\n   <tr>\n    <td width=\"25%\"
+        class=\"right\">\n<label for=\"comment_form_name\">Name</label>    <small
+        class=\"asterisk\">*</small></td>\n    <td><input class=\"c_input\" id=\"comment_form_name\"
+        maxlength=\"40\" name=\"name\" size=\"40\" type=\"text\" value=\"\" />    </td>\n
+        \  </tr>\n\n\n\n   <tr>\n    <td width=\"25%\" class=\"right\">\n<label for=\"comment_form_email\">Email</label>
+        \   <small class=\"asterisk\">*</small></td>\n    <td><input class=\"c_input\"
+        id=\"comment_form_email\" maxlength=\"128\" name=\"email\" size=\"40\" type=\"text\"
+        value=\"\" />    </td>\n   </tr>\n\n\n\n   <tr>\n    <td width=\"25%\" class=\"right\">\n<label
+        for=\"starrating_\">Rating</label>    </td>\n    <td><script src=\"//sscdn.net/js/jquery.loader.js\"
+        type=\"text/javascript\"></script>\n<script type=\"text/javascript\">\n<!--\n
+        \   loader.jQuery({\n      version  : '1.4.2',\n      callback : function
+        ($) {\n        $.plugin('rating',function(){ return });\n      }\n    });\n//
+        -->\n</script>\n<input class=\"star\" id=\"starrating__1\" name=\"rating\"
+        type=\"radio\" value=\"1\" />  <input class=\"star\" id=\"starrating__2\"
+        name=\"rating\" type=\"radio\" value=\"2\" />  <input class=\"star\" id=\"starrating__3\"
+        name=\"rating\" type=\"radio\" value=\"3\" />  <input class=\"star\" id=\"starrating__4\"
+        name=\"rating\" type=\"radio\" value=\"4\" />  <input class=\"star\" id=\"starrating__5\"
+        name=\"rating\" type=\"radio\" value=\"5\" />     </td>\n   </tr>\n\n\n\n\n\n\n
+        \  <tr>\n    <td width=\"25%\" class=\"right\">\n<label for=\"comment_form_message\">Comment</label>
+        \   <small class=\"asterisk\">*</small></td>\n    <td><textarea class=\"textarea\"
+        cols=\"58\" id=\"comment_form_message\" name=\"message\" rows=\"10\" style=\"float:left\"></textarea>
+        \   </td>\n   </tr>\n\n\n\n   <tr>\n    <td width=\"25%\" class=\"right\">\n<label
+        for=\"comment_form_captcha\">Security</label>    <small class=\"asterisk\">*</small></td>\n
+        \   <td><span>What is 5 + 9?</span>\n<input type=\"hidden\" name=\"comment_form_captcha_randquestion\"
+        id=\"comment_form_captcha_randquestion\" value=\"5 + 9\" />\n<input type=\"hidden\"
+        name=\"comment_form_captcha_randtotal\" id=\"comment_form_captcha_randtotal\"
+        value=\"{SHA}+jXhkhIeq/Pav59epqvby8EHrDs=\" />\n<input type=\"text\" name=\"comment_form_captcha\"
+        class=\"c_input\" id=\"comment_form_captcha\" size=\"6\" maxlength=\"6\" />\n
+        \   </td>\n   </tr>\n\n </table>\n</section>\n<p class=\"savePrefs\">\n<input
+        class=\"button\" id=\"comment_form_submit\" name=\"submit\" type=\"submit\"
+        value=\"Post Comment\" /></p>\n</form></div>\n\n\n</div>\n\n<script type=\"text/javascript\"
+        src=\"//sscdn.net/js/jquery.loader.js\"></script>\n<script type=\"text/javascript\">\n
+        \   loader.jQuery({\n      version  : '1.8.2',\n      callback : function
+        ($) {\n        $.plugin('comments',function(){\n\t\t\t\t\tinit_comments($);\n
+        \       });\n      }\n    });\n\n\nfunction init_comments ($) {\n\n\tvar url
+        = '/app/comments/ajax/update/product_breeders-choice-cat-litter-30-litre/new';\n\t$('#comment_form').ajaxForm({\n\t\turl
+        \    : url,\n\t\ttarget  : '#comments'\n\t});\n\n\n}\n\n</script>\n\n</div>\n<style
+        type=\"text/css\">\n/* #comments .tableOptions tr:nth-child(4) { display:
+        none; } */\n#comments .tableOptions tr td:nth-child(1) { width: auto !important;
+        min-width: 10%;  }\n#comments li { background: none; border: none; padding:
+        0; margin: 0 0 1em 0; }\n#comments div.c_info { background: none; padding:
+        5px; }\n#comments div.c_info i { color: #e6021c; }\n#comments div.c_body {
+        background: #fafafa; border: 1px solid #efefef; }\n#comments td.hr,\n#comments
+        div.hr { background: none; border-bottom: 1px solid #ccc; margin: 0 0 1em
+        0; }\n\n#comments h4 { margin: 0; font-size: 18px; text-transform: uppercase;
+        }\n#comments form { padding: 10px; margin: 0; background: #fafafa; border:
+        1px solid #efefef; }\n#comments label { display: inline-block; font-size:
+        14px; text-transform: uppercase; }\n#comments input,\n#comments textarea {
+        display: inline-block; padding: 8px 10px; margin: 2px 0; border: 1px solid
+        #ccc; box-shadow: none; }\n#comments #comment_form_submit { display: inline-block;
+        border: none; background: #d7006d; color: #fff; padding: 10px 20px; cursor:
+        pointer; margin: 2px 0; border-radius: 25px; font-weight: bold !important;
+        text-shadow: none !important; text-transform: uppercase; }\n#comments #comment_form_submit:hover
+        {\n  background: #fff;\n  color: #d7006d;\n  box-shadow: inset 0 0 0 2px #d7006d;\n
+        \ text-decoration: none;\n  }\n</style>\n<script type=\"text/javascript\">\njQuery(document).ready(function()
+        {\n  jQuery('#starrating__5').trigger('click');\n});\n</script>\n\n\t\t\t\t</div>\n\t\t\t</div>\n\n\n\n\n\t</div>\n\t\n</div>\n\n\t\t\t\t\t</div>\n\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t\t<div
+        class=\"cLear\"></div>\n\t\t</div>\n\t\t<div class=\"cLear\"></div>\n\t\t<p>&nbsp;</p>\n\t\t<p>&nbsp;</p>\n\n\t\t\n<div
+        class=\"productRelated\">\n\t<h3><span>Recommended Products</span></h3>\n\t<div
+        class=\"productListing productGridView\">\n\t\t\t\t<div class=\"productSlide\"
+        id=\"WOMBTEATLD\">\n\t\t\t<div class=\"pContent\">\n\t\t\t\t<a class=\"pImg\"
+        href=\"/shop/item/wombaroo-feeding-teat-ld-for-large-dogs-possums-pouch-bound-marsupials\">\n\t\t\t\t\t<img
+        src=\"/auto/thumbnail/persistent/catalogue_images/products/wombaroo-feeding-teat-ld.jpg?maxheight=400&amp;style=padded&amp;maxwidth=400\"
+        alt=\"Wombaroo Feeding Teat LD for Large Dogs, Possums, Pouch Bound Marsupials\"
+        border=\"0\" height=\"288\" width=\"288\" />\n\t\t\t\t</a>\n\t\t\t\t<div class=\"pTxt\">\n\t\t\t\t\t<a
+        href=\"/shop/item/wombaroo-feeding-teat-ld-for-large-dogs-possums-pouch-bound-marsupials\"
+        class=\"pName\">Wombaroo Feeding Teat LD for Large Dogs, Possums, Pouch Bound
+        Marsupials</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div class=\"priceBox\">\n\t\t\t\t\t\t$3.00\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t</div>\n\t\t\t\t<div
+        class=\"productSlide\" id=\"S07250\">\n\t\t\t<div class=\"pContent\">\n\t\t\t\t<a
+        class=\"pImg\" href=\"/shop/item/sylvania-coralstar-t8-30w-90cm--globe-clearance\">\n\t\t\t\t\t<img
+        src=\"/auto/thumbnail/persistent/catalogue_images/products/sylvania-coral-star.jpg?maxheight=400&amp;style=padded&amp;maxwidth=400\"
+        alt=\"Sylvania Coralstar T8 30W 90cm Globe CLEARANCE\" border=\"0\" height=\"288\"
+        width=\"288\" />\n\t\t\t\t</a>\n\t\t\t\t<div class=\"pTxt\">\n\t\t\t\t\t<a
+        href=\"/shop/item/sylvania-coralstar-t8-30w-90cm--globe-clearance\" class=\"pName\">Sylvania
+        Coralstar T8 30W 90cm Globe CLEARANCE</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div
+        class=\"priceBox\">\n\t\t\t\t\t\t<span class=\"specialPrice\">$26.95</span>\t\t\t\t\t\t<span
+        class=\"oldPrice\">$34.95</span>\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\n\t\t\t\t<span
+        class=\"pFlags flagSale\">Sale</span>\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t</div>\n\t\t\t\t<div
+        class=\"productSlide\" id=\"A01034\">\n\t\t\t<div class=\"pContent\">\n\t\t\t\t<a
+        class=\"pImg\" href=\"/shop/item/api-freshwater-test-kit\">\n\t\t\t\t\t<img
+        src=\"/auto/thumbnail/persistent/catalogue_images/products/api-freshwater-test-kit.jpg?maxheight=400&amp;style=padded&amp;maxwidth=400\"
+        alt=\"API Freshwater Master Test Kit\" border=\"0\" height=\"288\" width=\"288\"
+        />\n\t\t\t\t</a>\n\t\t\t\t<div class=\"pTxt\">\n\t\t\t\t\t<a href=\"/shop/item/api-freshwater-test-kit\"
+        class=\"pName\">API Freshwater Master Test Kit</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div
+        class=\"priceBox\">\n\t\t\t\t\t\t$74.95\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t</div>\n\t\t\t\t<div
+        class=\"productSlide\" id=\"S04240\">\n\t\t\t<div class=\"pContent\">\n\t\t\t\t<a
+        class=\"pImg\" href=\"/shop/item/seachem-betta-basics-60ml\">\n\t\t\t\t\t<img
+        src=\"/auto/thumbnail/persistent/catalogue_images/products/seachem-betta-basics-60ml-1.jpg?maxheight=400&amp;style=padded&amp;maxwidth=400\"
+        alt=\"Seachem Betta Basics 60mL\" border=\"0\" height=\"288\" width=\"288\"
+        />\n\t\t\t\t</a>\n\t\t\t\t<div class=\"pTxt\">\n\t\t\t\t\t<a href=\"/shop/item/seachem-betta-basics-60ml\"
+        class=\"pName\">Seachem Betta Basics 60mL</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div
+        class=\"priceBox\">\n\t\t\t\t\t\t$9.95\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t</div>\n\t\t\t</div>\n</div>\n\t\t\n\t\t<script
+        type=\"text/javascript\">\n\tloader.jQuery({\n\t\tversion  : '1.8.2',\n\t\tcallback
+        : function ($){\n\n\t\t\t// Enlarge image in modal window (fancybox)\n\t\t\t$.plugin('fancybox',
+        function() {\n\t\t\t\t$(function(){\n\t\t\t\t\t$(\".enlarge\").live(\"click\",function()
+        {\n\t\t\t\t\t\t$(\"a.viewImg:first\").trigger('click');\n\t\t\t\t\t});\n\n\t\t\t\t\t$(\"a.viewImg\").fancybox({\n\t\t\t\t\t\tcyclic
+        \    : false,\n\t\t\t\t\t\tpadding    : 4,\n\t\t\t\t\t\topenEffect : 'elastic'\n\t\t\t\t\t});\n\t\t\t\t});\n\t\t\t});\n\n\n\t\t\t//
+        Activate star reviews\n\t\t\t$.plugin('rateit',function (){\n\t\t\t\t$(function
+        (){\n\t\t\t\t\t$(\".rateit\").bind('hover', function (event,value){$(this).children('.rateit-range').attr('title',value);});\n\t\t\t\t});\n\t\t\t});\n\t\t}\n\t});\n\n\tvar
+        cart_title;\n\tvar current_cart_items = {};\n\n\tfunction reloadSnippets()
+        {\n\n\t\t$.ajax({\n\t\t\turl: '/app/account/pageinfo',\n\t\t\tcache: false,\n\t\t\tsuccess:
+        function(data) {\n\t\t\t\tvar total        = data['snippets']['.cartTotalQuantity']
+        || 0,\n\t\t\t\t\t\tcurrentItems = (total >= 3) ? 3 : total,\n\t\t\t\t\t\tdiffItems
+        \   = total - currentItems,\n\t\t\t\t\t\tcost         = data['snippets']['.cartTotalCost']
+        || '0.00',\n\t\t\t\t\t\tcurrency     = data['snippets']['.cartCurrency'] ||
+        '$';\n\n\t\t\t\t$('.cartTotalQuantity').html(total + ((total == 1)?' item':'
+        items'));\n\t\t\t\t$('.cartTotalCost').text(data['snippets']['.cartTotalCost']);\n\t\t\t\t$('.cartCurrency').text(data['snippets']['.cartCurrency']);\n\n\t\t\t\tif(total
+        != 0){\n\t\t\t\t\t$('.cartHasNoItems').hide();\n\t\t\t\t\t$('.cartHasItems').show();\n\t\t\t\t}\n\n\t\t\t}\n\t\t});\n\t}\n\n$(function()
+        {\n\n\t// Add to cart submitted\n\t$('body').on('submit','.lists-add-to-cart',
+        function(e){\n\t\te.preventDefault();\n\t\tvar frmqty = $(this).find('input.lists-qty').val();\n\t\tif
+        ( frmqty == 0 ) {\n\t\t\talert('PLS ADD QUANTITY');\n\t\t} else {\n\n\t\t\t//serialise
+        data\n\t\t\tvar cart_button     = $(this).find('.cartAdd');\n\t\t\tvar cart_qty
+        \       = $(this).find('input[name=\"qty_1\"]');\n\t\t\tvar cart_items      =
+        $(cart_qty).val();\n\t\t\tvar cart_item_name  = $(this).find('input[name=\"product_1\"]').data('title')
+        || $(this).find('h3').text();\n\t\t\tvar data            = $(this).serialize();\n\n\t\t\t$.ajax({\n\t\t\t\ttype:
+        \"POST\",\n\t\t\t\tcache: false,\n\t\t\t\turl: '/app/shop/shopfront/cart_add?ajax=1',\n\t\t\t\tdata:
+        data,\n\t\t\t\tbeforeSend: function(){\n\t\t\t\t\t$(cart_button).attr('disabled',true).text('ADDING...');\n\t\t\t\t},\n\t\t\t\tsuccess:
+        function(){\n\t\t\t\t\treloadSnippets();\n\t\t\t\t\t$(cart_button).text('ITEM
+        ADDED');\n\t\t\t\t\t$('#itemsAddedBox').show();\n\t\t\t\t\t\t\t\t\t},\n\t\t\t\tfail:
+        function(){\n\t\t\t\t\t//fall back\n\t\t\t\t\t$(this).submit();\n\t\t\t\t},\n\t\t\t\tcomplete:
+        function(){\n\t\t\t\t\t$(cart_button).attr('disabled',false).text('ITEM ADDED');\n\t\t\t\t\t$('#itemsAddedBox').show();\n\t\t\t\t}\n\t\t\t});\n\n\t\t};\n\n\t});\n\n});\n\n\tfunction
+        checkCart() {\n\t\tvar jurl = '/app/account/pageinfo?cart_meta=1';\n\t\t$.ajax
+        ({\n\t\t\turl: jurl,\n\t\t\tsuccess: function(data) {\n\t\t\t\tvar json =
+        data;\n\n\t\t\t\tif ( $(data.cart).length ) {\n\t\t\t\t\tcurrent_cart_items
+        = (data.cart.items) ? data.cart.items[0] : {};\n\t\t\t\t\t$.each(data.cart.items,
+        function(i, value){\n\t\t\t\t\t\t$.each(value, function(key, val){\n\t\t\t\t\t\t\t$('div#'
+        + key+ ' .cartAdd').text('UPDATE');\n\t\t\t\t\t\t\t$('div#' + key+ ' input.lists-qty').attr('value',val);\n\t\t\t\t\t\t});\n\t\t\t\t\t});\n\n\t\t\t\t}\n\n\t\t\t}\n\t\t});\n\t}\n\n\t$(function()
+        {\n\n\t\tcheckCart();\n\n\t\t$('button.ss-qty-add').click(function() { \n\t\t\tvar
+        $input = $(this).prev();\n\t\t\tvar currentValue = parseInt($input.val());\n\t\t\t$input.val(currentValue
+        + 1);\n\t\t});\n\t\t\n\t\t$('button.ss-qty-rem').click(function() { \n\t\t\tvar
+        $input = $(this).next();\n\t\t\tvar currentValue = parseInt($input.val());\n\t\t\t$input.val(currentValue
+        - 1);\n\t\t});\n\n\n\t});\n\n</script>\n\t\n\t</div>\n</main>\n\n\n<footer
+        id=\"footerBlock\">\n\t<div id=\"footerBar\">\n\t\t<div id=\"footerLeft\"
+        class=\"footerHeight\">\n\t\t\t<div class=\"footerLinks\">\n\t\t\t\t<p><strong
+        class=\"f-header\">Products</strong></p>\r\n<ul>\r\n<li><a href=\"/shop/category/dog\">Dog</a></li>\r\n<li><a
+        href=\"/shop/category/cat\">Cat</a></li>\r\n<li><a href=\"/shop/category/bird\">Bird</a></li>\r\n<li><a
+        href=\"/shop/category/fish\">Fish</a></li>\r\n<li><a href=\"/shop/category/small-animal\">Small
+        Animal</a></li>\r\n<li><a href=\"/shop/category/reptile\">Reptile</a></li>\r\n</ul>\t\t\t</div>\n\t\t\t<div
+        class=\"footerLinks\">\n\t\t\t\t<p><strong class=\"f-header\">Customer Care</strong></p>\r\n<ul>\r\n<li><a
+        href=\"/help--faq.html\">Help &amp; FAQ</a></li>\r\n<li><a href=\"/blogs\">Blog</a></li>\r\n<li><a
+        href=\"/about-us.html\">About Us</a></li>\r\n<li><a href=\"/contact-us.html\">Contact
+        Us</a></li>\r\n<li><a href=\"/returns-and-exchanges.html\">Returns &amp; Warranty</a></li>\r\n<li><a
+        href=\"/shipping.html\">Shipping</a></li>\r\n<li><a href=\"/privacy-policy.html\">Privacy
+        Policy</a></li>\r\n<li><a href=\"/terms-of-use.html\">Terms of Use</a></li>\r\n<li><a
+        href=\"/shop/category/manual-payments\">Manual Payments</a></li>\r\n</ul>\t\t\t</div>\n\t\t\t<div
+        class=\"footerForm\">\n\t\t\t\t<form name=\"newsletterSignUp\" id=\"newsletterSignUp\"
+        action=\"/app/newsletter/subscribe/confirm/default\" method=\"post\">\n\t\t\t\t\t<label>Product
+        news, specials & more</label>\n\t\t\t\t\t<input type=\"text\" name=\"subscriber_email\"
+        value=\"Enter Your Email\" placeholder=\"Enter Your Email\" onFocus=\"this.value='';\"
+        />\n\t\t\t\t\t<button name=\"submit\" title=\"Subscribe\"><i class=\"fa fa-envelope\"></i></button>\n\t\t\t\t</form>\n\t\t\t</div>\n\t\t</div>\n\t\t<div
+        id=\"footerRight\" class=\"footerHeight\">\n\t\t\t<p><strong class=\"f-header\">Need
+        Help?</strong></p>\r\n<p><a href=\"/contact-us.html\"><strong>Get In Touch</strong>
+        </a></p>\r\n<p><strong>Mon - Fri </strong> 9am to 5pm <br /><strong>Sat</strong>
+        9am to 5pm <br /><strong>Sun</strong> 10am to 4pm</p>\r\n<p><strong>Tel: </strong>02
+        9750 0575</p>\r\n<p><strong>Email: </strong><a href=\"/cdn-cgi/l/email-protection\"
+        class=\"__cf_email__\" data-cfemail=\"573e39313817273223243f3827333e253234237934383a793622\">[email&#160;protected]</a></p>\r\n<p>&nbsp;</p>\n\t\t\t\t\t</div>\n\t</div>\n\t<div
+        class=\"footerTxt\">\n\t\t<ul>\n\t\t\t<li>\n\t\t\t\t<img loading=\"lazy\"
+        src=\"/auto/theme/petshop/assets/icn-payment-paypal.png\" alt=\"PayPal\" height=\"35\"
+        width=\"87\">\n\t\t\t\t<img loading=\"lazy\" src=\"/auto/theme/petshop/assets/icn-payment-visa.png\"
+        alt=\"VISA\" height=\"35\" width=\"52\">\n\t\t\t\t<img loading=\"lazy\" src=\"/auto/theme/petshop/assets/icn-payment-mastercard.png\"
+        alt=\"Mastercard\" height=\"35\" width=\"52\">\n\t\t\t\t<img loading=\"lazy\"
+        src=\"/auto/theme/petshop/assets/icn-payment-amex.png\" alt=\"Amex\" height=\"35\"
+        width=\"52\">\n\t\t\t\t<img loading=\"lazy\" src=\"/auto/theme/petshop/assets/icn-payment-commweb.png\"
+        alt=\"CommWeb\" height=\"35\" width=\"35\">\n\t\t\t</li>\n\t\t\t<li>&copy;
+        2026 Pet Shop Direct. All Rights Reserved. Powered by <a href=\"https://www.sitesuite.com.au\"
+        target=\"_blank\">SiteSuite Website Design</a></li>\n\t\t</ul>\n\t</div>\n</footer>\n\n<div
+        class=\"scrollToTop\"><i class=\"fa fa-chevron-up\"></i><br><small>TOP</small></div>\n<script
+        data-cfasync=\"false\" src=\"/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js\"></script><script>\n
+        \ (function() {\n    var ss   = document.createElement('script');\n    ss.async
+        = true;\n    ss.src   = '/default/js/stats.js';\n    (document.getElementsByTagName('head')[0]
+        || document.getElementsByTagName('body')[0]).appendChild(ss);\n  })();\n</script>\n<script>(function(){function
+        c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML=\"window.__CF$cv$params={r:'a076db5e782a29a2',t:'MTc4MDc0MzAzNA=='};var
+        a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);\";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var
+        a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else
+        if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var
+        e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>\n</html>"
+    headers:
+      CF-RAY:
+      - a076db5e782a29a2-MEL
+      Connection:
+      - keep-alive
+      Content-Type:
+      - text/html; charset=UTF-8
+      Date:
+      - Sat, 06 Jun 2026 10:50:35 GMT
+      Nel:
+      - '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'
+      Report-To:
+      - '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=yz9klqPXalOZdCXr1KqPhzF%2FkG16bZea%2FUMtzGLCYOLv0HUh9RxDaiD8Yn8ba03ELAL98JmyUArNwUeq9NOhUmmjOB9cYF97ajEw%2BqwOZuHIkkNDAGYlJRsKILj5A%2F2W2JaCzEwjDmAIDA%3D%3D"}]}'
+      Server:
+      - cloudflare
+      Set-Cookie:
+      - cc=54de6641abcb72ea96ee889cbfd396a7; domain=petshopdirect.com.au; path=/;
+        expires=Sat, 20-Jun-2026 10:50:35 GMT
+      Transfer-Encoding:
+      - chunked
+      cf-cache-status:
+      - DYNAMIC
+      content-length:
+      - '111787'
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      vary:
+      - Accept-Encoding
+      x-cached:
+      - NEVER
+      x-content-type-options:
+      - nosniff
+      x-frame-options:
+      - SAMEORIGIN
+      x-served-by:
+      - proxy-05, syd-app-06
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 200
+      message: OK
+version: 1

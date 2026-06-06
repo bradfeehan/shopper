@@ -15,8 +15,26 @@ products:
         url: https://habitatpets.com.au/products/breeders-choice-plus-probiotic-litter-10l
       - retailer: PS
         url: https://www.petstock.com.au/products/breeders-choice-recycled-paper-cat-litter-variant-132214000002
+      - retailer: PC
+        url: https://www.petcircle.com.au/product/breeders-choice-cat-litter
+      - retailer: PC
+        url: https://www.petcircle.com.au/product/breeders-choice-cat-litter/fib0751
+      - retailer: PC
+        url: https://www.petcircle.com.au/product/breeders-choice-cat-litter/fib0731
+      - retailer: PB
+        url: https://www.petbarn.com.au/p/breeders-choice-cat-litter/117874
+      - retailer: PB
+        url: https://www.petbarn.com.au/p/breeders-choice-cat-litter/146851
+      - retailer: MW
+        url: https://www.mypetwarehouse.com.au/breeders-choice-cat-litter/?mpn=132214000002
+      - retailer: MW
+        url: https://www.mypetwarehouse.com.au/breeders-choice-plus-probiotic-cat-litter/
       - retailer: PO
         url: https://peto.com.au/breeders-choice-cat-litter/
+      - retailer: SD
+        url: https://www.petshopdirect.com.au/shop/item/breeders-choice-cat-litter-30-litre
+      - retailer: SD
+        url: https://www.petshopdirect.com.au/shop/item/breeders-choice-cat-litter-15-litre
 
   - id: dry-hills-td-cat
     name: Hill's Prescription Diet Cat t/d Dental Care
@@ -34,6 +52,18 @@ products:
         url: https://www.petstock.com.au/products/hills-prescription-diet-t-d-dental-chicken-dry-cat-food-variant-133211000065
       - retailer: PS
         url: https://www.petstock.com.au/products/hills-prescription-diet-t-d-dental-chicken-dry-cat-food-variant-133211000066
+      - retailer: PC
+        url: https://www.petcircle.com.au/product/hills-prescription-diet-td-dental-care-dry-cat-food/10363hg
+      - retailer: PC
+        url: https://www.petcircle.com.au/product/hills-prescription-diet-td-dental-care-dry-cat-food/10364hg
+      - retailer: PB
+        url: https://www.petbarn.com.au/p/hill-s-prescription-diet-t-d-dental-care-adult-cat-food/133451
+      - retailer: PB
+        url: https://www.petbarn.com.au/p/hill-s-prescription-diet-t-d-dental-care-adult-cat-food/133452
+      - retailer: MW
+        url: https://www.mypetwarehouse.com.au/hills-prescription-diet-t-d-dental-care-dry-cat-food/?mpn=133211000065
+      - retailer: MW
+        url: https://www.mypetwarehouse.com.au/hills-prescription-diet-t-d-dental-care-dry-cat-food/?mpn=133211000066
       - retailer: PO
         url: https://peto.com.au/hills-prescription-diet-t-d-dental-care-dry-cat-food/
 
@@ -53,5 +83,17 @@ products:
         url: https://www.petstock.com.au/products/royal-canin-indoor-7-adult-gravy-wet-cat-food-variant-100000023153
       - retailer: PS
         url: https://www.petstock.com.au/products/royal-canin-indoor-7-adult-gravy-wet-cat-food-variant-110000010036
+      - retailer: PC
+        url: https://www.petcircle.com.au/product/royal-canin-indoor-7-plus-adult-gravy-wet-cat-food-pouches/cc69b
+      - retailer: PC
+        url: https://www.petcircle.com.au/product/royal-canin-indoor-7-plus-adult-gravy-wet-cat-food-pouches/cc69bvo6x
+      - retailer: PB
+        url: https://www.petbarn.com.au/p/royal-canin-indoor-7-adult-cat-pouch-85gx12
+      - retailer: MW
+        url: https://www.mypetwarehouse.com.au/royal-canin-adult-indoor-7-in-gravy-wet-cat-food-pouches/
       - retailer: PO
         url: https://peto.com.au/royal-canin-adult-indoor-7-in-gravy-wet-cat-food-pouches/
+      - retailer: SD
+        url: https://www.petshopdirect.com.au/shop/item/royal-canin-indoor-7-in-gravy-pouch-85g
+      - retailer: SD
+        url: https://www.petshopdirect.com.au/shop/item/royal-canin-indoor-7-in-gravy-box-12-x-85g
