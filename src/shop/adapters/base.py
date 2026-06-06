@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import re
 from typing import TYPE_CHECKING, Literal, Protocol, runtime_checkable
 
@@ -15,6 +16,8 @@ from shop.types import RetailerId
 
 if TYPE_CHECKING:
     from playwright.sync_api import BrowserContext, Playwright, Route
+
+logger = logging.getLogger(__name__)
 
 _PageWaitUntil = Literal["commit", "domcontentloaded", "load", "networkidle"]
 
@@ -68,11 +71,14 @@ class HttpAdapter:
 
     @retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=1, min=1, max=8))
     def _get(self, url: str) -> httpx.Response:
+        logger.debug("HTTP GET %s (%s)", url, self.retailer_id)
         resp = self._client.get(url)
+        logger.debug("HTTP %s %s -> %d", resp.request.method, url, resp.status_code)
         resp.raise_for_status()
         return resp
 
     def close(self) -> None:
+        logger.debug("closing HTTP client for %s", self.retailer_id)
         self._client.close()
 
 
@@ -114,6 +120,7 @@ class BrowserAdapter:
         from playwright.sync_api import sync_playwright
 
         _BROWSER_PROFILE_DIR.mkdir(parents=True, exist_ok=True)
+        logger.info("launching browser context for %s", self.retailer_id)
         playwright = sync_playwright().start()
         try:
             context = playwright.chromium.launch_persistent_context(
@@ -145,6 +152,7 @@ class BrowserAdapter:
         wait_until: _PageWaitUntil = "domcontentloaded",
     ) -> str:
         """Load ``url`` in a headless browser and return page HTML."""
+        logger.debug("browser fetch %s (%s)", url, self.retailer_id)
         context = self._ensure_context()
         page = context.new_page()
         try:
@@ -160,6 +168,8 @@ class BrowserAdapter:
         raise NotImplementedError(f"Browser adapter for {self.retailer_id} not yet implemented")
 
     def close(self) -> None:
+        if self._context is not None or self._playwright is not None:
+            logger.debug("closing browser for %s", self.retailer_id)
         if self._context is not None:
             self._context.close()
             self._context = None

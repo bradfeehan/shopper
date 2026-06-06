@@ -12,6 +12,7 @@ dependencies = [
     "rich>=13.9",
     "tenacity>=9.0",
     "pyyaml>=6.0",
+    "nodriver>=0.50.3",
 ]
 
 [project.scripts]

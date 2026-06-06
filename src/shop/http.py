@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import os
 from typing import Any
 
@@ -9,6 +10,8 @@ import httpx
 
 _USER_AGENT = "shop/0.1 (+personal price comparison)"
 _ALLOW_ENV = "SHOP_HTTP_ALLOW_NETWORK"
+
+logger = logging.getLogger(__name__)
 
 
 class NetworkBlockedError(RuntimeError):
@@ -18,6 +21,7 @@ class NetworkBlockedError(RuntimeError):
 class _BlockNetworkTransport(httpx.BaseTransport):
     def handle_request(self, request: httpx.Request) -> httpx.Response:
         msg = f"HTTP blocked: {request.method} {request.url}"
+        logger.warning(msg)
         raise NetworkBlockedError(msg)
 
 
@@ -28,7 +32,9 @@ def http_allowed() -> bool:
 
 def create_http_client(**kwargs: Any) -> httpx.Client:
     """Create an httpx client; uses a blocking transport when HTTP is disallowed."""
-    if not http_allowed() and "transport" not in kwargs:
+    allowed = http_allowed()
+    logger.debug("creating httpx client (network_allowed=%s)", allowed)
+    if not allowed and "transport" not in kwargs:
         kwargs["transport"] = _BlockNetworkTransport()
     return httpx.Client(
         timeout=kwargs.pop("timeout", 30.0),

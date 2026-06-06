@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -12,6 +13,8 @@ from typing import Any, cast
 from shop.config import Product, project_root
 from shop.models import HistoryEntry, Listing, ListingResult, Observation, Outcome
 from shop.refs import listing_ref
+
+logger = logging.getLogger(__name__)
 
 DATA_DIR = project_root() / "data"
 _LISTINGS_DIR = DATA_DIR / "listings"
@@ -95,6 +98,7 @@ def update_latest_symlink(run_id: str) -> None:
     if _LATEST_LINK.is_symlink() or _LATEST_LINK.exists():
         _LATEST_LINK.unlink()
     _LATEST_LINK.symlink_to(target.relative_to(DATA_DIR))
+    logger.debug("updated latest symlink -> %s", run_id)
 
 
 def latest_run_id() -> str | None:
@@ -134,6 +138,7 @@ def materialize_listings(products: list[Product]) -> list[Listing]:
             config_keys.add(f"{cfg.retailer}:{cfg.url}")
 
     # Remove listings no longer in config (stale refs / old URL schemes).
+    removed = 0
     for path in list(_LISTINGS_DIR.glob("*.json")):
         listing = Listing.model_validate(_read_json(path))
         if f"{listing.retailer}:{listing.url}" not in config_keys:
@@ -141,6 +146,9 @@ def materialize_listings(products: list[Product]) -> list[Listing]:
             hist = PATHS[HistoryEntry](listing.ref)
             if hist.exists():
                 hist.unlink()
+            removed += 1
+    if removed:
+        logger.info("removed %d orphan listing(s)", removed)
 
     url_to_ref: dict[str, str] = {}
     for p in _LISTINGS_DIR.glob("*.json"):
@@ -174,7 +182,9 @@ def materialize_listings(products: list[Product]) -> list[Listing]:
             save_listing(listing)
             url_to_ref[key] = ref
             listings.append(listing)
+            logger.debug("materialized listing %s", ref)
 
+    logger.debug("materialized %d listing(s)", len(listings))
     return listings
 
 

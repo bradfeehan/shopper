@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass
 from typing import Protocol
+
+from rich.table import Table
 
 from shop.adapters.registry import get_adapter
 from shop.config import (
@@ -16,8 +19,11 @@ from shop.config import (
 from shop.config import (
     Retailer as Config,
 )
+from shop.console import out_console
 from shop.models import CatalogEntry
 from shop.types import RetailerId
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -59,6 +65,13 @@ class Retailer:
         exclude = product.discover.exclude
         known = self.existing_urls(product)
 
+        logger.info(
+            "discovering variants for %s @ %s (terms=%s)",
+            product.id,
+            self.id,
+            terms,
+        )
+
         configured: list[CatalogEntry] = []
         candidates: list[CatalogEntry] = []
 
@@ -76,6 +89,13 @@ class Retailer:
 
         candidates.sort(key=lambda e: (not e.in_stock, e.price))
         configured.sort(key=lambda e: e.price)
+        logger.info(
+            "discovery complete for %s @ %s: %d configured, %d candidates",
+            product.id,
+            self.id,
+            len(configured),
+            len(candidates),
+        )
         return configured, candidates
 
     def apply_variants(self, product_id: str, entries: list[CatalogEntry]) -> int:
@@ -165,3 +185,68 @@ class TextFormatter:
         else:
             lines.append("  (none — catalog matches config)")
         return "\n".join(lines)
+
+
+def _catalog_table(
+    entries: tuple[CatalogEntry, ...],
+    *,
+    title: str,
+    show_url: bool = False,
+    candidate: bool = False,
+) -> Table:
+    table = Table(title=title, show_header=True, header_style="bold", expand=False)
+    if candidate:
+        table.add_column("", justify="center", style="green")
+    table.add_column("Price", justify="right")
+    table.add_column("Stock")
+    table.add_column("Title")
+    if show_url:
+        table.add_column("URL", style="dim", overflow="fold")
+    else:
+        table.add_column("Handle", style="dim")
+
+    if not entries:
+        if candidate:
+            table.add_row("", "(none)", "", "", "")
+        else:
+            table.add_row("(none)", "", "", "")
+        return table
+
+    for entry in entries:
+        stock = "in stock" if entry.in_stock else "OOS"
+        stock_cell = f"[red]{stock}[/]" if not entry.in_stock else stock
+        cells: list[str] = []
+        if candidate:
+            cells.append("+")
+        cells.extend([f"${entry.price:.2f}", stock_cell, entry.title])
+        cells.append(entry.url if show_url else f"[{entry.handle}]")
+        table.add_row(*cells, style="green" if candidate else "")
+
+    return table
+
+
+@dataclass
+class RichFormatter:
+    """Discovery report as Rich tables."""
+
+    def render(self, report: Report) -> None:
+        out_console.rule(f"{report.product_name} @ {report.retailer}")
+        out_console.print(f"terms: {list(report.terms)}")
+        if report.exclude:
+            out_console.print(f"exclude: {list(report.exclude)}")
+        out_console.print()
+        out_console.print(
+            _catalog_table(
+                report.configured,
+                title=f"Already in config ({len(report.configured)})",
+            )
+        )
+        out_console.print()
+        out_console.print(
+            _catalog_table(
+                report.candidates,
+                title=f"New candidates ({len(report.candidates)})",
+                show_url=True,
+                candidate=True,
+            )
+        )

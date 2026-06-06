@@ -7,7 +7,8 @@ from dataclasses import dataclass, field
 from typing import Protocol
 
 from shop.config import load_products
-from shop.display import DisplayRow
+from shop.console import out_console
+from shop.display import DisplayRow, deals_table, render_warnings
 from shop.models import Observation
 from shop.offers import SubscriptionOffer
 from shop.storage import Observations
@@ -269,3 +270,65 @@ class SummaryTextFormatter:
             lines.append(f"... {omitted_products} more {noun}")
 
         return "\n".join(lines).rstrip()
+
+
+def _section_table_title(section: Report.Section, *, max_deals: int | None = None) -> str:
+    title = f"{section.name} ({section.category})"
+    total = len(section.deals)
+    if max_deals is not None and total > max_deals:
+        title += f" — top {max_deals} of {total}"
+    return title
+
+
+@dataclass
+class RichFormatter:
+    """Full comparison report as Rich tables."""
+
+    def render(self, report: Report) -> None:
+        for section in report.sections:
+            if not section.deals:
+                out_console.print(
+                    f"[bold]{section.name} ({section.category})[/] — no successful fetches"
+                )
+                out_console.print()
+                continue
+            rows = [_display_row(d) for d in section.deals]
+            out_console.print(
+                deals_table(rows, title=_section_table_title(section)),
+            )
+            out_console.print()
+        if report.warnings:
+            render_warnings(report.warnings)
+
+
+@dataclass
+class SummaryRichFormatter:
+    """Truncated post-run summary as Rich tables."""
+
+    max_products: int = _SUMMARY_MAX_PRODUCTS
+    max_deals: int = _SUMMARY_MAX_DEALS
+
+    def render(self, report: Report) -> None:
+        with_deals = [s for s in report.sections if s.deals]
+        without_deals = [s for s in report.sections if not s.deals]
+        ordered = with_deals + without_deals
+        shown = ordered[: self.max_products]
+        omitted_products = len(ordered) - len(shown)
+
+        for section in shown:
+            if not section.deals:
+                out_console.print(
+                    f"[bold]{section.name} ({section.category})[/] — no successful fetches"
+                )
+                out_console.print()
+                continue
+            deals = section.deals[: self.max_deals]
+            rows = [_display_row(d) for d in deals]
+            out_console.print(
+                deals_table(rows, title=_section_table_title(section, max_deals=self.max_deals)),
+            )
+            out_console.print()
+
+        if omitted_products:
+            noun = "product" if omitted_products == 1 else "products"
+            out_console.print(f"[dim]... {omitted_products} more {noun}[/]")

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import traceback
 from contextlib import suppress
 from dataclasses import dataclass, field
@@ -19,6 +20,8 @@ from shop.storage import (
 )
 from shop.types import RetailerId
 from shop.unit import COUNT, Pack
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -42,10 +45,13 @@ class Run:
 
     def adapter(self, retailer: RetailerId) -> RetailerAdapter:
         if retailer not in self._adapters:
+            logger.debug("creating adapter for %s", retailer)
             self._adapters[retailer] = get_adapter(retailer, self.retailers[retailer])
         return self._adapters[retailer]
 
     def close_adapters(self) -> None:
+        if self._adapters:
+            logger.debug("closing %d adapter(s)", len(self._adapters))
         for adapter in self._adapters.values():
             if hasattr(adapter, "close"):
                 adapter.close()
@@ -53,6 +59,7 @@ class Run:
 
     def process(self, listing: Listing) -> ListingResult:
         ref = listing.ref
+        logger.info("fetching %s (%s)", ref, listing.retailer)
 
         try:
             fetch = self.adapter(listing.retailer).fetch(listing.url)
@@ -60,6 +67,7 @@ class Run:
             base = product.unit if product else COUNT
             pack_text = fetch.pack_text or fetch.title
             pack = Pack.parse(pack_text, base)
+            logger.debug("parsed pack for %s: %s", ref, pack)
             obs = Observation.from_listing_and_fetch(
                 listing, fetch, pack.size, pack.unit.id, pack.unit_price_at(fetch.price)
             )
@@ -78,9 +86,16 @@ class Run:
 
             result = ListingResult(ref=ref, ok=True, observation=obs)
             save_result(self.run_id, result)
+            logger.info(
+                "fetched %s: $%.2f %s",
+                ref,
+                obs.price,
+                "OOS" if not obs.in_stock else "in stock",
+            )
             return result
 
         except Exception as exc:
+            logger.exception("fetch failed for %s: %s", ref, exc)
             raw = traceback.format_exc()
             cache_rel: str | None = None
             with suppress(Exception):

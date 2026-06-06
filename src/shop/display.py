@@ -4,8 +4,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from shop.models import Observation
-from shop.types import OfferKind
+from rich.table import Table
+
+from shop.models import Fetch, ListingResult, Observation
+from shop.types import OfferKind, RunStatus
 from shop.unit import Pack
 
 # Shopify often stores 999000g as a placeholder for volume-based products.
@@ -118,3 +120,152 @@ class DisplayRow:
             parts.append(self.weight.ljust(w.weight))
         parts.append(f"[{obs.ref}]{self.marker}")
         return "  ".join(parts)
+
+    @property
+    def is_best(self) -> bool:
+        return "*" in self.marker
+
+
+def deals_table(rows: list[DisplayRow], *, title: str | None = None) -> Table:
+    """Rich table for ranked deal rows."""
+    show_rank = any(r.rank is not None for r in rows)
+    show_weight = any(r.weight for r in rows)
+
+    table = Table(title=title, show_header=True, header_style="bold", expand=False)
+    if show_rank:
+        table.add_column("#", justify="right", style="dim")
+    table.add_column("Retailer")
+    table.add_column("Pack", justify="right")
+    table.add_column("Price", justify="right")
+    table.add_column("Unit", justify="right")
+    table.add_column("Stock")
+    if show_weight:
+        table.add_column("Weight", justify="right")
+    table.add_column("Ref", style="dim")
+
+    for row in rows:
+        stock_style = "red" if row.stock == "OOS" else ""
+        row_style = "bold" if row.is_best else ""
+        cells: list[str] = []
+        if show_rank:
+            cells.append(str(row.rank) if row.rank is not None else "")
+        cells.extend(
+            [
+                row.retailer_label,
+                str(row.pack or "-"),
+                f"${row.shelf_price:.2f}",
+                row.unit,
+                f"[{stock_style}]{row.stock}[/]" if stock_style else row.stock,
+            ]
+        )
+        if show_weight:
+            cells.append(row.weight)
+        ref = row.observation.ref
+        if row.is_best:
+            ref += " *"
+        cells.append(ref)
+        table.add_row(*cells, style=row_style)
+
+    return table
+
+
+def fetch_table(fetch: Fetch) -> Table:
+    """Single-row table for shop fetch probe output."""
+    stock = "OOS" if not fetch.in_stock else "in stock"
+    stock_cell = f"[red]{stock}[/]" if not fetch.in_stock else stock
+    table = Table(show_header=True, header_style="bold", expand=False)
+    table.add_column("Retailer")
+    table.add_column("Title")
+    table.add_column("Price", justify="right")
+    table.add_column("Stock")
+    table.add_column("Source", style="dim")
+    table.add_row(
+        fetch.retailer,
+        fetch.title[:50],
+        f"${fetch.price:.2f}",
+        stock_cell,
+        fetch.source,
+    )
+    return table
+
+
+def run_summary_table(
+    run_id: str,
+    status: RunStatus,
+    *,
+    fetched: int,
+    total: int,
+    failed: int,
+    oos: int,
+    outcome_path: str,
+) -> Table:
+    """Compact run outcome summary."""
+    table = Table(title="Run summary", show_header=True, header_style="bold", expand=False)
+    table.add_column("Field")
+    table.add_column("Value")
+    table.add_row("Run ID", run_id)
+    table.add_row("Status", status)
+    table.add_row("Fetched", f"{fetched}/{total}")
+    table.add_row("Failed", str(failed))
+    table.add_row("OOS", str(oos))
+    table.add_row("Outcome", outcome_path)
+    return table
+
+
+def run_status_table(
+    run_id: str,
+    status: RunStatus,
+    *,
+    fetched: int,
+    total: int,
+    failed: int,
+    oos: int,
+) -> Table:
+    """Compact table for shop run status."""
+    table = Table(show_header=True, header_style="bold", expand=False)
+    table.add_column("Run ID")
+    table.add_column("Status")
+    table.add_column("Fetched", justify="right")
+    table.add_column("Failed", justify="right")
+    table.add_column("OOS", justify="right")
+    table.add_row(run_id, status, f"{fetched}/{total}", str(failed), str(oos))
+    return table
+
+
+def failed_refs_table(refs: list[str], *, limit: int = 10) -> Table | None:
+    """Table of failed listing refs, or None when empty."""
+    if not refs:
+        return None
+    table = Table(title="Failed listings", show_header=True, header_style="bold", expand=False)
+    table.add_column("Ref", style="red")
+    for ref in refs[:limit]:
+        table.add_row(ref)
+    return table
+
+
+def listing_results_table(results: list[ListingResult]) -> Table:
+    """Table of per-listing results from a run."""
+    table = Table(show_header=True, header_style="bold", expand=False)
+    table.add_column("Ref")
+    table.add_column("Status")
+    table.add_column("Detail", justify="right")
+
+    for result in results:
+        if result.ok and result.observation:
+            obs = result.observation
+            row = DisplayRow(result.observation)
+            detail = f"${obs.price:.2f}  {row.stock}"
+            table.add_row(result.ref, "OK", detail)
+        else:
+            err = result.error.message if result.error else "unknown"
+            table.add_row(result.ref, "[red]FAILED[/]", err)
+
+    return table
+
+
+def render_warnings(warnings: tuple[object, ...]) -> None:
+    """Print report warnings to stdout."""
+    from shop.console import out_console
+
+    for warning in warnings:
+        out_console.print(f"[yellow]⚠ {warning}[/]")
