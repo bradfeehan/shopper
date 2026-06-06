@@ -4,8 +4,14 @@ products:
     category: litter
     base_unit: L
     discover:
-      terms: [breeder, choice, litter]
-      exclude: [kitten, bedding, dog]
+      terms:
+        - breeder
+        - choice
+        - litter
+      exclude:
+        - kitten
+        - bedding
+        - dog
     listings:
       - retailer: HB
         url: https://habitatpets.com.au/products/breeders-choice-30ltr
@@ -25,30 +31,63 @@ products:
         url: https://www.petbarn.com.au/p/breeders-choice-cat-litter/117874
       - retailer: PB
         url: https://www.petbarn.com.au/p/breeders-choice-cat-litter/146851
-      - retailer: MW
-        url: https://www.mypetwarehouse.com.au/breeders-choice-cat-litter/?mpn=132214000002
-      - retailer: MW
-        url: https://www.mypetwarehouse.com.au/breeders-choice-plus-probiotic-cat-litter/
+      - retailer: PB
+        url: https://www.petbarn.com.au/p/bundle-765
+      - retailer: PB
+        url: https://www.petbarn.com.au/p/bundle-1068
       - retailer: BP
         url: https://www.budgetpetproducts.com.au/product/breeders-choice-biodegradable-recycled-paper-litter-for-cats-30l12kg/7783
       - retailer: BP
         url: https://www.budgetpetproducts.com.au/product/breeders-choice-plus-natural-probiotics-biodegradable-recycled-paper-litter-for-cats-10l3kg/21130
       - retailer: BP
         url: https://www.budgetpetproducts.com.au/product/breeders-choice-plus-natural-probiotics-biodegradable-recycled-paper-litter-for-cats-20l6kg/21571
+      - retailer: BP
+        url: https://www.budgetpetproducts.com.au/product/breeders-choice-biodegradable-recycled-paper-litter-for-cats-45l18kg/13279
+      - retailer: BP
+        url: https://www.budgetpetproducts.com.au/product/breeders-choice-biodegradable-recycled-paper-litter-for-cats-90l36kg/18693
+      - retailer: BP
+        url: https://www.budgetpetproducts.com.au/product/breeders-choice-plus-natural-probiotics-biodegradable-recycled-paper-litter-for-cats-30l9kg/26040
       - retailer: PO
         url: https://peto.com.au/breeders-choice-cat-litter/
       - retailer: SD
         url: https://www.petshopdirect.com.au/shop/item/breeders-choice-cat-litter-30-litre
       - retailer: SD
         url: https://www.petshopdirect.com.au/shop/item/breeders-choice-cat-litter-15-litre
-
+      - retailer: PS
+        url: https://www.petstock.com.au/products/breeders-choice-plus-probiotic-cat-litter
+      - retailer: PS
+        url: https://www.petstock.com.au/products/breeders-choice-recycled-paper-cat-litter
+      - retailer: PS
+        url: https://www.petstock.com.au/products/breeders-choice-recycled-paper-cat-litter-variant-110000010716
+      - retailer: PC
+        url: https://www.petcircle.com.au/product/breeders-choice-plus-probiotic-litter/bc10p
+      - retailer: PC
+        url: https://www.petcircle.com.au/product/breeders-choice-plus-probiotic-litter/bc10pvo2x
+      - retailer: PC
+        url: https://www.petcircle.com.au/product/breeders-choice-plus-probiotic-litter/bc24p
+      - retailer: PC
+        url: https://www.petcircle.com.au/product/breeders-choice-plus-probiotic-litter/bc10pms
+      - retailer: PC
+        url: https://www.petcircle.com.au/product/breeders-choice-cat-litter/fib0751vo2x
+      - retailer: PC
+        url: https://www.petcircle.com.au/product/breeders-choice-cat-litter/fib0751vo3x
+      - retailer: PO
+        url: https://peto.com.au/breeders-choice-plus-probiotic-cat-litter/
+      - retailer: PO
+        url: https://peto.com.au/breeders-choice-plus-probiotic-cat-litter/?mpn=100000081067
   - id: dry-hills-td-cat
     name: Hill's Prescription Diet Cat t/d Dental Care
     category: dry
     base_unit: kg
     discover:
-      terms: [hill, prescription, cat, t/d]
-      exclude: [dog, wet]
+      terms:
+        - hill
+        - prescription
+        - cat
+        - t/d
+      exclude:
+        - dog
+        - wet
     listings:
       - retailer: HB
         url: https://habitatpets.com.au/products/hills-prescription-diet-cat-t-d-dental-care-dry-food-1-5kg
@@ -66,24 +105,38 @@ products:
         url: https://www.petbarn.com.au/p/hill-s-prescription-diet-t-d-dental-care-adult-cat-food/133451
       - retailer: PB
         url: https://www.petbarn.com.au/p/hill-s-prescription-diet-t-d-dental-care-adult-cat-food/133452
-      - retailer: MW
-        url: https://www.mypetwarehouse.com.au/hills-prescription-diet-t-d-dental-care-dry-cat-food/?mpn=133211000065
-      - retailer: MW
-        url: https://www.mypetwarehouse.com.au/hills-prescription-diet-t-d-dental-care-dry-cat-food/?mpn=133211000066
+      - retailer: PB
+        url: https://www.petbarn.com.au/p/bundle-1042
+      - retailer: PB
+        url: https://www.petbarn.com.au/p/bundle-1831
       - retailer: BP
         url: https://www.budgetpetproducts.com.au/product/hills-prescription-diet-feline-td-dental-care-chicken-dry-cat-food-15kg/7658
       - retailer: BP
         url: https://www.budgetpetproducts.com.au/product/hills-prescription-diet-feline-td-dental-care-chicken-dry-cat-food-3kg/7657
+      - retailer: BP
+        url: https://www.budgetpetproducts.com.au/product/hills-prescription-diet-feline-td-dental-care-chicken-dry-cat-food-6kg/11654
       - retailer: PO
         url: https://peto.com.au/hills-prescription-diet-t-d-dental-care-dry-cat-food/
-
+      - retailer: PS
+        url: https://www.petstock.com.au/products/hills-prescription-diet-t-d-dental-chicken-dry-cat-food
+      - retailer: PC
+        url: https://www.petcircle.com.au/product/hills-prescription-diet-td-dental-care-dry-cat-food/10364hgvo2x
   - id: wet-royal-canin-instinctive-indoor-7-gravy
     name: Royal Canin Instinctive Indoor 7+ with Gravy Wet Food
     category: wet
     base_unit: count
     discover:
-      terms: [royal, canin, indoor, 7+, gravy]
-      exclude: [dog, dry, jelly, loaf]
+      terms:
+        - royal
+        - canin
+        - indoor
+        - 7+
+        - gravy
+      exclude:
+        - dog
+        - dry
+        - jelly
+        - loaf
     listings:
       - retailer: HB
         url: https://habitatpets.com.au/products/royal-canin-cat-indoor-7-with-gravy-wet-food-pouch-85g
@@ -99,8 +152,8 @@ products:
         url: https://www.petcircle.com.au/product/royal-canin-indoor-7-plus-adult-gravy-wet-cat-food-pouches/cc69bvo6x
       - retailer: PB
         url: https://www.petbarn.com.au/p/royal-canin-indoor-7-adult-cat-pouch-85gx12
-      - retailer: MW
-        url: https://www.mypetwarehouse.com.au/royal-canin-adult-indoor-7-in-gravy-wet-cat-food-pouches/
+      - retailer: PB
+        url: https://www.petbarn.com.au/p/bundle-745
       - retailer: BP
         url: https://www.budgetpetproducts.com.au/product/royal-canin-indoor-sterilised-mature-senior-7-in-gravy-pouches-wet-cat-food-85g-x-12/17191
       - retailer: PO
@@ -109,3 +162,9 @@ products:
         url: https://www.petshopdirect.com.au/shop/item/royal-canin-indoor-7-in-gravy-pouch-85g
       - retailer: SD
         url: https://www.petshopdirect.com.au/shop/item/royal-canin-indoor-7-in-gravy-box-12-x-85g
+      - retailer: PS
+        url: https://www.petstock.com.au/products/royal-canin-indoor-7-adult-gravy-wet-cat-food
+      - retailer: PC
+        url: https://www.petcircle.com.au/product/royal-canin-indoor-7-plus-adult-gravy-wet-cat-food-pouches/cc69bvo4x
+      - retailer: PO
+        url: https://peto.com.au/royal-canin-adult-indoor-7-in-gravy-wet-cat-food-pouches/?mpn=100000023153
