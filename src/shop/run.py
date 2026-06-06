@@ -100,6 +100,10 @@ class Run:
             cache_rel: str | None = None
             with suppress(Exception):
                 cache_rel = save_cache(self.run_id, ref, raw, ext="log")
+            page_html = getattr(exc, "html", None)
+            if isinstance(page_html, str) and page_html:
+                with suppress(Exception):
+                    cache_rel = save_cache(self.run_id, ref, page_html, ext="html")
             result = ListingResult(
                 ref=ref,
                 ok=False,

@@ -2,35 +2,31 @@
 
 from __future__ import annotations
 
-import json
 import re
-from typing import Any, cast
+from typing import Any
 from urllib.parse import quote_plus
 
 from shop.adapters.base import BrowserAdapter
 from shop.adapters.registry import register
 from shop.config import Retailer
+from shop.errors import PageParseError
 from shop.models import Fetch
 from shop.offers import default_offers
+from shop.parsers.embeds import extract_json_ld, format_json_ld_failure
 from shop.types import RetailerId
 
-_LD_JSON = re.compile(
-    r'<script type="application/ld\+json">(.*?)</script>',
-    re.DOTALL | re.IGNORECASE,
-)
 _SEARCH_PRODUCT_RE = re.compile(
     r'href="(?:https?://(?:www\.)?budgetpetproducts\.com\.au)?(/product/[^"?#]+/\d+)"',
     re.IGNORECASE,
 )
 
 
-def _product_json_ld(html: str) -> dict[str, Any]:
-    for match in _LD_JSON.finditer(html):
-        data = cast(dict[str, Any], json.loads(match.group(1)))
-        if data.get("@type") == "Product":
-            return data
-    msg = "No Product JSON-LD found in page"
-    raise ValueError(msg)
+def _product_json_ld(html: str, *, url: str) -> dict[str, Any]:
+    product = extract_json_ld(html, "Product")
+    if product is not None:
+        return product
+    detail = format_json_ld_failure(html, url=url, want_type="Product")
+    raise PageParseError(detail, html=html)
 
 
 def _normalize_offers(raw: object) -> list[dict[str, Any]]:
@@ -102,7 +98,7 @@ class BudgetPetProductsAdapter(BrowserAdapter):
             url = f"{self.base_url}/product/{url_or_sku}"
 
         html = self.fetch_html(url)
-        product = _product_json_ld(html)
+        product = _product_json_ld(html, url=url)
         return self._parse_product(product, url)
 
     def search(self, query: str) -> list[Fetch]:

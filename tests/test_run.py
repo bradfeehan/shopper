@@ -128,3 +128,24 @@ def test_process_failure_saves_error_result_and_cache_log(tmp_path, monkeypatch)
     assert cache_path.exists()
     assert "RuntimeError" in cache_path.read_text()
     assert "fetch failed" in cache_path.read_text()
+
+
+def test_process_failure_saves_html_cache_for_page_parse_error(tmp_path, monkeypatch):
+    from shop.errors import PageParseError
+
+    run = _run(monkeypatch, tmp_path)
+    listing = _listing()
+    run._adapters["HB"] = FakeAdapter(
+        error=PageParseError("no product json-ld", html="<html>challenge</html>")
+    )
+
+    result = run.process(listing)
+
+    assert not result.ok
+    assert result.cache == f"cache/{listing.ref}.html"
+
+    html_path = RUN_DIRS["cache"](run.run_id) / f"{listing.ref}.html"
+    log_path = RUN_DIRS["cache"](run.run_id) / f"{listing.ref}.log"
+    assert html_path.exists()
+    assert log_path.exists()
+    assert "challenge" in html_path.read_text()
