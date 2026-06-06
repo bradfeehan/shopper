@@ -91,14 +91,16 @@ def test_block_patterns_cover_common_trackers() -> None:
     assert "doubleclick" in joined
 
 
-async def _fake_fetch_html(_self: BrowserAdapter, _url: str) -> str:
+async def _fake_fetch_html(_self: BrowserAdapter, _url: str, *, browser: object) -> str:
+    del browser
     return "<html>ok</html>"
 
 
 def test_fetch_html_uses_nodriver_runner(monkeypatch: pytest.MonkeyPatch) -> None:
     adapter = _StubBrowserAdapter("PC", _retailer())
-    bound_fetch = _fake_fetch_html.__get__(adapter, BrowserAdapter)
-    monkeypatch.setattr(adapter, "_fetch_html_async", bound_fetch)
+    loop = MagicMock()
+    loop.run.return_value = "<html>ok</html>"
+    monkeypatch.setattr(adapter, "_session", lambda: (loop, MagicMock()))
 
     html = adapter.fetch_html("https://example.com/p")
     assert html == "<html>ok</html>"
@@ -166,16 +168,17 @@ async def test_resolve_page_html_polls_until_cloudflare_cleared() -> None:
     adapter.close()
 
 
-def test_close_tears_down_browser(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_close_detaches_shared_browser(monkeypatch: pytest.MonkeyPatch) -> None:
     adapter = _StubBrowserAdapter("PC", _retailer())
-    browser = MagicMock()
-    adapter._browser = browser
-    closed: list[bool] = []
+    adapter._session_attached = True
+    detached: list[bool] = []
 
-    monkeypatch.setattr(adapter._async, "run", lambda coro, timeout=120: None)
-    monkeypatch.setattr(adapter._async, "close", lambda: closed.append(True))
+    monkeypatch.setattr(
+        "shop.adapters.base.detach",
+        lambda: detached.append(True),
+    )
 
     adapter.close()
 
-    assert adapter._browser is None
-    assert closed == [True]
+    assert adapter._session_attached is False
+    assert detached == [True]

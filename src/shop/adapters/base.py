@@ -11,12 +11,11 @@ from typing import Any, Literal, Protocol, runtime_checkable
 import httpx
 from tenacity import retry, stop_after_attempt, wait_exponential
 
-from shop.browser_async import AsyncLoop
+from shop.browser_session import attach, detach, get_or_launch, invalidate_on_error
 from shop.config import Retailer, project_root
 from shop.http import create_http_client
 from shop.http_errors import request_error_summary
 from shop.models import Fetch
-from shop.nodriver_compat import import_nodriver
 from shop.parsers.embeds import (
     is_active_cloudflare_challenge,
     is_blank_page,
@@ -142,8 +141,7 @@ class BrowserAdapter:
     def __init__(self, retailer_id: RetailerId, config: Retailer) -> None:
         self.retailer_id = retailer_id
         self.config = config
-        self._browser: Any = None
-        self._async = AsyncLoop()
+        self._session_attached = False
         self._block_url_patterns: tuple[re.Pattern[str], ...] = _BLOCK_URL_PATTERNS
 
     @property
@@ -153,28 +151,36 @@ class BrowserAdapter:
     def _should_block_url(self, url: str) -> bool:
         return any(pattern.search(url) for pattern in self._block_url_patterns)
 
-    async def _ensure_browser(self) -> Any:
-        if self._browser is not None:
-            return self._browser
-
-        uc = import_nodriver()
+    def _launch_options(self) -> tuple[bool, list[str]]:
         _BROWSER_PROFILE_DIR.mkdir(parents=True, exist_ok=True)
         headless, browser_args = browser_launch_args()
-        logger.info(
-            "launching nodriver browser for %s (headless=%s, visible=%s)",
-            self.retailer_id,
-            headless,
-            browser_visible() if not headless else False,
-        )
-        self._browser = await uc.start(
-            headless=headless,
-            user_data_dir=self.browser_profile_dir,
-            lang="en-AU",
-            browser_args=browser_args,
-        )
-        await self._hide_browser_window(self._browser)
-        await self._on_browser_ready(self._browser)
-        return self._browser
+        return headless, browser_args
+
+    async def _prepare_browser(self, browser: Any) -> None:
+        await self._hide_browser_window(browser)
+        await self._on_browser_ready(browser)
+
+    def _session(self) -> tuple[Any, Any]:
+        """Return ``(loop, browser)`` using one shared Chrome for all adapters."""
+        headless, browser_args = self._launch_options()
+        kwargs = {
+            "headless": headless,
+            "browser_args": browser_args,
+            "user_data_dir": self.browser_profile_dir,
+            "lang": "en-AU",
+            "on_ready": self._prepare_browser,
+        }
+        if not self._session_attached:
+            logger.info(
+                "attaching shared browser for %s (headless=%s, visible=%s)",
+                self.retailer_id,
+                headless,
+                browser_visible() if not headless else False,
+            )
+            loop, browser = attach(**kwargs)
+            self._session_attached = True
+            return loop, browser
+        return get_or_launch(**kwargs)
 
     async def _hide_browser_window(self, browser: Any) -> None:
         """Keep headed Chrome out of the way on multi-monitor setups."""
@@ -261,10 +267,9 @@ class BrowserAdapter:
         )
         return html
 
-    async def _fetch_html_async(self, url: str) -> str:
+    async def _fetch_html_async(self, url: str, *, browser: Any) -> str:
         logger.debug("browser fetch %s (%s)", url, self.retailer_id)
-        browser = await self._ensure_browser()
-        # Reuse the main tab — new_tab=True returns before navigation finishes.
+        # Reuse the main tab — new_tab=True opens extra blank windows.
         tab = await browser.get(url, new_tab=False)
         return await self._resolve_page_html(tab, url)
 
@@ -293,7 +298,12 @@ class BrowserAdapter:
         reraise=True,
     )
     def _fetch_html_with_retry(self, url: str) -> str:
-        return self._async.run(self._fetch_html_async(url))
+        loop, browser = self._session()
+        try:
+            return loop.run(self._fetch_html_async(url, browser=browser))
+        except Exception as exc:
+            invalidate_on_error(exc)
+            raise
 
     def fetch(self, url_or_sku: str) -> Fetch:
         raise NotImplementedError(f"Browser adapter for {self.retailer_id} not yet implemented")
@@ -302,11 +312,7 @@ class BrowserAdapter:
         raise NotImplementedError(f"Browser adapter for {self.retailer_id} not yet implemented")
 
     def close(self) -> None:
-        if self._browser is not None:
-            logger.debug("closing nodriver browser for %s", self.retailer_id)
-            try:
-                self._async.run(self._browser.aclose(), timeout=30)
-            except Exception:
-                logger.exception("error closing browser for %s", self.retailer_id)
-            self._browser = None
-        self._async.close()
+        if self._session_attached:
+            logger.debug("detaching shared browser for %s", self.retailer_id)
+            detach()
+            self._session_attached = False
