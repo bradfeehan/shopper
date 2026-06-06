@@ -20,6 +20,7 @@ from shop.config import (
     Retailer as Config,
 )
 from shop.console import out_console
+from shop.display import stock_visual
 from shop.models import CatalogEntry
 from shop.types import RetailerId
 
@@ -198,7 +199,7 @@ def _catalog_table(
     if candidate:
         table.add_column("", justify="center", style="green")
     table.add_column("Price", justify="right")
-    table.add_column("Stock")
+    table.add_column("Stock", justify="center", no_wrap=True)
     table.add_column("Title")
     if show_url:
         table.add_column("URL", style="dim", overflow="fold")
@@ -213,8 +214,7 @@ def _catalog_table(
         return table
 
     for entry in entries:
-        stock = "in stock" if entry.in_stock else "OOS"
-        stock_cell = f"[red]{stock}[/]" if not entry.in_stock else stock
+        stock_cell = stock_visual(entry.in_stock)
         cells: list[str] = []
         if candidate:
             cells.append("+")

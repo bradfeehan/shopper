@@ -418,7 +418,7 @@ def run_compare(
     json_out: bool = typer.Option(False, "--json"),
     offers: OfferFilter = _OFFERS_OPTION,
 ) -> None:
-    """Rank pack options per product from latest run (* = best in-stock deal)."""
+    """Rank pack options per product from latest run."""
     apply_logging(ctx, verbose=verbose, debug=debug)
     run_id = latest_run_id()
     if not run_id:

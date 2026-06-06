@@ -7,30 +7,113 @@ from dataclasses import dataclass
 from rich.table import Table
 
 from shop.models import Fetch, ListingResult, Observation
-from shop.types import OfferKind, RunStatus
+from shop.types import BaseUnit, OfferKind, RunStatus
 from shop.unit import Pack
+
+_MAX_PACK_QTY_TIER = 4
+
+# Upper bounds per tier (inclusive) → tier 1..4. Count singles (≤1) → tier 0 (no meter).
+_LITRE_BOUNDS = (10.0, 15.0, 24.0, 30.0)
+_KG_BOUNDS = (1.5, 3.0, 4.0, 10.0)
+_COUNT_BOUNDS = (12.0, 24.0, 36.0, 48.0)
+
+_PACK_QTY_ICON: dict[BaseUnit, str] = {
+    "L": "🧴",
+    "kg": "📦",
+    "count": "📦",
+}
 
 # Shopify often stores 999000g as a placeholder for volume-based products.
 _MAX_SANE_WEIGHT_GRAMS = 50_000
 
 
-def _retailer_label(
-    retailer: str,
-    offer_kind: OfferKind,
-    cadence_weeks: tuple[int, int] | None,
+def _tier_from_upper_bounds(size: float, bounds: tuple[float, ...]) -> int:
+    for index, bound in enumerate(bounds):
+        if size <= bound:
+            return index + 1
+    return _MAX_PACK_QTY_TIER
+
+
+def pack_qty_tier(size: float, unit: BaseUnit) -> int:
+    """Map pack size to a 0-4 tier (0 = single-count, no meter)."""
+    if unit == "count":
+        if size <= 1:
+            return 0
+        return _tier_from_upper_bounds(size, _COUNT_BOUNDS)
+    if unit == "L":
+        return _tier_from_upper_bounds(size, _LITRE_BOUNDS)
+    if unit == "kg":
+        return _tier_from_upper_bounds(size, _KG_BOUNDS)
+    return 0
+
+
+def stock_visual(in_stock: bool) -> str:
+    """Compact stock indicator for Rich tables."""
+    if in_stock:
+        return "[green]✓[/]"
+    return "[red]✗[/]"
+
+
+def pack_qty_meter(pack: Pack | None) -> str:
+    """Visual pack quantity: up to four unit-specific emojis (singles show nothing)."""
+    if pack is None:
+        return ""
+    tier = pack_qty_tier(pack.size, pack.unit.id)
+    if tier == 0:
+        return ""
+    icon = _PACK_QTY_ICON.get(pack.unit.id, "📦")
+    return icon * tier
+
+
+_PRICE_BAR_WIDTH = 8
+_PRICE_BAR_FILL_STYLE = "on #1d4ed8"
+_PRICE_BAR_EMPTY_STYLE = "on #1e293b"
+
+
+def price_bar_fill_count(
+    value: float,
+    min_value: float,
+    max_value: float,
+    *,
+    width: int = _PRICE_BAR_WIDTH,
+) -> int:
+    """Filled cells for a data bar (0 = lowest value in group)."""
+    if width <= 0:
+        return 0
+    if max_value <= min_value:
+        return width
+    ratio = (value - min_value) / (max_value - min_value)
+    return max(0, min(width, round(ratio * width)))
+
+
+def unit_price_bar(
+    unit_price: float,
+    min_unit_price: float,
+    max_unit_price: float,
+    *,
+    width: int = _PRICE_BAR_WIDTH,
 ) -> str:
+    """Rich markup: unit-price data bar track only (pairs with a separate Unit label column)."""
+    fill = price_bar_fill_count(unit_price, min_unit_price, max_unit_price, width=width)
+    empty = width - fill
+    return (
+        f"[{_PRICE_BAR_FILL_STYLE}]{'█' * fill}[/]"
+        f"[{_PRICE_BAR_EMPTY_STYLE}]{' ' * empty}[/]"
+    )
+
+
+def _offer_label(offer_kind: OfferKind, cadence_weeks: tuple[int, int] | None) -> str:
     if offer_kind == "once":
-        return retailer
-    label = f"{retailer} sub"
+        return ""
     if cadence_weeks is not None:
         lo, hi = cadence_weeks
-        label += f" {lo}-{hi}wk" if lo != hi else f" {lo}wk"
-    return label
+        return f"sub {lo}-{hi}wk" if lo != hi else f"sub {lo}wk"
+    return "sub"
 
 
 @dataclass(frozen=True)
 class DisplayRow:
-    """Observation plus optional rank/marker for aligned terminal output."""
+    """Observation plus optional rank for aligned terminal output."""
 
     @dataclass(frozen=True)
     class Widths:
@@ -42,7 +125,7 @@ class DisplayRow:
         price: int = 7
         unit: int = 10
         stock: int = 8
-        weight: int = 0
+        offer: int = 4
 
         @classmethod
         def for_rows(cls, rows: list[DisplayRow]) -> DisplayRow.Widths:
@@ -50,29 +133,25 @@ class DisplayRow:
                 return cls()
             return cls(
                 rank=3 if any(r.rank is not None for r in rows) else 0,
-                retailer=max((len(r.retailer_label) for r in rows), default=2),
+                retailer=max((len(r.observation.retailer) for r in rows), default=2),
                 pack=max((len(str(r.pack or "-")) for r in rows), default=4),
                 price=max((len(f"${r.shelf_price:.2f}") for r in rows), default=7),
                 unit=max((len(r.unit) for r in rows), default=10),
                 stock=max((len(r.stock) for r in rows), default=8),
-                weight=max((len(r.weight) for r in rows), default=0),
+                offer=max((len(r.offer_label) for r in rows), default=4),
             )
 
     observation: Observation
     rank: int | None = None
-    marker: str = ""
+    best: bool = False
     offer_kind: OfferKind = "once"
     price: float | None = None
     unit_price: float | None = None
     cadence_weeks: tuple[int, int] | None = None
 
     @property
-    def retailer_label(self) -> str:
-        return _retailer_label(
-            self.observation.retailer,
-            self.offer_kind,
-            self.cadence_weeks,
-        )
+    def offer_label(self) -> str:
+        return _offer_label(self.offer_kind, self.cadence_weeks)
 
     @property
     def shelf_price(self) -> float:
@@ -98,72 +177,73 @@ class DisplayRow:
     def stock(self) -> str:
         return "OOS" if not self.observation.in_stock else "in stock"
 
-    @property
-    def weight(self) -> str:
-        grams = self.observation.weight_grams
-        if not grams or grams > _MAX_SANE_WEIGHT_GRAMS:
-            return ""
-        return f"{grams / 1000:.2f}kg"
-
     def format(self, widths: Widths | None = None) -> str:
         w = widths or self.Widths.for_rows([self])
         obs = self.observation
         parts: list[str] = []
         if w.rank:
             parts.append(f"#{self.rank:<2}" if self.rank is not None else "   ")
-        parts.append(self.retailer_label.ljust(w.retailer))
-        parts.append(str(self.pack or "-").rjust(w.pack))
+        parts.append(obs.retailer.ljust(w.retailer))
         parts.append(f"${self.shelf_price:.2f}".rjust(w.price))
+        parts.append(str(self.pack or "-").rjust(w.pack))
         parts.append(self.unit.rjust(w.unit))
         parts.append(self.stock.ljust(w.stock))
-        if w.weight:
-            parts.append(self.weight.ljust(w.weight))
-        parts.append(f"[{obs.ref}]{self.marker}")
+        parts.append(self.offer_label.ljust(w.offer))
+        parts.append(obs.url)
         return "  ".join(parts)
 
     @property
     def is_best(self) -> bool:
-        return "*" in self.marker
+        return self.best
 
 
 def deals_table(rows: list[DisplayRow], *, title: str | None = None) -> Table:
     """Rich table for ranked deal rows."""
     show_rank = any(r.rank is not None for r in rows)
-    show_weight = any(r.weight for r in rows)
 
     table = Table(title=title, show_header=True, header_style="bold", expand=False)
     if show_rank:
         table.add_column("#", justify="right", style="dim")
     table.add_column("Retailer")
-    table.add_column("Pack", justify="right")
     table.add_column("Price", justify="right")
-    table.add_column("Unit", justify="right")
-    table.add_column("Stock")
-    if show_weight:
-        table.add_column("Weight", justify="right")
-    table.add_column("Ref", style="dim")
+    table.add_column("Qty", justify="center", no_wrap=True)
+    table.add_column("Pack", justify="right")
+    table.add_column("Unit", justify="right", no_wrap=True)
+    table.add_column("", justify="left", no_wrap=True, min_width=_PRICE_BAR_WIDTH)
+    table.add_column("Stock", justify="center", no_wrap=True)
+    table.add_column("Offer")
+    table.add_column("URL", style="dim", overflow="fold")
+
+    unit_prices = [
+        unit_price
+        for row in rows
+        if (unit_price := row.shelf_unit_price) is not None
+    ]
+    min_unit = min(unit_prices) if unit_prices else 0.0
+    max_unit = max(unit_prices) if unit_prices else 0.0
 
     for row in rows:
-        stock_style = "red" if row.stock == "OOS" else ""
         row_style = "bold" if row.is_best else ""
         cells: list[str] = []
         if show_rank:
             cells.append(str(row.rank) if row.rank is not None else "")
         cells.extend(
             [
-                row.retailer_label,
-                str(row.pack or "-"),
+                row.observation.retailer,
                 f"${row.shelf_price:.2f}",
+                pack_qty_meter(row.pack),
+                str(row.pack or "-"),
                 row.unit,
-                f"[{stock_style}]{row.stock}[/]" if stock_style else row.stock,
+                (
+                    unit_price_bar(row.shelf_unit_price, min_unit, max_unit)
+                    if row.shelf_unit_price is not None
+                    else ""
+                ),
+                stock_visual(row.observation.in_stock),
+                row.offer_label,
             ]
         )
-        if show_weight:
-            cells.append(row.weight)
-        ref = row.observation.ref
-        if row.is_best:
-            ref += " *"
-        cells.append(ref)
+        cells.append(row.observation.url)
         table.add_row(*cells, style=row_style)
 
     return table
@@ -171,13 +251,12 @@ def deals_table(rows: list[DisplayRow], *, title: str | None = None) -> Table:
 
 def fetch_table(fetch: Fetch) -> Table:
     """Single-row table for shop fetch probe output."""
-    stock = "OOS" if not fetch.in_stock else "in stock"
-    stock_cell = f"[red]{stock}[/]" if not fetch.in_stock else stock
+    stock_cell = stock_visual(fetch.in_stock)
     table = Table(show_header=True, header_style="bold", expand=False)
     table.add_column("Retailer")
     table.add_column("Title")
     table.add_column("Price", justify="right")
-    table.add_column("Stock")
+    table.add_column("Stock", justify="center", no_wrap=True)
     table.add_column("Source", style="dim")
     table.add_row(
         fetch.retailer,
@@ -253,8 +332,7 @@ def listing_results_table(results: list[ListingResult]) -> Table:
     for result in results:
         if result.ok and result.observation:
             obs = result.observation
-            row = DisplayRow(result.observation)
-            detail = f"${obs.price:.2f}  {row.stock}"
+            detail = f"${obs.price:.2f}  {stock_visual(obs.in_stock)}"
             table.add_row(result.ref, "OK", detail)
         else:
             err = result.error.message if result.error else "unknown"

@@ -1,9 +1,19 @@
 import re
 from datetime import UTC, datetime
 
-from shop.display import DisplayRow
+import pytest
+
+from shop.display import (
+    DisplayRow,
+    pack_qty_meter,
+    pack_qty_tier,
+    price_bar_fill_count,
+    stock_visual,
+    unit_price_bar,
+)
 from shop.models import Observation
 from shop.offers import BuyOnceOffer, SubscriptionOffer
+from shop.unit import COUNT, KG, LITRE, Pack
 
 
 def _obs(**kwargs) -> Observation:
@@ -30,12 +40,12 @@ def _rows(*observations: Observation) -> list[DisplayRow]:
     return [DisplayRow(obs, rank=i) for i, obs in enumerate(observations, 1)]
 
 
-def test_skip_placeholder_weight():
-    assert DisplayRow(_obs(weight_grams=999000)).weight == ""
-    assert DisplayRow(_obs(weight_grams=2030)).weight == "2.03kg"
+def test_offer_label_blank_for_once() -> None:
+    row = DisplayRow(_obs(), offer_kind="once")
+    assert row.offer_label == ""
 
 
-def test_subscription_retailer_label_and_deal_price():
+def test_subscription_offer_label_and_deal_price():
     obs = _obs(
         ref="l_PS_litter",
         retailer="PS",
@@ -52,7 +62,7 @@ def test_subscription_retailer_label_and_deal_price():
     row = DisplayRow(
         observation=obs,
         rank=1,
-        marker=" *",
+        best=True,
         offer_kind="subscription",
         price=28.79,
         unit_price=28.79 / 30,
@@ -60,9 +70,111 @@ def test_subscription_retailer_label_and_deal_price():
     )
     line = row.format()
 
-    assert "PS sub 2-16wk" in line
+    assert "PS" in line
+    assert "sub 2-16wk" in line
     assert "$28.79" in line
     assert "$31.99" not in line
+
+
+@pytest.mark.parametrize(
+    ("size", "unit", "expected"),
+    [
+        (10, "L", 1),
+        (15, "L", 2),
+        (24, "L", 3),
+        (30, "L", 4),
+        (5, "L", 1),
+        (11, "L", 2),
+        (20, "L", 3),
+        (50, "L", 4),
+        (1.5, "kg", 1),
+        (3, "kg", 2),
+        (4, "kg", 3),
+        (10, "kg", 4),
+        (0.5, "kg", 1),
+        (2, "kg", 2),
+        (7, "kg", 4),
+        (1, "count", 0),
+        (12, "count", 1),
+        (24, "count", 2),
+        (36, "count", 3),
+        (48, "count", 4),
+        (6, "count", 1),
+        (60, "count", 4),
+    ],
+)
+def test_pack_qty_tier(size: float, unit: str, expected: int) -> None:
+    assert pack_qty_tier(size, unit) == expected  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize(
+    ("pack", "expected"),
+    [
+        (Pack(10, LITRE), "🧴"),
+        (Pack(30, LITRE), "🧴🧴🧴🧴"),
+        (Pack(1.5, KG), "📦"),
+        (Pack(10, KG), "📦📦📦📦"),
+        (Pack(1, COUNT), ""),
+        (Pack(12, COUNT), "📦"),
+        (Pack(48, COUNT), "📦📦📦📦"),
+        (None, ""),
+    ],
+)
+def test_pack_qty_meter(pack: Pack | None, expected: str) -> None:
+    assert pack_qty_meter(pack) == expected
+
+
+@pytest.mark.parametrize(
+    ("in_stock", "expected"),
+    [(True, "[green]✓[/]"), (False, "[red]✗[/]")],
+)
+def test_stock_visual(in_stock: bool, expected: str) -> None:
+    assert stock_visual(in_stock) == expected
+
+
+@pytest.mark.parametrize(
+    ("price", "min_price", "max_price", "width", "expected"),
+    [
+        (27.99, 27.99, 31.95, 8, 0),
+        (31.95, 27.99, 31.95, 8, 8),
+        (29.97, 27.99, 31.95, 8, 4),
+        (2.55, 2.55, 27.99, 8, 0),
+        (27.99, 2.55, 27.99, 8, 8),
+        (50.0, 50.0, 50.0, 8, 8),
+        (15.0, 10.0, 20.0, 4, 2),
+    ],
+)
+def test_price_bar_fill_count(
+    price: float,
+    min_price: float,
+    max_price: float,
+    width: int,
+    expected: int,
+) -> None:
+    assert (
+        price_bar_fill_count(price, min_price, max_price, width=width) == expected
+    )
+
+
+@pytest.mark.parametrize(
+    ("unit_price", "min_unit", "max_unit", "fill"),
+    [
+        (2.33, 2.33, 2.66, 0),
+        (2.66, 2.33, 2.66, 8),
+        (18.98, 18.98, 22.33, 0),
+        (22.33, 18.98, 22.33, 8),
+    ],
+)
+def test_unit_price_bar_fill_and_markup(
+    unit_price: float,
+    min_unit: float,
+    max_unit: float,
+    fill: int,
+) -> None:
+    cell = unit_price_bar(unit_price, min_unit, max_unit, width=8)
+    assert cell.count("█") == fill
+    assert "on #1d4ed8" in cell
+    assert "$" not in cell
 
 
 def test_aligned_decimal_columns():

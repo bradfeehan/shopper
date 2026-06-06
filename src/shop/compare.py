@@ -22,7 +22,7 @@ def _display_row(deal: Report.DealRow) -> DisplayRow:
     return DisplayRow(
         observation=deal.observation,
         rank=deal.rank,
-        marker=" *" if deal.best else "",
+        best=deal.best,
         offer_kind=deal.offer_kind,
         price=deal.price,
         unit_price=deal.unit_price,
