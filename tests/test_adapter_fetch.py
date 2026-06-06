@@ -9,11 +9,15 @@ import pytest
 from adapter_fixtures import (
     HB_LISTING_CASES,
     HB_RETAILER,
+    PO_LISTING_CASES,
+    PO_RETAILER,
     PS_LISTING_CASES,
     PS_RETAILER,
     HbListingCase,
+    PoListingCase,
     PsListingCase,
 )
+from shop.adapters.bigcommerce import BigCommerceAdapter
 from shop.adapters.petstock import PetstockAdapter
 from shop.adapters.shopify import ShopifyAdapter
 from shop.offers import BuyOnceOffer, SubscriptionOffer
@@ -24,6 +28,13 @@ from shop.unit import Pack, Unit
 def hb_adapter(monkeypatch: pytest.MonkeyPatch) -> Iterator[ShopifyAdapter]:
     adapter = ShopifyAdapter("HB", HB_RETAILER)
     monkeypatch.setattr(adapter, "_availability_from_catalog", lambda _handle: True)
+    yield adapter
+    adapter.close()
+
+
+@pytest.fixture
+def po_adapter() -> Iterator[BigCommerceAdapter]:
+    adapter = BigCommerceAdapter("PO", PO_RETAILER)
     yield adapter
     adapter.close()
 
@@ -44,6 +55,24 @@ def test_hb_fetch_listing(hb_adapter: ShopifyAdapter, case: HbListingCase) -> No
     assert fetch.price == case.price
     assert fetch.in_stock is case.in_stock
     assert fetch.source == "shopify-products-json"
+    assert len(fetch.offers) == 1
+    assert isinstance(fetch.offers[0], BuyOnceOffer)
+
+    base = Unit.from_id(case.base_unit)
+    pack = Pack.parse(fetch.pack_text or fetch.title, base)
+    assert pack.size == pytest.approx(case.pack_size)
+    assert pack.unit_price_at(fetch.price) == pytest.approx(case.unit_price, abs=0.01)
+
+
+@pytest.mark.vcr
+@pytest.mark.parametrize("case", PO_LISTING_CASES, ids=lambda c: c.slug)
+def test_po_fetch_listing(po_adapter: BigCommerceAdapter, case: PoListingCase) -> None:
+    fetch = po_adapter.fetch(case.url)
+
+    assert fetch.price == case.price
+    assert fetch.in_stock is case.in_stock
+    assert fetch.on_special is case.on_special
+    assert fetch.source == "bigcommerce-bcdata"
     assert len(fetch.offers) == 1
     assert isinstance(fetch.offers[0], BuyOnceOffer)
 

@@ -8,14 +8,14 @@ HB:
     threshold: 99.0
     fallback_flat: 9.95
 
-# PO:
-#   name: Peto
-#   domain: peto.com.au
-#   adapter: bigcommerce
-#   postcode: "2000"
-#   shipping:
-#     type: flat
-#     amount: 9.95
+PO:
+  name: Peto
+  domain: peto.com.au
+  adapter: bigcommerce
+  postcode: "2000"
+  shipping:
+    type: flat
+    amount: 9.95
 
 PS:
   name: Pet Stock
