@@ -42,7 +42,9 @@ Re-record after site changes (`once` only creates *missing* cassettes; use `rewr
 uv run pytest tests/test_adapter_fetch.py --record-mode=rewrite
 ```
 
-Not yet implemented: shipping optimizer, markdown report file, BigCommerce adapter, Playwright tier, search/match, AGENTS.md skill.
+**Playwright tier (started):** shared `BrowserAdapter` in `adapters/base.py` — persistent `data/browser-profile/`, route blocking, `fetch_html()` for retailer subclasses (PC, MW, BP, SD still need bespoke parsers).
+
+Not yet implemented: shipping optimizer, markdown report file, retailer Playwright adapters, search/match, AGENTS.md skill.
 
 ## Layout
 

@@ -19,3 +19,4 @@ build/
 
 # playwright browser profiles
 .browser-data/
+data/browser-profile/
