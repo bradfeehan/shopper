@@ -2,11 +2,17 @@
 
 from __future__ import annotations
 
-from unittest.mock import MagicMock
+from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
-from shop.adapters.base import _BLOCK_URL_PATTERNS, BrowserAdapter, RetailerAdapter
+from shop.adapters.base import (
+    _BLOCK_URL_PATTERNS,
+    _CF_POLL_INTERVAL_S,
+    BrowserAdapter,
+    RetailerAdapter,
+    browser_launch_args,
+)
 from shop.config import Retailer, ShippingPolicy
 
 
@@ -47,23 +53,36 @@ def test_fetch_and_search_raise_not_implemented() -> None:
     adapter.close()
 
 
-def test_should_block_images_and_trackers() -> None:
+def test_should_block_tracker_urls() -> None:
     adapter = _StubBrowserAdapter("SD", _retailer())
-    image_route = MagicMock()
-    image_route.request.resource_type = "image"
-    image_route.request.url = "https://cdn.example.com/photo.jpg"
-    assert adapter._should_block(image_route) is True
-
-    tracker_route = MagicMock()
-    tracker_route.request.resource_type = "script"
-    tracker_route.request.url = "https://www.googletagmanager.com/gtag/js"
-    assert adapter._should_block(tracker_route) is True
-
-    doc_route = MagicMock()
-    doc_route.request.resource_type = "document"
-    doc_route.request.url = "https://www.example.com/product/1"
-    assert adapter._should_block(doc_route) is False
+    assert adapter._should_block_url("https://www.googletagmanager.com/gtag/js") is True
+    assert adapter._should_block_url("https://www.example.com/product/1") is False
     adapter.close()
+
+
+def test_browser_launch_args_default_is_minimized_headed(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv("SHOP_BROWSER_HEADED", raising=False)
+    monkeypatch.delenv("SHOP_BROWSER_HEADLESS", raising=False)
+    headless, args = browser_launch_args()
+    assert headless is False
+    assert "--start-minimized" in args
+    assert "--window-position" not in " ".join(args)
+
+
+def test_browser_launch_args_headed_shows_on_screen(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("SHOP_BROWSER_HEADED", "1")
+    headless, args = browser_launch_args()
+    assert headless is False
+    assert "--start-minimized" not in args
+
+
+def test_browser_launch_args_can_force_headless(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("SHOP_BROWSER_HEADLESS", "1")
+    headless, args = browser_launch_args()
+    assert headless is True
+    assert "--start-minimized" not in args
 
 
 def test_block_patterns_cover_common_trackers() -> None:
@@ -72,53 +91,91 @@ def test_block_patterns_cover_common_trackers() -> None:
     assert "doubleclick" in joined
 
 
-def test_fetch_html_uses_playwright_context(monkeypatch: pytest.MonkeyPatch) -> None:
-    adapter = _StubBrowserAdapter("PC", _retailer())
-    page = MagicMock()
-    page.content.return_value = "<html>ok</html>"
-    context = MagicMock()
-    context.new_page.return_value = page
+async def _fake_fetch_html(_self: BrowserAdapter, _url: str) -> str:
+    return "<html>ok</html>"
 
-    monkeypatch.setattr(adapter, "_ensure_context", lambda: context)
+
+def test_fetch_html_uses_nodriver_runner(monkeypatch: pytest.MonkeyPatch) -> None:
+    adapter = _StubBrowserAdapter("PC", _retailer())
+    bound_fetch = _fake_fetch_html.__get__(adapter, BrowserAdapter)
+    monkeypatch.setattr(adapter, "_fetch_html_async", bound_fetch)
 
     html = adapter.fetch_html("https://example.com/p")
     assert html == "<html>ok</html>"
-    page.goto.assert_called_once_with(
-        "https://example.com/p",
-        wait_until="domcontentloaded",
-        timeout=30_000,
+    adapter.close()
+
+
+async def test_resolve_page_html_returns_ready_page() -> None:
+    adapter = _StubBrowserAdapter("BP", _retailer())
+    tab = AsyncMock()
+    tab.wait = AsyncMock()
+    tab.wait_for = AsyncMock()
+    tab.get_content.return_value = (
+        '<html><head><script type="application/ld+json">'
+        '{"@type":"Product","name":"Cat food"}</script></head><body>loaded</body></html>'
     )
-    page.close.assert_called_once()
+
+    html = await adapter._resolve_page_html(tab, "https://example.com/p")
+
+    assert "Product" in html
+    tab.verify_cf.assert_not_called()
     adapter.close()
 
 
-def test_close_tears_down_playwright(monkeypatch: pytest.MonkeyPatch) -> None:
+async def test_resolve_page_html_polls_past_blank_skeleton() -> None:
+    adapter = _StubBrowserAdapter("BP", _retailer())
+    tab = AsyncMock()
+    tab.wait = AsyncMock()
+    tab.wait_for = AsyncMock()
+    tab.get_content.side_effect = [
+        "<html><head></head><body></body></html>",
+        "<html><head></head><body></body></html>",
+        '<html><head><script type="application/ld+json">'
+        '{"@type":"Product","name":"Product"}</script></head><body>loaded</body></html>',
+    ]
+    tab.sleep = AsyncMock()
+
+    html = await adapter._resolve_page_html(tab, "https://example.com/p")
+
+    assert "Product" in html
+    tab.verify_cf.assert_not_called()
+    assert tab.sleep.await_count == 2
+    adapter.close()
+
+
+async def test_resolve_page_html_polls_until_cloudflare_cleared() -> None:
+    adapter = _StubBrowserAdapter("BP", _retailer())
+    tab = AsyncMock()
+    tab.wait = AsyncMock()
+    tab.wait_for = AsyncMock()
+    tab.get_content.side_effect = [
+        "<html><title>Just a moment...</title></html>",
+        "<html><title>Just a moment...</title></html>",
+        '<html><head><script type="application/ld+json">'
+        '{"@type":"Product","name":"Royal Canin"}</script></head>'
+        "<body>wet cat food product page</body></html>",
+    ]
+    tab.sleep = AsyncMock()
+
+    html = await adapter._resolve_page_html(tab, "https://example.com/p")
+
+    assert "Royal Canin" in html
+    tab.verify_cf.assert_awaited_once()
+    assert tab.sleep.await_count == 2
+    tab.sleep.assert_awaited_with(_CF_POLL_INTERVAL_S)
+    adapter.close()
+
+
+def test_close_tears_down_browser(monkeypatch: pytest.MonkeyPatch) -> None:
     adapter = _StubBrowserAdapter("PC", _retailer())
-    context = MagicMock()
-    playwright = MagicMock()
-    adapter._context = context
-    adapter._playwright = playwright
+    browser = MagicMock()
+    adapter._browser = browser
+    closed: list[bool] = []
+
+    monkeypatch.setattr(adapter._async, "run", lambda coro, timeout=120: None)
+    monkeypatch.setattr(adapter._async, "close", lambda: closed.append(True))
 
     adapter.close()
 
-    context.close.assert_called_once()
-    playwright.stop.assert_called_once()
-    assert adapter._context is None
-    assert adapter._playwright is None
-
-
-def test_handle_route_aborts_blocked_requests() -> None:
-    adapter = _StubBrowserAdapter("PC", _retailer())
-    blocked = MagicMock()
-    blocked.request.resource_type = "font"
-    blocked.request.url = "https://fonts.example.com/font.woff2"
-    adapter._handle_route(blocked)
-    blocked.abort.assert_called_once()
-    blocked.continue_.assert_not_called()
-
-    allowed = MagicMock()
-    allowed.request.resource_type = "document"
-    allowed.request.url = "https://www.example.com/"
-    adapter._handle_route(allowed)
-    allowed.continue_.assert_called_once()
-    adapter.close()
+    assert adapter._browser is None
+    assert closed == [True]

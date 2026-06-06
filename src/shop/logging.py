@@ -9,7 +9,7 @@ from rich.traceback import install
 
 from shop.console import err_console
 
-_NOISY_LOGGERS = ("httpx", "httpcore", "playwright")
+_NOISY_LOGGERS = ("httpx", "httpcore", "nodriver", "websockets")
 
 
 def setup_logging(*, verbose: bool = False, debug: bool = False) -> None:

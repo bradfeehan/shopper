@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 
 import typer
 from rich.progress import BarColumn, Progress, SpinnerColumn, TextColumn, TimeElapsedColumn
 
+from shop.adapters.base import _HEADED_ENV
 from shop.adapters.registry import get_adapter
 from shop.compare import Report, SummaryRichFormatter
 from shop.compare import RichFormatter as CompareRichFormatter
@@ -126,9 +128,14 @@ def fetch(
     verbose: bool = _VERBOSE_OPTION,
     debug: bool = _DEBUG_OPTION,
     json_out: bool = typer.Option(False, "--json", help="Full structured output"),
+    headed: bool = typer.Option(
+        False, "--headed", help="Show Chrome on screen (debug; default is minimized)"
+    ),
 ) -> None:
     """Fetch a single listing (probe)."""
     apply_logging(ctx, verbose=verbose, debug=debug)
+    if headed:
+        os.environ[_HEADED_ENV] = "1"
     retailers = load_retailers()
     adapter = get_adapter(retailer, retailers[retailer])
     try:

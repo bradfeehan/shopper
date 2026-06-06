@@ -2,29 +2,65 @@
 
 from __future__ import annotations
 
+import contextlib
 import logging
+import os
 import re
-from typing import TYPE_CHECKING, Literal, Protocol, runtime_checkable
+from typing import Any, Literal, Protocol, runtime_checkable
 
 import httpx
 from tenacity import retry, stop_after_attempt, wait_exponential
 
+from shop.browser_async import AsyncLoop
 from shop.config import Retailer, project_root
 from shop.http import create_http_client
 from shop.models import Fetch
+from shop.nodriver_compat import import_nodriver
+from shop.parsers.embeds import (
+    is_active_cloudflare_challenge,
+    is_blank_page,
+    is_page_ready,
+    page_title,
+)
 from shop.types import RetailerId
-
-if TYPE_CHECKING:
-    from playwright.sync_api import BrowserContext, Playwright, Route
 
 logger = logging.getLogger(__name__)
 
+_HEADED_ENV = "SHOP_BROWSER_HEADED"
+_HEADLESS_ENV = "SHOP_BROWSER_HEADLESS"
+
 _PageWaitUntil = Literal["commit", "domcontentloaded", "load", "networkidle"]
+
+
+def _env_truthy(name: str) -> bool:
+    return os.environ.get(name, "").lower() in ("1", "true", "yes")
+
+
+def browser_visible() -> bool:
+    """True when ``SHOP_BROWSER_HEADED=1`` — show Chrome on screen (debug)."""
+    return _env_truthy(_HEADED_ENV)
+
+
+def browser_launch_args() -> tuple[bool, list[str]]:
+    """Return ``(headless, browser_args)`` for nodriver.
+
+    Default is **minimized headed** (real Chrome, not headless). Cloudflare blocks
+    ``--headless=new`` while headed works. Set ``SHOP_BROWSER_HEADLESS=1`` to force
+    headless anyway, or ``SHOP_BROWSER_HEADED=1`` / ``--headed`` for a visible window.
+    """
+    args = ["--disable-blink-features=AutomationControlled"]
+    if _env_truthy(_HEADLESS_ENV):
+        return True, args
+    if not browser_visible():
+        args.append("--start-minimized")
+    return False, args
 
 _BROWSER_PROFILE_DIR = project_root() / "data" / "browser-profile"
 
-# Ads, analytics, and other third-party junk — keep page HTML, skip heavy assets.
-_BLOCK_RESOURCE_TYPES = frozenset({"image", "media", "font"})
+_PAGE_LOAD_TIMEOUT_S = 30.0
+_CF_POLL_INTERVAL_S = 0.5
+_WAIT_LOG_INTERVAL_S = 5.0
+
 _BLOCK_URL_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"googletagmanager\.com"),
     re.compile(r"google-analytics\.com"),
@@ -46,10 +82,6 @@ _BLOCK_URL_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"criteo\.com"),
     re.compile(r"adservice\.google"),
 )
-
-_STEALTH_INIT_SCRIPT = """
-Object.defineProperty(navigator, 'webdriver', { get: () => undefined });
-"""
 
 
 @runtime_checkable
@@ -83,7 +115,7 @@ class HttpAdapter:
 
 
 class BrowserAdapter:
-    """Playwright base for Cloudflare-protected retailers.
+    """nodriver base for Cloudflare-protected retailers.
 
     Subclasses implement ``fetch`` / ``search`` by calling ``fetch_html`` and parsing
     the returned markup. Uses a persistent Chromium profile under ``data/browser-profile/``
@@ -93,56 +125,131 @@ class BrowserAdapter:
     def __init__(self, retailer_id: RetailerId, config: Retailer) -> None:
         self.retailer_id = retailer_id
         self.config = config
-        self._playwright: Playwright | None = None
-        self._context: BrowserContext | None = None
+        self._browser: Any = None
+        self._async = AsyncLoop()
         self._block_url_patterns: tuple[re.Pattern[str], ...] = _BLOCK_URL_PATTERNS
 
     @property
     def browser_profile_dir(self) -> str:
         return str(_BROWSER_PROFILE_DIR)
 
-    def _should_block(self, route: Route) -> bool:
-        if route.request.resource_type in _BLOCK_RESOURCE_TYPES:
-            return True
-        url = route.request.url
+    def _should_block_url(self, url: str) -> bool:
         return any(pattern.search(url) for pattern in self._block_url_patterns)
 
-    def _handle_route(self, route: Route) -> None:
-        if self._should_block(route):
-            route.abort()
-        else:
-            route.continue_()
+    async def _ensure_browser(self) -> Any:
+        if self._browser is not None:
+            return self._browser
 
-    def _ensure_context(self) -> BrowserContext:
-        if self._context is not None:
-            return self._context
-
-        from playwright.sync_api import sync_playwright
-
+        uc = import_nodriver()
         _BROWSER_PROFILE_DIR.mkdir(parents=True, exist_ok=True)
-        logger.info("launching browser context for %s", self.retailer_id)
-        playwright = sync_playwright().start()
-        try:
-            context = playwright.chromium.launch_persistent_context(
-                user_data_dir=self.browser_profile_dir,
-                headless=True,
-                locale="en-AU",
-                timezone_id="Australia/Sydney",
-                viewport={"width": 1280, "height": 720},
-                args=["--disable-blink-features=AutomationControlled"],
-            )
-        except Exception:
-            playwright.stop()
-            raise
-        context.add_init_script(_STEALTH_INIT_SCRIPT)
-        context.route("**/*", self._handle_route)
-        self._playwright = playwright
-        self._context = context
-        self._on_context_ready(context)
-        return self._context
+        headless, browser_args = browser_launch_args()
+        logger.info(
+            "launching nodriver browser for %s (headless=%s, visible=%s)",
+            self.retailer_id,
+            headless,
+            browser_visible() if not headless else False,
+        )
+        self._browser = await uc.start(
+            headless=headless,
+            user_data_dir=self.browser_profile_dir,
+            lang="en-AU",
+            browser_args=browser_args,
+        )
+        await self._hide_browser_window(self._browser)
+        await self._on_browser_ready(self._browser)
+        return self._browser
 
-    def _on_context_ready(self, context: BrowserContext) -> None:
-        """Hook for subclasses to add per-retailer init scripts or routes."""
+    async def _hide_browser_window(self, browser: Any) -> None:
+        """Keep headed Chrome out of the way on multi-monitor setups."""
+        if browser_visible() or _env_truthy(_HEADLESS_ENV):
+            return
+        try:
+            tab = browser.main_tab
+            await tab.minimize()
+        except Exception:
+            logger.debug("could not minimize browser window", exc_info=True)
+
+    async def _on_browser_ready(self, browser: Any) -> None:
+        """Hook for subclasses to add per-retailer setup after browser launch."""
+
+    async def _sync_tab(self, tab: Any) -> None:
+        """Let nodriver catch up with in-flight navigation and DOM updates."""
+        wait = getattr(tab, "wait", None)
+        if wait is None:
+            return
+        result = wait()
+        if hasattr(result, "__await__"):
+            await result
+
+    async def _wait_for_product_markup(self, tab: Any, *, timeout: float) -> None:
+        wait_for = getattr(tab, "wait_for", None)
+        if wait_for is None:
+            return
+        with contextlib.suppress(TimeoutError):
+            await wait_for('script[type="application/ld+json"]', timeout=timeout)
+
+    async def _resolve_page_html(self, tab: Any, url: str) -> str:
+        """Poll until the page has real content, handling Cloudflare if needed."""
+        verify_cf_attempted = False
+        elapsed = 0.0
+        last_log = -_WAIT_LOG_INTERVAL_S
+        html = ""
+
+        while elapsed < _PAGE_LOAD_TIMEOUT_S:
+            await self._sync_tab(tab)
+            await self._wait_for_product_markup(
+                tab,
+                timeout=min(_CF_POLL_INTERVAL_S * 4, _PAGE_LOAD_TIMEOUT_S - elapsed),
+            )
+            html = await tab.get_content()
+            if is_page_ready(html):
+                if elapsed > 0:
+                    logger.info(
+                        "page ready at %s after %.1fs (%d bytes)",
+                        url,
+                        elapsed,
+                        len(html),
+                    )
+                return html
+
+            if elapsed - last_log >= _WAIT_LOG_INTERVAL_S:
+                logger.info(
+                    "waiting for page at %s (%.0fs, %d bytes, title=%r)",
+                    url,
+                    elapsed,
+                    len(html),
+                    page_title(html),
+                )
+                last_log = elapsed
+
+            if is_active_cloudflare_challenge(html) and not verify_cf_attempted:
+                logger.info("cloudflare challenge at %s — running verify_cf", url)
+                verify_cf_attempted = True
+                try:
+                    await tab.verify_cf()
+                except Exception:
+                    logger.debug("verify_cf failed for %s", url, exc_info=True)
+            elif is_blank_page(html):
+                logger.debug("blank page at %s (%.1fs, %d bytes)", url, elapsed, len(html))
+
+            await tab.sleep(_CF_POLL_INTERVAL_S)
+            elapsed += _CF_POLL_INTERVAL_S
+
+        logger.warning(
+            "page not ready at %s after %.0fs (%d bytes, title=%r)",
+            url,
+            _PAGE_LOAD_TIMEOUT_S,
+            len(html),
+            page_title(html),
+        )
+        return html
+
+    async def _fetch_html_async(self, url: str) -> str:
+        logger.debug("browser fetch %s (%s)", url, self.retailer_id)
+        browser = await self._ensure_browser()
+        # Reuse the main tab — new_tab=True returns before navigation finishes.
+        tab = await browser.get(url, new_tab=False)
+        return await self._resolve_page_html(tab, url)
 
     @retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=1, min=1, max=8))
     def fetch_html(
@@ -151,15 +258,9 @@ class BrowserAdapter:
         *,
         wait_until: _PageWaitUntil = "domcontentloaded",
     ) -> str:
-        """Load ``url`` in a headless browser and return page HTML."""
-        logger.debug("browser fetch %s (%s)", url, self.retailer_id)
-        context = self._ensure_context()
-        page = context.new_page()
-        try:
-            page.goto(url, wait_until=wait_until, timeout=30_000)
-            return page.content()
-        finally:
-            page.close()
+        """Load ``url`` in headless Chrome via nodriver and return page HTML."""
+        del wait_until  # nodriver waits for DOM events internally
+        return self._async.run(self._fetch_html_async(url))
 
     def fetch(self, url_or_sku: str) -> Fetch:
         raise NotImplementedError(f"Browser adapter for {self.retailer_id} not yet implemented")
@@ -168,11 +269,11 @@ class BrowserAdapter:
         raise NotImplementedError(f"Browser adapter for {self.retailer_id} not yet implemented")
 
     def close(self) -> None:
-        if self._context is not None or self._playwright is not None:
-            logger.debug("closing browser for %s", self.retailer_id)
-        if self._context is not None:
-            self._context.close()
-            self._context = None
-        if self._playwright is not None:
-            self._playwright.stop()
-            self._playwright = None
+        if self._browser is not None:
+            logger.debug("closing nodriver browser for %s", self.retailer_id)
+            try:
+                self._async.run(self._browser.aclose(), timeout=30)
+            except Exception:
+                logger.exception("error closing browser for %s", self.retailer_id)
+            self._browser = None
+        self._async.close()
