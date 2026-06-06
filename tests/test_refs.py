@@ -41,14 +41,6 @@ def test_listing_ref_budget_pet_products():
     assert ref == "l_BP_breeders-choice-biodegradable-recycled-paper-litter-for-cats-30l12kg-7783"
 
 
-def test_listing_ref_mypetwarehouse_mpn():
-    ref = listing_ref(
-        "MW",
-        "https://www.mypetwarehouse.com.au/breeders-choice-cat-litter/?mpn=132214000002",
-    )
-    assert ref == "l_MW_breeders-choice-cat-litter-mpn132214000002"
-
-
 def test_listing_ref_petshopdirect():
     ref = listing_ref(
         "SD",

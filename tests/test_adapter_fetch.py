@@ -11,8 +11,6 @@ from adapter_fixtures import (
     BP_RETAILER,
     HB_LISTING_CASES,
     HB_RETAILER,
-    MW_LISTING_CASES,
-    MW_RETAILER,
     PC_LISTING_CASES,
     PC_RETAILER,
     PO_LISTING_CASES,
@@ -23,17 +21,16 @@ from adapter_fixtures import (
     SD_RETAILER,
     BpListingCase,
     HbListingCase,
-    MwListingCase,
     PcListingCase,
     PoListingCase,
     PsListingCase,
     SdListingCase,
+    ps_product_page_html,
 )
 from fixtures.bp import bp_page_html, bp_search_html, load_bp_product_ld
 from fixtures.pb import PB_LISTING_CASES, PB_RETAILER, PbListingCase
 from shop.adapters.bigcommerce import BigCommerceAdapter
 from shop.adapters.budgetpetproducts import BudgetPetProductsAdapter, product_urls_from_search
-from shop.adapters.mypetwarehouse import MypetwarehouseAdapter
 from shop.adapters.petbarn import PetbarnAdapter
 from shop.adapters.petcircle import PetcircleAdapter
 from shop.adapters.petshopdirect import PetshopdirectAdapter
@@ -59,9 +56,8 @@ def po_adapter() -> Iterator[BigCommerceAdapter]:
 
 
 @pytest.fixture
-def ps_adapter(monkeypatch: pytest.MonkeyPatch) -> Iterator[PetstockAdapter]:
+def ps_adapter() -> Iterator[PetstockAdapter]:
     adapter = PetstockAdapter("PS", PS_RETAILER)
-    monkeypatch.setattr(adapter, "_availability_from_catalog", lambda _handle: True)
     yield adapter
     adapter.close()
 
@@ -69,13 +65,6 @@ def ps_adapter(monkeypatch: pytest.MonkeyPatch) -> Iterator[PetstockAdapter]:
 @pytest.fixture
 def pc_adapter() -> Iterator[PetcircleAdapter]:
     adapter = PetcircleAdapter("PC", PC_RETAILER)
-    yield adapter
-    adapter.close()
-
-
-@pytest.fixture
-def mw_adapter() -> Iterator[MypetwarehouseAdapter]:
-    adapter = MypetwarehouseAdapter("MW", MW_RETAILER)
     yield adapter
     adapter.close()
 
@@ -136,15 +125,23 @@ def test_po_fetch_listing(po_adapter: BigCommerceAdapter, case: PoListingCase) -
     assert pack.unit_price_at(fetch.price) == pytest.approx(case.unit_price, abs=0.01)
 
 
-@pytest.mark.vcr
 @pytest.mark.parametrize("case", PS_LISTING_CASES, ids=lambda c: c.slug)
-def test_ps_fetch_listing(ps_adapter: PetstockAdapter, case: PsListingCase) -> None:
+def test_ps_fetch_listing(
+    ps_adapter: PetstockAdapter,
+    case: PsListingCase,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(
+        ps_adapter,
+        "fetch_html",
+        lambda _url: ps_product_page_html(case.slug),
+    )
     fetch = ps_adapter.fetch(case.url)
 
     assert fetch.price == case.price
     assert fetch.sku == case.variant_sku
     assert fetch.in_stock is case.in_stock
-    assert fetch.source == "petstock-shopify-json"
+    assert fetch.source == "petstock-next-data"
 
     base = Unit.from_id(case.base_unit)
     pack = Pack.parse(fetch.pack_text or fetch.title, base)
@@ -179,23 +176,6 @@ def test_pc_fetch_listing(pc_adapter: PetcircleAdapter, case: PcListingCase) -> 
     assert subs[0].price == case.subscription_price
     assert subs[0].cadence_weeks == case.subscription_weeks
     assert len(fetch.offers) == 2
-
-
-@pytest.mark.vcr
-@pytest.mark.parametrize("case", MW_LISTING_CASES, ids=lambda c: c.slug)
-def test_mw_fetch_listing(mw_adapter: MypetwarehouseAdapter, case: MwListingCase) -> None:
-    fetch = mw_adapter.fetch(case.url)
-
-    assert fetch.price == case.price
-    assert fetch.in_stock is case.in_stock
-    assert fetch.source == "mypetwarehouse-peto-graphql"
-    assert len(fetch.offers) == 1
-    assert isinstance(fetch.offers[0], BuyOnceOffer)
-
-    base = Unit.from_id(case.base_unit)
-    pack = Pack.parse(fetch.pack_text or fetch.title, base)
-    assert pack.size == pytest.approx(case.pack_size)
-    assert pack.unit_price_at(fetch.price) == pytest.approx(case.unit_price, abs=0.01)
 
 
 @pytest.mark.parametrize("case", BP_LISTING_CASES, ids=lambda c: c.slug)

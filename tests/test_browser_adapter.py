@@ -39,7 +39,7 @@ def test_browser_adapter_import_and_init() -> None:
 
 
 def test_browser_adapter_satisfies_protocol() -> None:
-    adapter = _StubBrowserAdapter("MW", _retailer())
+    adapter = _StubBrowserAdapter("PO", _retailer())
     assert isinstance(adapter, RetailerAdapter)
     adapter.close()
 

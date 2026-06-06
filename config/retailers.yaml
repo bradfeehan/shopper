@@ -19,7 +19,7 @@ PO:
 
 PS:
   name: Pet Stock
-  domain: petstockv2.myshopify.com
+  domain: petstock.com.au
   adapter: petstock
   postcode: "2000"
   shipping:
@@ -49,15 +49,6 @@ PB:
         amount: 9.95
       - max: null
         amount: 0.0
-
-MW:
-  name: My Pet Warehouse
-  domain: mypetwarehouse.com.au
-  adapter: mypetwarehouse
-  postcode: "2000"
-  shipping:
-    type: flat
-    amount: 9.95
 
 BP:
   name: Budget Pet Products

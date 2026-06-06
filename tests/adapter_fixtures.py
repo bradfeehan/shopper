@@ -17,7 +17,6 @@ from fixtures.hb import (
     HbListingCase,
     load_hb_product_json,
 )
-from fixtures.mw import MW_LISTING_CASES, MW_RETAILER, MwListingCase
 from fixtures.pb import PB_LISTING_CASES, PB_RETAILER, PbListingCase, pb_product_html
 from fixtures.pc import PC_LISTING_CASES, PC_RETAILER, PcListingCase
 from fixtures.po import PO_LISTING_CASES, PO_RETAILER, PoListingCase
@@ -28,6 +27,7 @@ from fixtures.ps import (
     load_ps_product_json,
     load_ps_selling_plans,
     ps_page_html,
+    ps_product_page_html,
 )
 from fixtures.sd import SD_LISTING_CASES, SD_RETAILER, SdListingCase
 
@@ -39,9 +39,6 @@ __all__ = [
     "HB_RETAILER",
     "HbListingCase",
     "ListingCase",
-    "MW_LISTING_CASES",
-    "MW_RETAILER",
-    "MwListingCase",
     "PB_LISTING_CASES",
     "PB_RETAILER",
     "PbListingCase",
@@ -65,4 +62,5 @@ __all__ = [
     "load_ps_selling_plans",
     "pb_product_html",
     "ps_page_html",
+    "ps_product_page_html",
 ]

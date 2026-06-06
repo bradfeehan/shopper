@@ -22,11 +22,11 @@ This spike validates:
 - uv project scaffold (Python 3.13+, ruff, pytest)
 - Pydantic models + YAML config loading
 - Filesystem data layer (`data/listings/`, `data/runs/`, `data/history/`)
-- Generic Shopify adapter (Habitat Pets) + Pet Stock wrapper (`petstockv2.myshopify.com`)
+- Generic Shopify adapter (Habitat Pets) + Pet Stock browser adapter (`www.petstock.com.au` / `__NEXT_DATA__`)
 - `shop run` kickstarter with continue-on-failure + `run.json` manifest
 - Pack normalization with unit tests
 
-**Discover:** `shop discover <retailer> <product-id>` crawls the retailer catalog (Shopify `/products.json` for HB and PS) using `discover.terms` / `discover.exclude` in `config/products.yaml`. Pass `--apply` to append new pack URLs so `shop run` picks them up automatically.
+**Discover:** `shop discover <retailer> <product-id>` finds pack variants using `discover.terms` / `discover.exclude` in `config/products.yaml`. HB crawls Shopify `/products.json`; PS expands variants from seeded product pages via browser. PC, PB, and SD expand all SKUs from configured product-page seeds; PC also searches when needed. Pass `--apply` to append new URLs, then `shop init` and `shop run`.
 
 **Report model:** `shop.report` builds a `ComparisonReport` dataclass; `TextReportFormatter` renders CLI output. Add `MarkdownReportFormatter` later for `reports/*.md`.
 
@@ -42,7 +42,7 @@ Re-record after site changes (`once` only creates *missing* cassettes; use `rewr
 uv run pytest tests/test_adapter_fetch.py --record-mode=rewrite
 ```
 
-**Playwright tier (started):** shared `BrowserAdapter` in `adapters/base.py` — persistent `data/browser-profile/`, route blocking, `fetch_html()` for retailer subclasses (PC, MW, BP, SD still need bespoke parsers).
+**Playwright tier (started):** shared `BrowserAdapter` in `adapters/base.py` — persistent `data/browser-profile/`, route blocking, `fetch_html()` for retailer subclasses (PC, BP, SD still need bespoke parsers).
 
 Not yet implemented: shipping optimizer, markdown report file, retailer Playwright adapters, search/match, AGENTS.md skill.
 
