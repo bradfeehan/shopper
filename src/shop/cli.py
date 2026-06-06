@@ -8,7 +8,7 @@ import typer
 from rich.console import Console
 
 from shop.adapters.registry import get_adapter
-from shop.compare import Report
+from shop.compare import Report, SummaryTextFormatter
 from shop.config import get_product, load_products, load_retailers, project_root
 from shop.discover import Report as DiscoverReport
 from shop.discover import Retailer
@@ -21,6 +21,7 @@ from shop.storage import (
     ensure_data_dirs,
     latest_run_id,
     list_listing_refs,
+    load_listing,
     load_outcome,
     load_result,
     make_run_id,
@@ -29,6 +30,40 @@ from shop.storage import (
     update_latest_symlink,
 )
 from shop.types import OfferFilter, RetailerId, RunStatus
+
+
+_FAILED_REFS_LIMIT = 10
+
+
+def _failed_ref_stats(refs: list[str]) -> tuple[set[str], set[str]]:
+    products: set[str] = set()
+    retailers: set[str] = set()
+    for ref in refs:
+        listing = load_listing(ref)
+        if listing:
+            products.add(listing.canonical_id)
+            retailers.add(listing.retailer)
+        else:
+            parts = ref.split("_", 2)
+            if len(parts) >= 2 and parts[0] == "l":
+                retailers.add(parts[1])
+    return products, retailers
+
+
+def _echo_failed_refs(refs: list[str], *, limit: int = _FAILED_REFS_LIMIT) -> None:
+    if not refs:
+        return
+    products, retailers = _failed_ref_stats(refs)
+    n = len(refs)
+    typer.echo(
+        f"{n} {'failure' if n == 1 else 'failures'} across "
+        f"{len(products)} {'product' if len(products) == 1 else 'products'} and "
+        f"{len(retailers)} {'retailer' if len(retailers) == 1 else 'retailers'}, "
+        f"showing first {limit}:"
+    )
+    for ref in refs[:limit]:
+        typer.echo(ref)
+
 
 app = typer.Typer(no_args_is_help=True, help="Pet supplies value comparator")
 
@@ -94,8 +129,7 @@ def run_status(
             f"{outcome.fetched}/{outcome.fetched + outcome.failed} fetched  "
             f"{outcome.failed} failed  {outcome.oos} OOS"
         )
-        if outcome.failed_refs:
-            typer.echo(f"Failed: {' '.join(outcome.failed_refs)}")
+        _echo_failed_refs(outcome.failed_refs)
 
 
 def execute_run(
@@ -167,10 +201,9 @@ def execute_run(
     total = fetched + failed
     typer.echo(f"Run {run_id}  {status}  {fetched}/{total} fetched  {failed} failed  {oos} OOS")
     typer.echo(f"Outcome: data/runs/{run_id}/run.json")
-    if failed_refs:
-        typer.echo(f"Failed: {' '.join(failed_refs[:5])}{'...' if len(failed_refs) > 5 else ''}")
+    _echo_failed_refs(failed_refs)
     typer.echo("")
-    typer.echo(report.format_text())
+    typer.echo(report.format_text(SummaryTextFormatter()))
     if report.warnings:
         typer.echo("")
         for w in report.warnings:

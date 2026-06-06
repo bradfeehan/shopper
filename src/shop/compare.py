@@ -206,14 +206,26 @@ class Formatter(Protocol):
     def format(self, report: Report) -> str: ...
 
 
+_SUMMARY_MAX_PRODUCTS = 5
+_SUMMARY_MAX_DEALS = 3
+
+
+def _section_title(section: Report.Section, *, max_deals: int | None = None) -> str:
+    base = f"=== {section.name} ({section.category})"
+    total = len(section.deals)
+    if max_deals is not None and total > max_deals:
+        base += f" (top {max_deals} of {total})"
+    return f"{base} ==="
+
+
 @dataclass
 class TextFormatter:
-    """Concise aligned text for terminal / agent consumption."""
+    """Full aligned text for terminal / agent consumption."""
 
     def format(self, report: Report) -> str:
         lines: list[str] = []
         for section in report.sections:
-            lines.append(f"=== {section.name} ({section.category}) ===")
+            lines.append(_section_title(section))
             if not section.deals:
                 lines.append("  (no successful fetches)")
                 lines.append("")
@@ -222,4 +234,38 @@ class TextFormatter:
             widths = DisplayRow.Widths.for_rows(rows)
             lines.extend(row.format(widths) for row in rows)
             lines.append("")
+        return "\n".join(lines).rstrip()
+
+
+@dataclass
+class SummaryTextFormatter:
+    """Truncated post-run summary: top deals per product, limited product count."""
+
+    max_products: int = _SUMMARY_MAX_PRODUCTS
+    max_deals: int = _SUMMARY_MAX_DEALS
+
+    def format(self, report: Report) -> str:
+        lines: list[str] = []
+        with_deals = [s for s in report.sections if s.deals]
+        without_deals = [s for s in report.sections if not s.deals]
+        ordered = with_deals + without_deals
+        shown = ordered[: self.max_products]
+        omitted_products = len(ordered) - len(shown)
+
+        for section in shown:
+            lines.append(_section_title(section, max_deals=self.max_deals))
+            if not section.deals:
+                lines.append("  (no successful fetches)")
+                lines.append("")
+                continue
+            deals = section.deals[: self.max_deals]
+            rows = [_display_row(d) for d in deals]
+            widths = DisplayRow.Widths.for_rows(rows)
+            lines.extend(row.format(widths) for row in rows)
+            lines.append("")
+
+        if omitted_products:
+            noun = "product" if omitted_products == 1 else "products"
+            lines.append(f"... {omitted_products} more {noun}")
+
         return "\n".join(lines).rstrip()

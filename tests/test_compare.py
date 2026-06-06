@@ -1,7 +1,7 @@
 import json
 from datetime import UTC, datetime
 
-from shop.compare import Report, expand_deals
+from shop.compare import Report, SummaryTextFormatter, expand_deals
 from shop.config import Product
 from shop.models import ListingResult, Observation
 from shop.offers import BuyOnceOffer, SubscriptionOffer
@@ -243,3 +243,39 @@ def test_report_format_json(tmp_path, monkeypatch):
     assert wet["deals"] == []
     assert any(w["product_id"] == "wet-empty" for w in payload["warnings"])
     assert any("only 1 retailer" in w["message"] for w in payload["warnings"])
+
+
+def test_summary_text_formatter_limits_deals_and_products(tmp_path, monkeypatch):
+    run_id = "2026-summary"
+    monkeypatch.setattr("shop.storage._RUNS_DIR", tmp_path)
+    products = [
+        Product(id=f"product-{i}", name=f"Product {i}", category="dry", base_unit="kg")
+        for i in range(6)
+    ]
+    monkeypatch.setattr("shop.compare.load_products", lambda: products)
+
+    for i in range(6):
+        for j in range(5):
+            save_result(
+                run_id,
+                ListingResult(
+                    ref=f"l_HB_p{i}_v{j}",
+                    ok=True,
+                    observation=_obs(
+                        ref=f"l_HB_p{i}_v{j}",
+                        canonical_id=f"product-{i}",
+                        title=f"Pack {j}",
+                        price=10.0 + j,
+                        unit_price=2.0 + j,
+                    ),
+                ),
+            )
+
+    report = Report.from_run(run_id)
+    text = report.format_text(SummaryTextFormatter())
+
+    assert "=== Product 0 (dry) (top 3 of 5) ===" in text
+    assert "#4" not in text
+    assert "=== Product 4 (dry) (top 3 of 5) ===" in text
+    assert "=== Product 5 (dry)" not in text
+    assert "... 1 more product" in text
