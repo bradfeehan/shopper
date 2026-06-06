@@ -1,7 +1,77 @@
 import pytest
 
+from shop.config import (
+    Discover,
+    Product,
+    ProductListing,
+    Retailer as ConfigRetailer,
+    ShippingPolicy,
+    load_products,
+    save_products,
+)
 from shop.discover import Report, Retailer
 from shop.models import CatalogEntry
+
+
+def _retailer_config() -> ConfigRetailer:
+    return ConfigRetailer(
+        name="Habitat Pets",
+        domain="habitatpets.com.au",
+        adapter="shopify",
+        postcode="2000",
+        shipping=ShippingPolicy(type="flat", amount=9.95),
+    )
+
+
+def _discover_product() -> Product:
+    return Product(
+        id="litter-test",
+        name="Breeders Choice",
+        category="litter",
+        base_unit="L",
+        discover=Discover(terms=["breeder", "choice", "litter"], exclude=["kitten"]),
+        listings=[ProductListing(retailer="HB", url="https://example.com/known")],
+    )
+
+
+class FakeCatalogAdapter:
+    retailer_id = "HB"
+
+    def __init__(self) -> None:
+        self.closed = False
+
+    def iter_catalog(self):
+        yield CatalogEntry(
+            handle="known",
+            title="Breeders Choice Cat Litter 30L",
+            url="https://example.com/known",
+            price=29.99,
+            in_stock=True,
+        )
+        yield CatalogEntry(
+            handle="new",
+            title="Breeders Choice Cat Litter 10L",
+            url="https://example.com/new",
+            price=14.99,
+            in_stock=True,
+        )
+        yield CatalogEntry(
+            handle="kitten",
+            title="Breeders Choice Kitten Litter 10L",
+            url="https://example.com/kitten",
+            price=9.99,
+            in_stock=True,
+        )
+        yield CatalogEntry(
+            handle="other",
+            title="Unrelated Product",
+            url="https://example.com/other",
+            price=1.0,
+            in_stock=True,
+        )
+
+    def close(self) -> None:
+        self.closed = True
 
 
 @pytest.mark.parametrize(
@@ -70,3 +140,51 @@ def test_discover_report_format_text():
     assert "new candidates (1):" in text
     assert "https://example.com/10l" in text
     assert report.has_candidates
+
+
+def test_discover_variants_splits_configured_and_candidates(monkeypatch):
+    adapter = FakeCatalogAdapter()
+    monkeypatch.setattr("shop.discover.get_adapter", lambda _id, _cfg: adapter)
+
+    retailer = Retailer(id="HB", config=_retailer_config())
+    configured, candidates = retailer.discover_variants(_discover_product())
+
+    assert len(configured) == 1
+    assert configured[0].url == "https://example.com/known"
+    assert len(candidates) == 1
+    assert candidates[0].url == "https://example.com/new"
+    assert adapter.closed
+
+
+def test_apply_variants_appends_new_listings(tmp_path, monkeypatch):
+    monkeypatch.setattr("shop.config.config_dir", lambda: tmp_path)
+    product = _discover_product()
+    save_products([product])
+
+    retailer = Retailer(id="HB", config=_retailer_config())
+    added = retailer.apply_variants(
+        "litter-test",
+        [
+            CatalogEntry(
+                handle="new",
+                title="Breeders Choice Cat Litter 10L",
+                url="https://example.com/new",
+                price=14.99,
+                in_stock=True,
+            ),
+            CatalogEntry(
+                handle="known",
+                title="Breeders Choice Cat Litter 30L",
+                url="https://example.com/known",
+                price=29.99,
+                in_stock=True,
+            ),
+        ],
+    )
+
+    assert added == 1
+
+    reloaded = load_products()
+    assert len(reloaded) == 1
+    urls = {lst.url for lst in reloaded[0].listings}
+    assert urls == {"https://example.com/known", "https://example.com/new"}
