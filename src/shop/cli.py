@@ -83,7 +83,7 @@ app = typer.Typer(no_args_is_help=True, help="Pet supplies value comparator")
 _OFFERS_OPTION = typer.Option(
     "all",
     "--offers",
-    help="Filter deal rows: all, once, subscription",
+    help="Filter deal rows: all, once, subscription, intro",
 )
 
 _VERBOSE_OPTION = typer.Option(

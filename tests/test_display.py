@@ -5,6 +5,8 @@ import pytest
 
 from shop.display import (
     DisplayRow,
+    deal_row_style,
+    intro_footnotes,
     pack_qty_meter,
     pack_qty_tier,
     price_bar_fill_count,
@@ -44,6 +46,47 @@ def _rows(*observations: Observation) -> list[DisplayRow]:
 def test_offer_label_blank_for_once() -> None:
     row = DisplayRow(_obs(), offer_kind="once")
     assert row.offer_label == ""
+
+
+def test_intro_offer_label_is_short() -> None:
+    condition = "Up to 20% off first 3 orders, max $50/order*"
+    row = DisplayRow(
+        observation=_obs(retailer="PC"),
+        rank=1,
+        best=True,
+        offer_kind="intro",
+        price=101.59,
+        unit_price=16.93,
+        cadence_weeks=(8, 8),
+        offer_condition=condition,
+    )
+    assert row.offer_label == "intro"
+    assert "intro" in row.format()
+    assert condition not in row.format()
+
+
+def test_deal_row_style() -> None:
+    once = DisplayRow(_obs(), offer_kind="once", best=True)
+    sub = DisplayRow(_obs(), offer_kind="subscription", best=True)
+    intro = DisplayRow(
+        _obs(),
+        offer_kind="intro",
+        best=True,
+        offer_condition="first 3 orders",
+    )
+    assert deal_row_style(once) == "bold"
+    assert deal_row_style(sub) == "bold"
+    assert deal_row_style(intro) == "dim"
+
+
+def test_intro_footnotes() -> None:
+    condition = "Up to 20% off first 3 orders, max $50/order*"
+    row = DisplayRow(
+        observation=_obs(retailer="PC"),
+        offer_kind="intro",
+        offer_condition=condition,
+    )
+    assert intro_footnotes([row]) == (f"PC intro: {condition}",)
 
 
 def test_subscription_offer_label_and_deal_price():
@@ -111,8 +154,8 @@ def test_pack_qty_tier(size: float, unit: str, expected: int) -> None:
 @pytest.mark.parametrize(
     ("pack", "expected"),
     [
-        (Pack(10, LITRE), "🧴"),
-        (Pack(30, LITRE), "🧴🧴🧴🧴"),
+        (Pack(10, LITRE), "📦"),
+        (Pack(30, LITRE), "📦📦📦📦"),
         (Pack(1.5, KG), "📦"),
         (Pack(10, KG), "📦📦📦📦"),
         (Pack(1, COUNT), ""),

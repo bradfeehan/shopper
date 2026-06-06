@@ -17,11 +17,7 @@ _LITRE_BOUNDS = (10.0, 15.0, 24.0, 30.0)
 _KG_BOUNDS = (1.5, 3.0, 4.0, 10.0)
 _COUNT_BOUNDS = (12.0, 24.0, 36.0, 48.0)
 
-_PACK_QTY_ICON: dict[BaseUnit, str] = {
-    "L": "🧴",
-    "kg": "📦",
-    "count": "📦",
-}
+_PACK_QTY_ICON = "📦"
 
 # Shopify often stores 999000g as a placeholder for volume-based products.
 _MAX_SANE_WEIGHT_GRAMS = 50_000
@@ -55,14 +51,13 @@ def stock_visual(in_stock: bool) -> str:
 
 
 def pack_qty_meter(pack: Pack | None) -> str:
-    """Visual pack quantity: up to four unit-specific emojis (singles show nothing)."""
+    """Visual pack quantity: up to four box emojis (singles show nothing)."""
     if pack is None:
         return ""
     tier = pack_qty_tier(pack.size, pack.unit.id)
     if tier == 0:
         return ""
-    icon = _PACK_QTY_ICON.get(pack.unit.id, "📦")
-    return icon * tier
+    return _PACK_QTY_ICON * tier
 
 
 _PRICE_BAR_WIDTH = 8
@@ -114,9 +109,14 @@ def unit_price_bar(
     )
 
 
-def _offer_label(offer_kind: OfferKind, cadence_weeks: tuple[int, int] | None) -> str:
+def _offer_label(
+    offer_kind: OfferKind,
+    cadence_weeks: tuple[int, int] | None,
+) -> str:
     if offer_kind == "once":
         return ""
+    if offer_kind == "intro":
+        return "intro"
     if cadence_weeks is not None:
         lo, hi = cadence_weeks
         return f"sub {lo}-{hi}wk" if lo != hi else f"sub {lo}wk"
@@ -160,6 +160,7 @@ class DisplayRow:
     price: float | None = None
     unit_price: float | None = None
     cadence_weeks: tuple[int, int] | None = None
+    offer_condition: str | None = None
 
     @property
     def offer_label(self) -> str:
@@ -209,6 +210,15 @@ class DisplayRow:
         return self.best
 
 
+def deal_row_style(row: DisplayRow) -> str:
+    """Row emphasis: intro offers dimmed; cheapest non-intro bold."""
+    if row.offer_kind == "intro":
+        return "dim"
+    if row.is_best:
+        return "bold"
+    return ""
+
+
 def deals_table(
     rows: list[DisplayRow],
     *,
@@ -235,7 +245,7 @@ def deals_table(
     min_unit, max_unit = bounds if bounds is not None else (0.0, 0.0)
 
     for row in rows:
-        row_style = "bold" if row.is_best else ""
+        row_style = deal_row_style(row)
         cells: list[str] = []
         if show_rank:
             cells.append(str(row.rank) if row.rank is not None else "")
@@ -259,6 +269,32 @@ def deals_table(
         table.add_row(*cells, style=row_style)
 
     return table
+
+
+def intro_footnotes(rows: list[DisplayRow]) -> tuple[str, ...]:
+    """Unique ``{retailer} intro: {condition}`` lines for intro deal rows."""
+    seen: set[str] = set()
+    notes: list[str] = []
+    for row in rows:
+        if row.offer_kind != "intro" or not row.offer_condition:
+            continue
+        line = f"{row.observation.retailer} intro: {row.offer_condition}"
+        if line in seen:
+            continue
+        seen.add(line)
+        notes.append(line)
+    return tuple(notes)
+
+
+def render_intro_footnotes(notes: tuple[str, ...]) -> None:
+    """Print intro offer legends below a deals table."""
+    if not notes:
+        return
+    from shop.console import out_console
+
+    for note in notes:
+        out_console.print(f"[dim]{note}[/]")
+    out_console.print()
 
 
 def fetch_table(fetch: Fetch) -> Table:

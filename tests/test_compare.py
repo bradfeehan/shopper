@@ -1,10 +1,12 @@
 import json
 from datetime import UTC, datetime
 
+import pytest
+
 from shop.compare import Report, SummaryTextFormatter, expand_deals
 from shop.config import Product
 from shop.models import ListingResult, Observation
-from shop.offers import BuyOnceOffer, SubscriptionOffer
+from shop.offers import BuyOnceOffer, IntroOffer, SubscriptionOffer
 from shop.storage import save_result
 
 
@@ -80,6 +82,75 @@ def test_section_warnings_single_option():
     warnings = section.warnings
     assert any("only 1 pack option" in w.message for w in warnings)
     assert str(warnings[0]) == f"{warnings[0].product_id}: {warnings[0].message}"
+
+
+def test_expand_deals_includes_intro_offer() -> None:
+    condition = "Up to 20% off first 3 orders, max $50/order*"
+    obs = _obs(
+        ref="l_PC_hills",
+        retailer="PC",
+        price=126.99,
+        pack_size=6,
+        pack_unit="kg",
+        unit_price=126.99 / 6,
+        offers=(
+            BuyOnceOffer(price=126.99),
+            SubscriptionOffer(price=120.64, cadence_weeks=8),
+            IntroOffer(price=101.59, cadence_weeks=8, condition=condition),
+        ),
+    )
+    deals = expand_deals(obs)
+    assert len(deals) == 3
+    assert deals[0].offer_kind == "once"
+    intro = next(d for d in deals if d.offer_kind == "intro")
+    assert intro.price == 101.59
+    assert intro.unit_price == pytest.approx(16.9317, rel=1e-4)
+    assert intro.offer_condition == condition
+
+
+def test_intro_ranks_above_subscription(tmp_path, monkeypatch) -> None:
+    run_id = "2026-intro"
+    monkeypatch.setattr("shop.storage._RUNS_DIR", tmp_path)
+    monkeypatch.setattr(
+        "shop.compare.load_products",
+        lambda: [
+            Product(id="dry-test", name="Hills", category="dry", base_unit="kg"),
+        ],
+    )
+    save_result(
+        run_id,
+        ListingResult(
+            ref="l_PC_hills",
+            ok=True,
+            observation=_obs(
+                ref="l_PC_hills",
+                retailer="PC",
+                price=126.99,
+                pack_size=6,
+                pack_unit="kg",
+                unit_price=126.99 / 6,
+                offers=(
+                    BuyOnceOffer(price=126.99),
+                    SubscriptionOffer(price=120.64, cadence_weeks=8),
+                    IntroOffer(
+                        price=101.59,
+                        cadence_weeks=8,
+                        condition="Up to 20% off first 3 orders, max $50/order*",
+                    ),
+                ),
+            ),
+        ),
+    )
+
+    report = Report.from_run(run_id, offers="all")
+    deals = report.sections[0].deals
+
+    assert len(deals) == 3
+    assert deals[0].offer_kind == "intro"
+    assert not deals[0].best
+    assert deals[1].offer_kind == "subscription"
+    assert deals[1].best
+    assert deals[2].offer_kind == "once"
 
 
 def test_expand_deals_collapses_subscription_cadences():
