@@ -5,6 +5,7 @@ from __future__ import annotations
 import codecs
 import json
 import re
+from collections.abc import Iterator
 from dataclasses import dataclass
 from typing import Any, cast
 from urllib.parse import quote_plus, urlparse
@@ -12,8 +13,9 @@ from urllib.parse import quote_plus, urlparse
 from shop.adapters.base import HttpAdapter
 from shop.adapters.registry import register
 from shop.config import Retailer
+from shop.discovery_urls import discovery_seed_url
 from shop.http import create_http_client
-from shop.models import Fetch
+from shop.models import CatalogEntry, Fetch
 from shop.offers import BuyOnceOffer, Offer, SubscriptionOffer
 from shop.types import RetailerId
 
@@ -274,6 +276,37 @@ class PetcircleAdapter(HttpAdapter):
         parsed = _parse_url(url_or_sku, self.base_url)
         resp = self._get(parsed.url)
         return self._parse_product(resp.text, parsed)
+
+    def iter_variants(self, url: str) -> Iterator[CatalogEntry]:
+        seed = discovery_seed_url(url, self.retailer_id)
+        resp = self._get(seed)
+        product_group = _product_group(resp.text)
+        variants_raw = product_group.get("hasVariant", [])
+        variants = variants_raw if isinstance(variants_raw, list) else []
+        for variant in variants:
+            if not isinstance(variant, dict):
+                continue
+            offer = variant.get("offers")
+            if not isinstance(offer, dict):
+                continue
+            entry_url = offer.get("url") or variant.get("url")
+            if not isinstance(entry_url, str) or not entry_url:
+                continue
+            price = offer.get("price")
+            if price is None:
+                continue
+            title = _title(product_group, variant)
+            size = variant.get("size")
+            if size and str(size).lower() not in title.lower():
+                title = f"{title} {size}"
+            sku = str(variant.get("sku") or "")
+            yield CatalogEntry(
+                handle=sku or entry_url.rsplit("/", 1)[-1],
+                title=title,
+                url=entry_url.split("?")[0].split("#")[0],
+                price=round(float(price), 2),
+                in_stock=_in_stock(offer.get("availability")),
+            )
 
     def search(self, query: str) -> list[Fetch]:
         url = f"{self.base_url}/search?searchTerm={quote_plus(query)}"

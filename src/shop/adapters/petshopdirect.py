@@ -4,13 +4,15 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Iterator
 from typing import Any
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, urlencode, urlparse
 
 from shop.adapters.base import HttpAdapter
 from shop.adapters.registry import register
 from shop.config import Retailer
-from shop.models import Fetch
+from shop.discovery_urls import discovery_seed_url
+from shop.models import CatalogEntry, Fetch
 from shop.offers import default_offers
 from shop.types import RetailerId
 
@@ -161,6 +163,44 @@ class PetshopdirectAdapter(HttpAdapter):
 
         resp = self._get(url)
         return self._parse_page(resp.text, url)
+
+    def iter_variants(self, url: str) -> Iterator[CatalogEntry]:
+        seed = discovery_seed_url(url, self.retailer_id)
+        resp = self._get(seed)
+        html = resp.text
+        variations = _extract_variations(html)
+        if not variations:
+            return
+        varies_match = _VARIES_BY.search(html)
+        varies_by = json.loads(varies_match.group(1)) if varies_match else []
+        hidden_title = _HIDDEN_TITLE.search(html)
+        title = hidden_title.group(1).strip() if hidden_title else seed
+        base = str(resp.url).split("?")[0].split("#")[0]
+        if not base.endswith("/"):
+            base = f"{base}/"
+
+        for row in variations:
+            attrs = row[_ATTR] if len(row) > _ATTR and isinstance(row[_ATTR], dict) else {}
+            if varies_by:
+                query_params = {
+                    name: attrs[name]
+                    for name in varies_by
+                    if name in attrs and attrs[name]
+                }
+                if len(query_params) != len(varies_by):
+                    continue
+                variant_url = f"{base}?{urlencode(query_params)}"
+            else:
+                variant_url = base
+            sku = str(row[_CODE])
+            pack = _pack_text(title, attrs)
+            yield CatalogEntry(
+                handle=sku,
+                title=pack,
+                url=variant_url,
+                price=_variation_price(row),
+                in_stock=_in_stock(str(row[_STAT]) if len(row) > _STAT else "available"),
+            )
 
     def search(self, query: str) -> list[Fetch]:
         return []

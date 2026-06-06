@@ -4,13 +4,15 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Iterator
 from typing import Any
 from urllib.parse import urlparse
 
 from shop.adapters.base import HttpAdapter
 from shop.adapters.registry import register
+from shop.adapters.variant_catalog import catalog_entry_from_variant
 from shop.config import Retailer
-from shop.models import Fetch
+from shop.models import CatalogEntry, Fetch
 from shop.offers import default_offers
 from shop.types import RetailerId
 
@@ -142,6 +144,27 @@ class PetbarnAdapter(HttpAdapter):
         resp = self._get(url)
         final_url = str(resp.url).split("?")[0].rstrip("/")
         return self._parse_page(resp.text, final_url)
+
+    def iter_variants(self, url: str) -> Iterator[CatalogEntry]:
+        if url.startswith("http"):
+            fetch_url = url.split("?")[0].rstrip("/")
+            if "/p/" not in fetch_url:
+                path = urlparse(fetch_url).path.strip("/")
+                fetch_url = self._product_url(path)
+        else:
+            fetch_url = self._product_url(url)
+
+        resp = self._get(fetch_url)
+        group, product = _product_json_ld(resp.text)
+        if group is not None:
+            group_name = str(group.get("name") or "")
+            for variant in group.get("hasVariant") or []:
+                if entry := catalog_entry_from_variant(variant, group_name=group_name):
+                    yield entry
+            return
+        if product is not None:
+            if entry := catalog_entry_from_variant(product):
+                yield entry
 
     def search(self, query: str) -> list[Fetch]:
         return []

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from collections.abc import Iterator
 from dataclasses import dataclass
 from typing import Protocol
 
@@ -20,8 +21,13 @@ from shop.config import (
     Retailer as Config,
 )
 from shop.console import out_console
+from shop.discovery_urls import (
+    discovery_seed_urls,
+    listing_url_known,
+)
 from shop.display import stock_visual
-from shop.models import CatalogEntry
+from shop.http_errors import request_error_summary
+from shop.models import CatalogEntry, Fetch
 from shop.types import RetailerId
 
 logger = logging.getLogger(__name__)
@@ -39,14 +45,122 @@ class Retailer:
         return cls(id=retailer_id, config=load_retailers()[retailer_id])
 
     @staticmethod
+    def _match_text(text: str) -> str:
+        """Normalize titles for term matching (e.g. ``7+`` ↔ ``7 plus``)."""
+        return text.lower().replace("+", " plus ")
+
+    @staticmethod
     def title_matches(title: str, terms: list[str], exclude: list[str]) -> bool:
-        text = title.lower()
-        if any(ex.lower() in text for ex in exclude):
+        text = Retailer._match_text(title)
+        if any(Retailer._match_text(ex) in text for ex in exclude):
             return False
-        return all(term.lower() in text for term in terms)
+        return all(Retailer._match_text(term) in text for term in terms)
 
     def existing_urls(self, product: Product) -> set[str]:
         return {lst.url for lst in product.listings if lst.retailer == self.id}
+
+    def _add_entry(
+        self,
+        entries: dict[str, CatalogEntry],
+        entry: CatalogEntry,
+        *,
+        terms: list[str],
+        exclude: list[str],
+    ) -> None:
+        if not self.title_matches(entry.title, terms, exclude):
+            return
+        key = entry.url.split("?")[0].split("#")[0].rstrip("/").lower()
+        entries[key] = entry
+
+    def _expand_variants(
+        self,
+        adapter: object,
+        url: str,
+        entries: dict[str, CatalogEntry],
+        *,
+        terms: list[str],
+        exclude: list[str],
+    ) -> None:
+        iter_variants = getattr(adapter, "iter_variants", None)
+        if iter_variants is None:
+            return
+        try:
+            for entry in iter_variants(url):
+                self._add_entry(entries, entry, terms=terms, exclude=exclude)
+        except Exception as exc:
+            logger.warning(
+                "discover variant expansion failed for %s @ %s: %s",
+                url,
+                self.id,
+                request_error_summary(exc),
+            )
+
+    def _entry_from_fetch(self, fetch: Fetch) -> CatalogEntry:
+        handle = fetch.sku or fetch.url.rsplit("/", 1)[-1]
+        return CatalogEntry(
+            handle=handle,
+            title=fetch.title,
+            url=fetch.url.split("?")[0].split("#")[0],
+            price=fetch.price,
+            in_stock=fetch.in_stock,
+        )
+
+    def _iter_discovery_entries(self, adapter: object, product: Product) -> Iterator[CatalogEntry]:
+        assert product.discover is not None
+        terms = product.discover.terms
+        exclude = product.discover.exclude
+        by_url: dict[str, CatalogEntry] = {}
+
+        seeds = discovery_seed_urls(
+            [lst.url for lst in product.listings if lst.retailer == self.id],
+            self.id,
+        )
+        # Full Shopify catalog crawls are slow and rate-limited; seeded variant
+        # expansion is enough when listings already exist (e.g. PS pack SKUs).
+        use_catalog = hasattr(adapter, "iter_catalog") and not (
+            seeds and hasattr(adapter, "iter_variants")
+        )
+        if use_catalog:
+            try:
+                for entry in adapter.iter_catalog():
+                    if not self.title_matches(entry.title, terms, exclude):
+                        continue
+                    self._add_entry(by_url, entry, terms=terms, exclude=exclude)
+                    self._expand_variants(adapter, entry.url, by_url, terms=terms, exclude=exclude)
+            except Exception as exc:
+                logger.warning(
+                    "discover catalog crawl failed for %s @ %s: %s",
+                    product.id,
+                    self.id,
+                    request_error_summary(exc),
+                )
+
+        for seed in seeds:
+            self._expand_variants(adapter, seed, by_url, terms=terms, exclude=exclude)
+
+        if hasattr(adapter, "search"):
+            query = " ".join(terms)
+            try:
+                for fetch in adapter.search(query):
+                    self._expand_variants(
+                        adapter, fetch.url, by_url, terms=terms, exclude=exclude
+                    )
+                    if not hasattr(adapter, "iter_variants"):
+                        self._add_entry(
+                            by_url,
+                            self._entry_from_fetch(fetch),
+                            terms=terms,
+                            exclude=exclude,
+                        )
+            except Exception as exc:
+                logger.warning(
+                    "discover search failed for %s @ %s: %s",
+                    product.id,
+                    self.id,
+                    request_error_summary(exc),
+                )
+
+        yield from by_url.values()
 
     def discover_variants(self, product: Product) -> tuple[list[CatalogEntry], list[CatalogEntry]]:
         """Return (already_configured, new_candidates) for this retailer."""
@@ -58,8 +172,12 @@ class Retailer:
             raise ValueError(msg)
 
         adapter = get_adapter(self.id, self.config)
-        if not hasattr(adapter, "iter_catalog"):
-            msg = f"Retailer {self.id} adapter does not support catalog discovery yet"
+        if not (
+            hasattr(adapter, "iter_catalog")
+            or hasattr(adapter, "iter_variants")
+            or hasattr(adapter, "search")
+        ):
+            msg = f"Retailer {self.id} adapter does not support discovery yet"
             raise ValueError(msg)
 
         terms = product.discover.terms
@@ -77,10 +195,8 @@ class Retailer:
         candidates: list[CatalogEntry] = []
 
         try:
-            for entry in adapter.iter_catalog():
-                if not self.title_matches(entry.title, terms, exclude):
-                    continue
-                if entry.url in known:
+            for entry in self._iter_discovery_entries(adapter, product):
+                if listing_url_known(entry.url, known):
                     configured.append(entry)
                 else:
                     candidates.append(entry)
@@ -110,7 +226,7 @@ class Retailer:
         known = self.existing_urls(product)
         added = 0
         for entry in entries:
-            if entry.url in known:
+            if listing_url_known(entry.url, known):
                 continue
             product.listings.append(ProductListing(retailer=self.id, url=entry.url))
             known.add(entry.url)

@@ -76,6 +76,34 @@ class FakeCatalogAdapter:
         self.closed = True
 
 
+class FakeVariantAdapter:
+    retailer_id = "PC"
+
+    def __init__(self) -> None:
+        self.closed = False
+        self.seeds: list[str] = []
+
+    def iter_variants(self, url: str):
+        self.seeds.append(url)
+        yield CatalogEntry(
+            handle="fib0751",
+            title="Breeders Choice Cat Litter 30L",
+            url="https://example.com/product/litter/fib0751",
+            price=33.49,
+            in_stock=True,
+        )
+        yield CatalogEntry(
+            handle="fib0751vo3x",
+            title="Breeders Choice Cat Litter 3 x 30L",
+            url="https://example.com/product/litter/fib0751vo3x",
+            price=81.99,
+            in_stock=True,
+        )
+
+    def close(self) -> None:
+        self.closed = True
+
+
 @pytest.mark.parametrize(
     ("title", "terms", "exclude", "expected"),
     [
@@ -102,6 +130,12 @@ class FakeCatalogAdapter:
             ["hill", "prescription", "cat", "t/d"],
             ["dog"],
             False,
+        ),
+        (
+            "Royal Canin Indoor 7 Plus Adult Gravy Wet Cat Food Pouches",
+            ["royal", "canin", "indoor", "7+", "gravy"],
+            ["dog", "dry"],
+            True,
         ),
     ],
 )
@@ -155,6 +189,35 @@ def test_discover_variants_splits_configured_and_candidates(monkeypatch):
     assert configured[0].url == "https://example.com/known"
     assert len(candidates) == 1
     assert candidates[0].url == "https://example.com/new"
+    assert adapter.closed
+
+
+def test_discover_variants_expands_seed_urls(monkeypatch):
+    adapter = FakeVariantAdapter()
+    monkeypatch.setattr("shop.discover.get_adapter", lambda _id, _cfg: adapter)
+
+    product = Product(
+        id="litter-test",
+        name="Breeders Choice",
+        category="litter",
+        base_unit="L",
+        discover=Discover(terms=["breeder", "choice", "litter"], exclude=["kitten"]),
+        listings=[
+            ProductListing(
+                retailer="PC",
+                url="https://example.com/product/litter/fib0751",
+            )
+        ],
+    )
+
+    retailer = Retailer(id="PC", config=_retailer_config())
+    configured, candidates = retailer.discover_variants(product)
+
+    assert len(configured) == 1
+    assert configured[0].handle == "fib0751"
+    assert len(candidates) == 1
+    assert candidates[0].handle == "fib0751vo3x"
+    assert adapter.seeds == ["https://example.com/product/litter"]
     assert adapter.closed
 
 
