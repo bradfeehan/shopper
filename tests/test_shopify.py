@@ -1,26 +1,28 @@
 import pytest
 
-from shop.adapters.shopify import ShopifyAdapter
-from shop.offers import BuyOnceOffer
-from shop.unit import Pack, Unit
 from adapter_fixtures import (
     HB_LISTING_CASES,
     HB_RETAILER,
     HbListingCase,
     load_hb_product_json,
 )
+from shop.adapters.shopify import ShopifyAdapter
+from shop.offers import BuyOnceOffer
+from shop.unit import Pack, Unit
 
 
 @pytest.fixture
-def adapter() -> ShopifyAdapter:
-    return ShopifyAdapter("HB", HB_RETAILER)
+def adapter(monkeypatch: pytest.MonkeyPatch) -> ShopifyAdapter:
+    """Product .json fixtures omit `available`; avoid live /products.json catalog crawl."""
+    instance = ShopifyAdapter("HB", HB_RETAILER)
+    monkeypatch.setattr(instance, "_availability_from_catalog", lambda _handle: True)
+    return instance
 
 
 @pytest.mark.parametrize("case", HB_LISTING_CASES, ids=lambda c: c.slug)
 def test_parse_product_matches_live_run(adapter: ShopifyAdapter, case: HbListingCase) -> None:
     data = load_hb_product_json(case.slug)
-    url = f"https://habitatpets.com.au/products/{case.slug}"
-    fetch = adapter._parse_product(data, url, case.slug)
+    fetch = adapter._parse_product(data, case.url, case.slug)
 
     assert fetch.price == case.price
     assert fetch.in_stock is case.in_stock

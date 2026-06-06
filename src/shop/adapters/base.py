@@ -8,6 +8,7 @@ import httpx
 from tenacity import retry, stop_after_attempt, wait_exponential
 
 from shop.config import Retailer
+from shop.http import create_http_client
 from shop.models import Fetch
 from shop.types import RetailerId
 
@@ -27,11 +28,7 @@ class HttpAdapter:
     def __init__(self, retailer_id: RetailerId, config: Retailer) -> None:
         self.retailer_id = retailer_id
         self.config = config
-        self._client = httpx.Client(
-            timeout=30.0,
-            follow_redirects=True,
-            headers={"User-Agent": "shop/0.1 (+personal price comparison)"},
-        )
+        self._client = create_http_client()
 
     @retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=1, min=1, max=8))
     def _get(self, url: str) -> httpx.Response:

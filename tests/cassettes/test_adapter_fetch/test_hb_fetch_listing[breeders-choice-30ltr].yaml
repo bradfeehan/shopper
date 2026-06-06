@@ -1,0 +1,120 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Host:
+      - habitatpets.com.au
+    method: GET
+    uri: https://habitatpets.com.au/products/breeders-choice-30ltr.json
+  response:
+    body:
+      string: "{\"product\":{\"id\":498532646942,\"title\":\"Breeders Choice Cat Litter
+        30L\",\"body_html\":\"It\u2019s made in Australia, it\u2019s eco-friendly
+        \u2013 and it\u2019s one of Habitat\u2019s all-time biggest selling products.
+        Cat people, it\u2019s about time you switched your kitty to \\u003cstrong\\u003eBreeder\u2019s
+        Choice Cat Litter\\u003c\\/strong\\u003e.\\u003cbr\\u003e\\u003cbr\\u003e
+        This lightweight litter is made from recycled paper. It's free from nasty
+        chemicals and bleaches, so it\u2019s suitable for kitties of all ages and
+        breeds. Breeder's Choice is also economical, long-lasting and makes cleaning
+        up after your cat easy.\_But\_most importantly, it reduces your cat's environmental
+        pawprint, which is news that will have the whole planet purring.\\u003cbr\\u003e\\u003cbr\\u003e\\n\\u003cul\\u003e\\n\\u003cli\\u003eMade
+        in regional Australia from biodegradable recycled paper\\u003c\\/li\\u003e\\n\\u003cli\\u003eUnbleached
+        and free from added chemicals\\u003c\\/li\\u003e\\n\\u003cli\\u003eSuitable
+        for cats of all ages and breeds\\u003c\\/li\\u003e\\n\\u003cli\\u003ePresented
+        in recyclable, biodegradable packaging\\u003c\\/li\\u003e\\n\\u003cli\\u003eHighly
+        absorbent, and eliminates odours naturally\\u003c\\/li\\u003e\\n\\u003cli\\u003eNot
+        convinced Breeder\u2019s Choice is the best litter for your cat? Why not \\u003ca
+        href=\\\"https:\\/\\/www.habitatpets.com.au\\/collections\\/cat-litter\\\"
+        title=\\\"Cat Litter Trays and Cat Litter Online\\\"\\u003etake a look at
+        our whole range of cat litter and litter trays\\u003c\\/a\\u003e?\\u003c\\/li\\u003e\\n\\u003c\\/ul\\u003e\\n\\u003cbr\\u003e\\u003cbr\\u003e
+        Volume: 30 Litres\",\"vendor\":\"BREEDERS CHOICE\",\"product_type\":\"LITTER\",\"created_at\":\"2018-01-23T17:03:29+11:00\",\"handle\":\"breeders-choice-30ltr\",\"updated_at\":\"2026-06-06T19:58:22+10:00\",\"published_at\":\"2023-07-06T16:17:36+10:00\",\"template_suffix\":\"\",\"published_scope\":\"web\",\"tags\":\"Animal_Cat,
+        Brand_Breeders Choice, Cat, Litter and Litter Trays, Variety_Litter, XO, XOP,
+        XP\",\"variants\":[{\"id\":7015244300318,\"product_id\":498532646942,\"title\":\"Default
+        Title\",\"price\":\"31.99\",\"sku\":\"9315087170104\",\"position\":1,\"compare_at_price\":\"\",\"fulfillment_service\":\"manual\",\"inventory_management\":\"shopify\",\"option1\":\"Default
+        Title\",\"option2\":null,\"option3\":null,\"created_at\":\"2018-01-23T17:03:29+11:00\",\"updated_at\":\"2026-06-06T19:58:22+10:00\",\"taxable\":true,\"barcode\":\"0\",\"grams\":999000,\"image_id\":null,\"weight\":999.0,\"weight_unit\":\"kg\",\"requires_shipping\":true,\"quantity_rule\":{\"min\":1,\"max\":null,\"increment\":1},\"price_currency\":\"AUD\",\"compare_at_price_currency\":\"\",\"quantity_price_breaks\":[]}],\"options\":[{\"id\":747780571166,\"product_id\":498532646942,\"name\":\"Title\",\"position\":1,\"values\":[\"Default
+        Title\"]}],\"images\":[{\"id\":28749732315235,\"product_id\":498532646942,\"position\":1,\"created_at\":\"2022-01-05T02:54:26+11:00\",\"updated_at\":\"2025-04-03T07:54:11+11:00\",\"alt\":\"Breeders
+        Choice Cat Litter 30L-Habitat Pet Supplies\",\"width\":1200,\"height\":1200,\"src\":\"https:\\/\\/cdn.shopify.com\\/s\\/files\\/1\\/2435\\/6313\\/products\\/Breeders-Choice-Cat-Litter-30L.jpg?v=1743627251\",\"variant_ids\":[]},{\"id\":28749732348003,\"product_id\":498532646942,\"position\":2,\"created_at\":\"2022-01-05T02:54:30+11:00\",\"updated_at\":\"2025-04-03T07:54:13+11:00\",\"alt\":null,\"width\":1200,\"height\":1200,\"src\":\"https:\\/\\/cdn.shopify.com\\/s\\/files\\/1\\/2435\\/6313\\/products\\/Breeders-Choice-Cat-Litter-30L-2.jpg?v=1743627253\",\"variant_ids\":[]}],\"image\":{\"id\":28749732315235,\"product_id\":498532646942,\"position\":1,\"created_at\":\"2022-01-05T02:54:26+11:00\",\"updated_at\":\"2025-04-03T07:54:11+11:00\",\"alt\":\"Breeders
+        Choice Cat Litter 30L-Habitat Pet Supplies\",\"width\":1200,\"height\":1200,\"src\":\"https:\\/\\/cdn.shopify.com\\/s\\/files\\/1\\/2435\\/6313\\/products\\/Breeders-Choice-Cat-Litter-30L.jpg?v=1743627251\",\"variant_ids\":[]}}}"
+    headers:
+      Alt-Svc:
+      - h3=":443"; ma=86400
+      CF-RAY:
+      - a076b1fd0ac1e6e1-MEL
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Sat, 06 Jun 2026 10:22:19 GMT
+      Nel:
+      - '{"report_to":"cf-nel","success_fraction":0.01,"max_age":604800}'
+      Report-To:
+      - '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=NbHWC2s%2Bbg%2BAC8T2GdP%2FoTrwRAqrq1smgGuVLcQ0Q2jYP8EJfYtkiD%2FoCFIh8%2F9xdKE%2BVuKg21%2FG9TCiGU%2B4Rzw649WsQAWAJqc%2FTJqw6FGIaEsZFU87FYSc%2B4vRNdAAmHo1PQ%3D%3D"}]}'
+      Transfer-Encoding:
+      - chunked
+      X-Content-Type-Options:
+      - nosniff
+      X-Download-Options:
+      - noopen
+      X-Permitted-Cross-Domain-Policies:
+      - none
+      X-XSS-Protection:
+      - 1; mode=block
+      access-control-allow-origin:
+      - '*'
+      cf-cache-status:
+      - DYNAMIC
+      content-language:
+      - en-AU
+      content-length:
+      - '3691'
+      content-security-policy:
+      - block-all-mixed-content; frame-ancestors 'none'; upgrade-insecure-requests;
+      etag:
+      - W/"page_cache:24356313:ProductDetailsController:be4d9c5db605b8117af93ce08e0e75a3"
+      powered-by:
+      - Shopify
+      server:
+      - cloudflare
+      server-timing:
+      - processing;dur=22;desc="gc:1", db;dur=7, asn;desc="4764", edge;desc="MEL",
+        country;desc="AU", servedBy;desc="mjzk", requestID;desc="5263a843-07d1-4202-94d5-1265cd52a08d-1780741339",
+        _y;desc="2ee2946b-82e1-40e3-b3e0-8d3f03f097d9", _s;desc="06f757cc-07e3-4fdc-812c-a5d70d12f62e",
+        _cmp;desc="3.AMPS_AUVIC_f_f_gh7brge0RnWOXzJISA1zNQ", compressionLevel;desc="5"
+      set-cookie:
+      - cart_currency=AUD; path=/; expires=Sat, 20 Jun 2026 10:22:19 GMT
+      - _shopify_y=2ee2946b-82e1-40e3-b3e0-8d3f03f097d9; domain=habitatpets.com.au;
+        path=/; expires=Sun, 06 Jun 2027 16:22:19 GMT; SameSite=Lax
+      - _shopify_s=06f757cc-07e3-4fdc-812c-a5d70d12f62e; domain=habitatpets.com.au;
+        path=/; expires=Sat, 06 Jun 2026 10:52:19 GMT; SameSite=Lax
+      - _shopify_essential=:AZ6cdHpuAAEAHnvi26Xzv7sDLuirif3GgZrYdEzJgxDfrGqtWFfedirzbfffGGgAvkJsa7jnORccf1RyR_A2UJ2t6JVx0yrKWzeXyCy1XEewsrENNX5go7hzymG-ZGo1yH3IXbfB8kk3U0KE1zSwJRY4rLlgWpd2Wsft6oPqseuch1h0DoFKTtB3ZKa08PKxFLwEgKGf_M7CqGOw1_ozwkQyTeAimAU0I1s6ArjDBAS3G5Mtnukc37Nh35j9sCfFP9SCAeka76huMe4SkLUledwC0h6xxrF-ZTVTfdEw0J9dG0BEaliXyF01NXvQgfJ-jGNwreL8QLgfQ1MUlKplZnufIG9FbAgFDNG6pkfoRPoSdvtf4gmx9Lxx:;
+        Max-Age=31536000; Path=/; HttpOnly; Secure; Priority=High; SameSite=Lax
+      - _shopify_analytics=:AZ6cdHp4AAEAmg8WLWISFywVJg1s5R6Yo3nCuqZrvwtgEesyxefOG4fw1JfPj1j7D88XhtPqymgd-fz2vTUKML5H:;
+        Max-Age=31536000; Path=/; HttpOnly; Secure; Priority=High; SameSite=Lax
+      - _shopify_marketing=:AZ6cdHp4AAEARjFYCl50dxCe_6Morq0yDjVgAoiYYqw66KnXtT1gY156lDhE0w5es8fZnszT4_aZYmZAM3Z2XR88:;
+        Max-Age=31536000; Path=/; HttpOnly; Secure; Priority=High; SameSite=Lax
+      shopify-complexity-score:
+      - '190'
+      shopify-complexity-score-v2:
+      - '19'
+      strict-transport-security:
+      - max-age=7889238
+      vary:
+      - Accept
+      - accept-encoding
+      x-dc:
+      - gcp-australia-southeast2,gcp-asia-southeast1,gcp-asia-southeast1
+      x-frame-options:
+      - DENY
+      x-request-id:
+      - 5263a843-07d1-4202-94d5-1265cd52a08d-1780741339
+    status:
+      code: 200
+      message: OK
+version: 1

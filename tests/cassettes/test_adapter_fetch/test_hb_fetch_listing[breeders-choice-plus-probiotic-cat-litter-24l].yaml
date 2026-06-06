@@ -1,0 +1,106 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Host:
+      - habitatpets.com.au
+    method: GET
+    uri: https://habitatpets.com.au/products/breeders-choice-plus-probiotic-cat-litter-24l.json
+  response:
+    body:
+      string: '{"product":{"id":7567753478243,"title":"Breeders Choice Plus Probiotic
+        Cat Litter 24L","body_html":"\u003cp\u003eFor those who desire a little more
+        oomph in odour control, Breeders Choice PLUS Probiotic is your go-to. It''s
+        the same beloved 99% recycled paper litter with a natural probiotic twist
+        for some extra freshness. Trust me; your nose will thank you!\u003c\/p\u003e\n\u003c!----\u003e","vendor":"BREEDERS
+        CHOICE","product_type":"LITTER","created_at":"2024-07-12T12:12:19+10:00","handle":"breeders-choice-plus-probiotic-cat-litter-24l","updated_at":"2026-06-06T19:58:34+10:00","published_at":"2024-07-16T11:21:50+10:00","template_suffix":null,"published_scope":"web","tags":"Animal_Cat,
+        Brand_Breeders Choice, Cat, Litter and Litter Trays, Variety_Litter, XO, XOP,
+        XP","variants":[{"id":42523429437539,"product_id":7567753478243,"title":"Default
+        Title","price":"35.99","sku":"9315087999866","position":1,"compare_at_price":"","fulfillment_service":"manual","inventory_management":"shopify","option1":"Default
+        Title","option2":null,"option3":null,"created_at":"2024-07-12T12:12:19+10:00","updated_at":"2026-06-06T19:58:34+10:00","taxable":true,"barcode":null,"grams":12000,"image_id":null,"weight":12.0,"weight_unit":"kg","requires_shipping":true,"quantity_rule":{"min":1,"max":null,"increment":1},"price_currency":"AUD","compare_at_price_currency":"","quantity_price_breaks":[]}],"options":[{"id":9821431431267,"product_id":7567753478243,"name":"Title","position":1,"values":["Default
+        Title"]}],"images":[{"id":32010872881251,"product_id":7567753478243,"position":1,"created_at":"2024-07-17T03:04:39+10:00","updated_at":"2025-04-07T02:08:31+10:00","alt":"Breeders
+        Choice Plus Probiotic Cat Litter 24L-Habitat Pet Supplies","width":625,"height":625,"src":"https:\/\/cdn.shopify.com\/s\/files\/1\/2435\/6313\/files\/Breeders-Choice-Plus-Probiotic-Cat-Litter-24L.jpg?v=1743955711","variant_ids":[]}],"image":{"id":32010872881251,"product_id":7567753478243,"position":1,"created_at":"2024-07-17T03:04:39+10:00","updated_at":"2025-04-07T02:08:31+10:00","alt":"Breeders
+        Choice Plus Probiotic Cat Litter 24L-Habitat Pet Supplies","width":625,"height":625,"src":"https:\/\/cdn.shopify.com\/s\/files\/1\/2435\/6313\/files\/Breeders-Choice-Plus-Probiotic-Cat-Litter-24L.jpg?v=1743955711","variant_ids":[]}}}'
+    headers:
+      Alt-Svc:
+      - h3=":443"; ma=86400
+      CF-RAY:
+      - a076b1fe2fc7d971-MEL
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Sat, 06 Jun 2026 10:22:20 GMT
+      Nel:
+      - '{"report_to":"cf-nel","success_fraction":0.01,"max_age":604800}'
+      Report-To:
+      - '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=ZLXROvbXENz4nijz151dNIyFmVdMcch%2FL9GGEQ9VGK%2Bn2yCgHwfklOC5T8nvK26Hgwx8Zx9%2BTKfPyPUYFrmIu4jAjUPE0CnGSftDt7mYUzNymF2yOY6DeYxLm3irqz7zQeaDNg%3D%3D"}]}'
+      Transfer-Encoding:
+      - chunked
+      X-Content-Type-Options:
+      - nosniff
+      X-Download-Options:
+      - noopen
+      X-Permitted-Cross-Domain-Policies:
+      - none
+      X-XSS-Protection:
+      - 1; mode=block
+      access-control-allow-origin:
+      - '*'
+      cf-cache-status:
+      - DYNAMIC
+      content-language:
+      - en-AU
+      content-length:
+      - '2304'
+      content-security-policy:
+      - block-all-mixed-content; frame-ancestors 'none'; upgrade-insecure-requests;
+      etag:
+      - W/"page_cache:24356313:ProductDetailsController:65e2f17f1f8e9bf2150603ddbd3a4d5d"
+      powered-by:
+      - Shopify
+      server:
+      - cloudflare
+      server-timing:
+      - processing;dur=20;desc="gc:1", db;dur=7, asn;desc="4764", edge;desc="MEL",
+        country;desc="AU", servedBy;desc="s58j", requestID;desc="329fcbbe-f14f-4dfe-b704-044492221058-1780741339",
+        _y;desc="33a4ef96-38c9-4174-89f8-19f982b594da", _s;desc="bdd79f76-a5f0-45b8-a959-d8cbec1628f2",
+        _cmp;desc="3.AMPS_AUVIC_f_f_bOaAfjSWQg-jk3hELGWx8g", compressionLevel;desc="5"
+      set-cookie:
+      - cart_currency=AUD; path=/; expires=Sat, 20 Jun 2026 10:22:19 GMT
+      - _shopify_y=33a4ef96-38c9-4174-89f8-19f982b594da; domain=habitatpets.com.au;
+        path=/; expires=Sun, 06 Jun 2027 16:22:19 GMT; SameSite=Lax
+      - _shopify_s=bdd79f76-a5f0-45b8-a959-d8cbec1628f2; domain=habitatpets.com.au;
+        path=/; expires=Sat, 06 Jun 2026 10:52:19 GMT; SameSite=Lax
+      - _shopify_essential=:AZ6cdHsiAAEAyRWni4oih3BsWBIvLurmaxNK8ymnCAXNexPF0p1mXUddrxXKtmAwWVkJyA7tQBcH9E_wYf1jQNKUbqQAzUBiwWHqnelb9NXaYqtnUbVM0OL9FlN0GC7JY8FaNxpj9w7qVy3rHBOprcrWklVKSFLRjKtNHxQSQE8KqE5LFmPNv8a9HU4OEcrCSf21vCE_q_Pkzc940SY3n0l547rr1d3eVYmEWbGq0zuy4KRSOquCGYYMLaD8Bgxb7ux8V71vo7LTDevj0Pqyhlphx25P7UBAMzS2vcN-lDG5aH0yzR6EJWLTbQ1Tsfo8Mzf1ol9WzRrlQhjmyYn0hXGNuo8pXalsD-EeROAOW2tsMGvDVYzSUKBruw:;
+        Max-Age=31536000; Path=/; HttpOnly; Secure; Priority=High; SameSite=Lax
+      - _shopify_analytics=:AZ6cdHssAAEASuwIdtV8lLxOyIvXBWgV8JW3XtkfxM946RmzYGUHoXZCMOKxheWyL7wLz_Radbvw4Av97epEhD7q:;
+        Max-Age=31536000; Path=/; HttpOnly; Secure; Priority=High; SameSite=Lax
+      - _shopify_marketing=:AZ6cdHssAAEA4CTrI69St8hwMek8bVyO74dL1RhNp_b1wrJ_KH4737-zAOTeyyLHnySqHw9WZJKUgZkPHnb6LAc-:;
+        Max-Age=31536000; Path=/; HttpOnly; Secure; Priority=High; SameSite=Lax
+      shopify-complexity-score:
+      - '170'
+      shopify-complexity-score-v2:
+      - '17'
+      strict-transport-security:
+      - max-age=7889238
+      vary:
+      - Accept
+      - accept-encoding
+      x-dc:
+      - gcp-australia-southeast2,gcp-asia-southeast1,gcp-asia-southeast1
+      x-frame-options:
+      - DENY
+      x-request-id:
+      - 329fcbbe-f14f-4dfe-b704-044492221058-1780741339
+    status:
+      code: 200
+      message: OK
+version: 1

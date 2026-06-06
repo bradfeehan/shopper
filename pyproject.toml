@@ -32,6 +32,7 @@ package = true
 [dependency-groups]
 dev = [
     "pytest>=8.3",
+    "pytest-recording>=0.13.4",
     "ruff>=0.9",
     "mypy>=1.14",
     "types-PyYAML>=6.0",
@@ -63,3 +64,4 @@ disallow_incomplete_defs = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "--record-mode=none --block-network"

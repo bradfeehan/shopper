@@ -32,6 +32,16 @@ This spike validates:
 
 Dev install is editable (`uv sync`); code changes apply without reinstall.
 
+**HTTP in tests:** adapters use `shop.http.create_http_client()`. Pytest defaults block network (`--record-mode=none --block-network`); `@pytest.mark.vcr` tests replay cassettes. Re-record: `--record-mode=rewrite` (socket unblocked while recording).
+
+**VCR tests:** `tests/test_adapter_fetch.py` replays recorded HTTP for all 12 configured listings (HB product JSON; PS product JSON + public page for subscriptions). Cassettes live in `tests/cassettes/test_adapter_fetch/`.
+
+Re-record after site changes (`once` only creates *missing* cassettes; use `rewrite` to replace existing):
+
+```bash
+uv run pytest tests/test_adapter_fetch.py --record-mode=rewrite
+```
+
 Not yet implemented: shipping optimizer, markdown report file, BigCommerce adapter, Playwright tier, search/match, AGENTS.md skill.
 
 ## Layout
@@ -46,8 +56,11 @@ reports/                # gitignored — generated markdown reports
 
 ## Exit codes (`shop run`)
 
-| Code | Meaning |
-|------|---------|
-| 0 | Complete success |
-| 1 | Partial — some listings failed |
-| 2 | Catastrophic — all failed or config broken |
+
+| Code | Meaning                                    |
+| ---- | ------------------------------------------ |
+| 0    | Complete success                           |
+| 1    | Partial — some listings failed             |
+| 2    | Catastrophic — all failed or config broken |
+
+
