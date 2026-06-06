@@ -1,26 +1,23 @@
-from dataclasses import dataclass
-
 import pytest
 
 from adapter_fixtures import (
     PS_LISTING_CASES,
     PS_RETAILER,
     PsListingCase,
-    load_ps_product_json,
-    load_ps_selling_plans,
-    ps_page_html,
+    ps_product_page_html,
 )
-from shop.adapters.petstock import PetstockAdapter, normalize_handle
+from shop.adapters.petstock import (
+    PetstockAdapter,
+    _product_from_html,
+    normalize_handle,
+)
 from shop.offers import BuyOnceOffer, SubscriptionOffer
 from shop.unit import Pack, Unit
 
 
 @pytest.fixture
-def adapter(monkeypatch: pytest.MonkeyPatch) -> PetstockAdapter:
-    """Product .json fixtures omit `available`; avoid live /products.json catalog crawl."""
-    instance = PetstockAdapter("PS", PS_RETAILER)
-    monkeypatch.setattr(instance, "_availability_from_catalog", lambda _handle: True)
-    return instance
+def adapter() -> PetstockAdapter:
+    return PetstockAdapter("PS", PS_RETAILER)
 
 
 def test_normalize_handle_strips_variant_suffix():
@@ -33,46 +30,29 @@ def test_normalize_handle_strips_variant_suffix():
 
 def test_catalog_base_url_uses_public_site(adapter: PetstockAdapter):
     assert adapter.catalog_base_url == "https://www.petstock.com.au"
-    assert adapter.base_url == "https://petstockv2.myshopify.com"
-
-
-@dataclass
-class _FakeResponse:
-    text: str
 
 
 @pytest.mark.parametrize("case", PS_LISTING_CASES, ids=lambda c: c.slug)
-def test_selling_plans_from_page(
-    adapter: PetstockAdapter, case: PsListingCase, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    monkeypatch.setattr(
-        adapter,
-        "_get",
-        lambda _url: _FakeResponse(text=ps_page_html(case.slug)),
-    )
-
-    plans = adapter._selling_plans_from_page(case.url)
-
-    assert len(plans) == case.selling_plan_count
-    assert str(plans[0].get("name", "")).startswith("Delivery every")
+def test_product_from_html_fixture(adapter: PetstockAdapter, case: PsListingCase) -> None:
+    product = _product_from_html(ps_product_page_html(case.slug), url=case.url)
+    assert product["title"]
+    assert len(product["variants"]) >= 1
+    assert len(product.get("sellingPlans") or []) == case.selling_plan_count
 
 
 @pytest.mark.parametrize("case", PS_LISTING_CASES, ids=lambda c: c.slug)
 def test_parse_product_matches_live_run(adapter: PetstockAdapter, case: PsListingCase) -> None:
-    data = load_ps_product_json(case.slug)
-    selling_plans = load_ps_selling_plans(case.slug)
+    product = _product_from_html(ps_product_page_html(case.slug), url=case.url)
     fetch = adapter._parse_product(
-        data,
+        product,
         case.url,
-        case.product_handle,
         variant_sku=case.variant_sku,
-        selling_plans=selling_plans,
     )
 
     assert fetch.price == case.price
     assert fetch.sku == case.variant_sku
     assert fetch.in_stock is case.in_stock
-    assert fetch.source == "petstock-shopify-json"
+    assert fetch.source == "petstock-next-data"
 
     base = Unit.from_id(case.base_unit)
     pack = Pack.parse(fetch.pack_text or fetch.title, base)

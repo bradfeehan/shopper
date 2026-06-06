@@ -29,7 +29,7 @@ class PsListingCase:
 
 PS_RETAILER = Retailer(
     name="Pet Stock",
-    domain="petstockv2.myshopify.com",
+    domain="petstock.com.au",
     adapter="petstock",
     postcode="2000",
     shipping=ShippingPolicy(type="free_over", threshold=49.0, fallback_flat=9.95),
@@ -105,8 +105,38 @@ def load_ps_selling_plans(slug: str) -> list[dict[str, object]]:
     return list(raw) if isinstance(raw, list) else []
 
 
+def _shopify_variant_to_next(variant: dict[str, object]) -> dict[str, object]:
+    label = variant.get("option1") or variant.get("title") or "Default"
+    weight = variant.get("weight")
+    dimension = {"weight": weight} if isinstance(weight, (int, float)) else None
+    return {
+        "id": str(variant.get("id", "")),
+        "sku": variant.get("sku"),
+        "price": variant.get("price"),
+        "quantityAvailable": 100,
+        "inStockInNetwork": True,
+        "selectedOptions": [{"name": "Size", "value": str(label)}],
+        "dimension": dimension,
+    }
+
+
+def ps_product_page_html(slug: str) -> str:
+    """HTML with ``__NEXT_DATA__`` built from Shopify JSON + selling-plan fixtures."""
+    shop = load_ps_product_json(slug)
+    page_extra = json.loads((FIXTURES / "pages" / f"{slug}.json").read_text())
+    product = shop["product"]
+    next_product = {
+        "title": product["title"],
+        "handle": product["handle"],
+        "variants": [_shopify_variant_to_next(v) for v in product["variants"]],
+        "sellingPlans": page_extra.get("sellingPlans", []),
+    }
+    payload = json.dumps({"props": {"pageProps": {"product": next_product}}})
+    return (
+        f'<html><script id="__NEXT_DATA__" type="application/json">{payload}</script></html>'
+    )
+
+
 def ps_page_html(slug: str) -> str:
-    """Minimal HTML wrapper around captured selling plan page data."""
-    product = json.loads((FIXTURES / "pages" / f"{slug}.json").read_text())
-    payload = json.dumps({"props": {"pageProps": {"product": product}}})
-    return f'<html><script id="__NEXT_DATA__" type="application/json">{payload}</script></html>'
+    """Alias for :func:`ps_product_page_html`."""
+    return ps_product_page_html(slug)
