@@ -1,0 +1,53 @@
+# Shop — Pet Supplies Value Comparator
+
+Filesystem-first Python CLI for comparing pet supply prices across Australian retailers. A scheduled `shop run` fetches everything and writes artifacts to disk; an agent reads failures and wraps up.
+
+## Quick start
+
+```bash
+uv sync
+uv run shop init          # materialize listings from config
+uv run shop discover HB litter-breeders-choice   # find pack variants (dry run)
+uv run shop discover HB --all --apply --run      # add new variants + fetch all
+uv run shop run           # fetch all configured listings
+uv run shop compare       # rank pack options per product
+uv run shop run status
+uv run shop results
+```
+
+## Spike status
+
+This spike validates:
+
+- uv project scaffold (Python 3.13+, ruff, pytest)
+- Pydantic models + YAML config loading
+- Filesystem data layer (`data/listings/`, `data/runs/`, `data/history/`)
+- Generic Shopify adapter (Habitat Pets)
+- `shop run` kickstarter with continue-on-failure + `run.json` manifest
+- Pack normalization with unit tests
+
+**Discover:** `shop discover <retailer> <product-id>` crawls the retailer catalog (Shopify `/products.json` for HB) using `discover.terms` / `discover.exclude` in `config/products.yaml`. Pass `--apply` to append new pack URLs so `shop run` picks them up automatically.
+
+**Report model:** `shop.report` builds a `ComparisonReport` dataclass; `TextReportFormatter` renders CLI output. Add `MarkdownReportFormatter` later for `reports/*.md`.
+
+Dev install is editable (`uv sync`); code changes apply without reinstall.
+
+Not yet implemented: shipping optimizer, markdown report file, BigCommerce/Pet Stock adapters, Playwright tier, search/match, AGENTS.md skill.
+
+## Layout
+
+```
+config/retailers.yaml   # retailer IDs (HB, PC, …) + shipping policies
+config/products.yaml    # canonical products + curated listing URLs
+src/shop/               # CLI, models, storage, adapters, pipeline
+data/                   # gitignored — runs, listings, history
+reports/                # gitignored — generated markdown reports
+```
+
+## Exit codes (`shop run`)
+
+| Code | Meaning |
+|------|---------|
+| 0 | Complete success |
+| 1 | Partial — some listings failed |
+| 2 | Catastrophic — all failed or config broken |

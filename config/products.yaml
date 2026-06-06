@@ -1,0 +1,41 @@
+products:
+  - id: litter-breeders-choice
+    name: Breeders Choice Cat Litter
+    category: litter
+    base_unit: L
+    discover:
+      terms: [breeder, choice, litter]
+      exclude: [kitten, bedding, dog]
+    listings:
+      - retailer: HB
+        url: https://habitatpets.com.au/products/breeders-choice-30ltr
+      - retailer: HB
+        url: https://habitatpets.com.au/products/breeders-choice-plus-probiotic-cat-litter-24l
+      - retailer: HB
+        url: https://habitatpets.com.au/products/breeders-choice-plus-probiotic-litter-10l
+
+  - id: dry-hills-td-cat
+    name: Hill's Prescription Diet Cat t/d Dental Care
+    category: dry
+    base_unit: kg
+    discover:
+      terms: [hill, prescription, cat, t/d]
+      exclude: [dog, wet]
+    listings:
+      - retailer: HB
+        url: https://habitatpets.com.au/products/hills-prescription-diet-cat-t-d-dental-care-dry-food-1-5kg
+      - retailer: HB
+        url: https://habitatpets.com.au/products/hills-prescription-diet-cat-t-d-dental-care-dry-food-3kg
+
+  - id: wet-royal-canin-instinctive-indoor-7-gravy
+    name: Royal Canin Instinctive Indoor 7+ with Gravy Wet Food
+    category: wet
+    base_unit: count
+    discover:
+      terms: [royal, canin, indoor, 7+, gravy]
+      exclude: [dog, dry, jelly, loaf]
+    listings:
+      - retailer: HB
+        url: https://habitatpets.com.au/products/royal-canin-cat-indoor-7-with-gravy-wet-food-pouch-85g
+      - retailer: HB
+        url: https://habitatpets.com.au/products/royal-canin-cat-indoor-7-with-gravy-wet-food-pouches-85g-x-12

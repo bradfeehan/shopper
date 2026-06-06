@@ -1,0 +1,143 @@
+"""Comparison report model and formatters."""
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass, field
+from typing import Protocol
+
+from shop.config import load_products
+from shop.display import DisplayRow
+from shop.models import Observation
+from shop.storage import Observations
+from shop.types import Category
+
+
+@dataclass(frozen=True)
+class Report:
+    @dataclass(frozen=True)
+    class Warning:
+        product_id: str
+        message: str
+
+        def __str__(self) -> str:
+            return f"{self.product_id}: {self.message}"
+
+    @dataclass(frozen=True)
+    class DealRow:
+        rank: int
+        observation: Observation
+        best: bool = False
+
+    @dataclass(frozen=True)
+    class Section:
+        product_id: str
+        name: str
+        category: Category
+        deals: list[Report.DealRow] = field(default_factory=list)
+
+        @property
+        def warnings(self) -> tuple[Report.Warning, ...]:
+            out: list[Report.Warning] = []
+            if not self.deals:
+                out.append(Report.Warning(self.product_id, "no options fetched"))
+                return tuple(out)
+            if len(self.deals) == 1:
+                out.append(
+                    Report.Warning(
+                        self.product_id,
+                        "only 1 pack option checked — suspicious, validate manually",
+                    )
+                )
+            retailers = {d.observation.retailer for d in self.deals}
+            if len(retailers) == 1:
+                retailer = next(iter(retailers))
+                out.append(
+                    Report.Warning(self.product_id, f"only 1 retailer ({retailer}) — add more")
+                )
+            return tuple(out)
+
+    run_id: str
+    sections: list[Report.Section] = field(default_factory=list)
+
+    @classmethod
+    def from_run(cls, run_id: str) -> Report:
+        products = {p.id: p for p in load_products()}
+        by_product = Observations.from_run(run_id).by_canonical_id()
+
+        sections: list[Report.Section] = []
+        for product_id, product in products.items():
+            ranked = by_product.get(product_id, Observations()).ranked()
+            deals = [
+                Report.DealRow(rank=i, observation=obs, best=i == 1 and obs.in_stock)
+                for i, obs in enumerate(ranked, 1)
+            ]
+            sections.append(
+                Report.Section(
+                    product_id=product_id,
+                    name=product.name,
+                    category=product.category,
+                    deals=deals,
+                )
+            )
+
+        return cls(run_id=run_id, sections=sections)
+
+    @property
+    def warnings(self) -> tuple[Report.Warning, ...]:
+        return tuple(w for section in self.sections for w in section.warnings)
+
+    def format_text(self, formatter: Formatter | None = None) -> str:
+        fmt = formatter or TextFormatter()
+        return fmt.format(self)
+
+    def format_json(self) -> str:
+        payload = {
+            "run_id": self.run_id,
+            "sections": [
+                {
+                    "product_id": s.product_id,
+                    "name": s.name,
+                    "category": s.category,
+                    "deals": [
+                        {
+                            "rank": d.rank,
+                            "best": d.best,
+                            "observation": d.observation.model_dump(mode="json"),
+                        }
+                        for d in s.deals
+                    ],
+                }
+                for s in self.sections
+            ],
+            "warnings": [
+                {"product_id": w.product_id, "message": w.message} for w in self.warnings
+            ],
+        }
+        return json.dumps(payload, indent=2, default=str)
+
+
+class Formatter(Protocol):
+    def format(self, report: Report) -> str: ...
+
+
+@dataclass
+class TextFormatter:
+    """Concise aligned text for terminal / agent consumption."""
+
+    def format(self, report: Report) -> str:
+        lines: list[str] = []
+        for section in report.sections:
+            lines.append(f"=== {section.name} ({section.category}) ===")
+            if not section.deals:
+                lines.append("  (no successful fetches)")
+                lines.append("")
+                continue
+            rows = [
+                DisplayRow(d.observation, rank=d.rank, marker=" *" if d.best else "")
+                for d in section.deals
+            ]
+            widths = DisplayRow.Widths.for_rows(rows)
+            lines.extend(row.format(widths) for row in rows)
+            lines.append("")
+        return "\n".join(lines).rstrip()

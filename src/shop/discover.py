@@ -1,0 +1,167 @@
+"""Find pack variants on a retailer catalog and optionally add them to config."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Protocol
+
+from shop.adapters.registry import get_adapter
+from shop.config import (
+    Product,
+    ProductListing,
+    load_products,
+    load_retailers,
+    save_products,
+)
+from shop.config import (
+    Retailer as Config,
+)
+from shop.models import CatalogEntry
+from shop.types import RetailerId
+
+
+@dataclass
+class Retailer:
+    """Runtime retailer — config plus catalog discovery behaviour."""
+
+    id: RetailerId
+    config: Config
+
+    @classmethod
+    def load(cls, retailer_id: RetailerId) -> Retailer:
+        return cls(id=retailer_id, config=load_retailers()[retailer_id])
+
+    @staticmethod
+    def title_matches(title: str, terms: list[str], exclude: list[str]) -> bool:
+        text = title.lower()
+        if any(ex.lower() in text for ex in exclude):
+            return False
+        return all(term.lower() in text for term in terms)
+
+    def existing_urls(self, product: Product) -> set[str]:
+        return {lst.url for lst in product.listings if lst.retailer == self.id}
+
+    def discover_variants(self, product: Product) -> tuple[list[CatalogEntry], list[CatalogEntry]]:
+        """Return (already_configured, new_candidates) for this retailer."""
+        if product.discover is None:
+            msg = (
+                f"Product {product.id} has no discover.terms — "
+                "add a discover block to config/products.yaml"
+            )
+            raise ValueError(msg)
+
+        adapter = get_adapter(self.id, self.config)
+        if not hasattr(adapter, "iter_catalog"):
+            msg = f"Retailer {self.id} adapter does not support catalog discovery yet"
+            raise ValueError(msg)
+
+        terms = product.discover.terms
+        exclude = product.discover.exclude
+        known = self.existing_urls(product)
+
+        configured: list[CatalogEntry] = []
+        candidates: list[CatalogEntry] = []
+
+        try:
+            for entry in adapter.iter_catalog():
+                if not self.title_matches(entry.title, terms, exclude):
+                    continue
+                if entry.url in known:
+                    configured.append(entry)
+                else:
+                    candidates.append(entry)
+        finally:
+            if hasattr(adapter, "close"):
+                adapter.close()
+
+        candidates.sort(key=lambda e: (not e.in_stock, e.price))
+        configured.sort(key=lambda e: e.price)
+        return configured, candidates
+
+    def apply_variants(self, product_id: str, entries: list[CatalogEntry]) -> int:
+        """Append discovered listings to products.yaml; return count added."""
+        products = load_products()
+        product = next((p for p in products if p.id == product_id), None)
+        if product is None:
+            msg = f"Unknown product: {product_id}"
+            raise ValueError(msg)
+
+        known = self.existing_urls(product)
+        added = 0
+        for entry in entries:
+            if entry.url in known:
+                continue
+            product.listings.append(ProductListing(retailer=self.id, url=entry.url))
+            known.add(entry.url)
+            added += 1
+
+        save_products(products)
+        return added
+
+
+@dataclass(frozen=True)
+class Report:
+    product_id: str
+    product_name: str
+    retailer: RetailerId
+    terms: tuple[str, ...]
+    exclude: tuple[str, ...]
+    configured: tuple[CatalogEntry, ...]
+    candidates: tuple[CatalogEntry, ...]
+
+    @classmethod
+    def for_product(cls, retailer_id: RetailerId, product: Product) -> Report:
+        configured, candidates = Retailer.load(retailer_id).discover_variants(product)
+        discover = product.discover
+        return cls(
+            product_id=product.id,
+            product_name=product.name,
+            retailer=retailer_id,
+            terms=tuple(discover.terms if discover else []),
+            exclude=tuple(discover.exclude if discover else []),
+            configured=tuple(configured),
+            candidates=tuple(candidates),
+        )
+
+    @property
+    def has_candidates(self) -> bool:
+        return bool(self.candidates)
+
+    def format_text(self, formatter: Formatter | None = None) -> str:
+        fmt = formatter or TextFormatter()
+        return fmt.format(self)
+
+
+class Formatter(Protocol):
+    def format(self, report: Report) -> str: ...
+
+
+@dataclass
+class TextFormatter:
+    """Concise text for terminal / agent consumption."""
+
+    def format(self, report: Report) -> str:
+        lines = [
+            f"=== {report.product_name} @ {report.retailer} ===",
+            f"terms: {list(report.terms)}",
+        ]
+        if report.exclude:
+            lines.append(f"exclude: {list(report.exclude)}")
+        lines.append("")
+        lines.append(f"already in config ({len(report.configured)}):")
+        if report.configured:
+            for entry in report.configured:
+                stock = "in stock" if entry.in_stock else "OOS"
+                lines.append(f"  ${entry.price:.2f}  {stock}  {entry.title}  [{entry.handle}]")
+        else:
+            lines.append("  (none)")
+        lines.append("")
+        lines.append(f"new candidates ({len(report.candidates)}):")
+        if report.candidates:
+            for entry in report.candidates:
+                stock = "in stock" if entry.in_stock else "OOS"
+                lines.append(f"  + ${entry.price:.2f}  {stock}  {entry.title}")
+                lines.append(f"    {entry.url}")
+        else:
+            lines.append("  (none — catalog matches config)")
+        return "\n".join(lines)
