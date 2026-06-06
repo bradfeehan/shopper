@@ -2,11 +2,10 @@
 
 from __future__ import annotations
 
-import json
-import re
 from typing import Any
 
 from shop.adapters.registry import register
+from shop.parsers.embeds import extract_next_data
 from shop.adapters.shopify import ShopifyAdapter, _handle_from_url, _to_aud
 from shop.config import Retailer
 from shop.models import Fetch
@@ -54,14 +53,9 @@ class PetstockAdapter(ShopifyAdapter):
 
     def _selling_plans_from_page(self, url: str) -> list[SellingPlan]:
         resp = self._get(url)
-        match = re.search(
-            r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>',
-            resp.text,
-            re.DOTALL,
-        )
-        if not match:
+        data = extract_next_data(resp.text)
+        if not data:
             return []
-        data = json.loads(match.group(1))
         product = data["props"]["pageProps"]["product"]
         raw = product.get("sellingPlans")
         return list(raw) if isinstance(raw, list) else []
