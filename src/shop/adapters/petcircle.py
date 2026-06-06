@@ -6,7 +6,7 @@ import codecs
 import json
 import re
 from collections.abc import Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any, cast
 from urllib.parse import quote_plus, urlparse
 
@@ -16,7 +16,7 @@ from shop.config import Retailer
 from shop.discovery_urls import discovery_seed_url
 from shop.http import create_http_client
 from shop.models import CatalogEntry, Fetch
-from shop.offers import BuyOnceOffer, Offer, SubscriptionOffer
+from shop.offers import BuyOnceOffer, IntroOffer, Offer, SubscriptionOffer
 from shop.types import RetailerId
 
 _BROWSER_UA = (
@@ -48,6 +48,8 @@ class _RscVariant:
     price: float | None = None
     was_price: float | None = None
     ad_price: float | None = None
+    ad_incentive_price: float | None = None
+    ad_incentive_condition: str | None = None
     cadence_weeks: int | None = None
     weight_kg: float | None = None
     pack_size: str | None = None
@@ -76,12 +78,20 @@ def _product_group(html: str) -> dict[str, Any]:
 
 def _cent_amount(block: str, field: str) -> float | None:
     match = re.search(rf'"{field}":\{{"value":\{{"centAmount":(\d+)', block)
+    if match:
+        return round(int(match.group(1)) / 100, 2)
+    match = re.search(rf'"{field}":(\d+)', block)
     return round(int(match.group(1)) / 100, 2) if match else None
 
 
 def _field_int(block: str, field: str) -> int | None:
     match = re.search(rf'"{field}":(\d+)', block)
     return int(match.group(1)) if match else None
+
+
+def _ad_incentive_condition(block: str) -> str | None:
+    match = re.search(r'"summary":"([^"]+)"', block)
+    return match.group(1) if match else None
 
 
 def _parse_rsc_block(block: str) -> _RscVariant:
@@ -93,6 +103,8 @@ def _parse_rsc_block(block: str) -> _RscVariant:
         price=_cent_amount(block, "currentPrice"),
         was_price=_cent_amount(block, "wasPrice"),
         ad_price=_cent_amount(block, "adPrice"),
+        ad_incentive_price=_cent_amount(block, "adIncentivePrice"),
+        ad_incentive_condition=_ad_incentive_condition(block),
         cadence_weeks=weeks,
         weight_kg=_field_float(block, "weight"),
         pack_size=_display_value(block),
@@ -121,6 +133,23 @@ def _rsc_variants(html: str) -> dict[str, _RscVariant]:
         if _cent_amount(block, "currentPrice") is None:
             continue
         variants[sku] = _parse_rsc_block(block)
+
+    for part in re.split(r'(?=\{"adIncentiveOfferBadge":|\{"key":"[A-Z0-9]+")', decoded):
+        if '"adIncentiveOfferBadge"' not in part or re.search(r'"key":"[A-Z0-9]+"', part):
+            continue
+        pack = _display_value(part)
+        if not pack:
+            continue
+        condition = _ad_incentive_condition(part)
+        incentive = _cent_amount(part, "adIncentivePrice")
+        for key, variant in list(variants.items()):
+            if variant.pack_size != pack:
+                continue
+            variants[key] = replace(
+                variant,
+                ad_incentive_price=incentive or variant.ad_incentive_price,
+                ad_incentive_condition=condition or variant.ad_incentive_condition,
+            )
 
     return variants
 
@@ -198,18 +227,31 @@ def _offers(
     if rsc is None:
         return tuple(offer_list)
 
-    ad_price = rsc.ad_price
     weeks = rsc.cadence_weeks
-    if ad_price is None or weeks is None or ad_price >= price:
+    if weeks is None:
         return tuple(offer_list)
 
-    offer_list.append(
-        SubscriptionOffer(
-            price=ad_price,
-            cadence_weeks=weeks,
-            name=f"Auto Delivery every {weeks} weeks",
+    sub_prices: set[float] = set()
+    ad_price = rsc.ad_price
+    if ad_price is not None and ad_price < price:
+        offer_list.append(
+            SubscriptionOffer(
+                price=ad_price,
+                cadence_weeks=weeks,
+                name=f"Auto Delivery every {weeks} weeks",
+            )
         )
-    )
+        sub_prices.add(ad_price)
+
+    incentive = rsc.ad_incentive_price
+    if incentive is not None and incentive < price:
+        offer_list.append(
+            IntroOffer(
+                price=incentive,
+                cadence_weeks=weeks,
+                condition=rsc.ad_incentive_condition or "New Auto Delivery customer",
+            )
+        )
     return tuple(offer_list)
 
 

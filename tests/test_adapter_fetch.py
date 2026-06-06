@@ -36,7 +36,7 @@ from shop.adapters.petcircle import PetcircleAdapter
 from shop.adapters.petshopdirect import PetshopdirectAdapter
 from shop.adapters.petstock import PetstockAdapter
 from shop.adapters.shopify import ShopifyAdapter
-from shop.offers import BuyOnceOffer, SubscriptionOffer
+from shop.offers import BuyOnceOffer, IntroOffer, SubscriptionOffer
 from shop.unit import Pack, Unit
 
 
@@ -175,7 +175,15 @@ def test_pc_fetch_listing(pc_adapter: PetcircleAdapter, case: PcListingCase) -> 
     assert len(subs) == 1
     assert subs[0].price == case.subscription_price
     assert subs[0].cadence_weeks == case.subscription_weeks
-    assert len(fetch.offers) == 2
+    intros = [o for o in fetch.offers if isinstance(o, IntroOffer)]
+    if case.intro_price is not None:
+        assert len(intros) == 1
+        assert intros[0].price == case.intro_price
+        assert intros[0].cadence_weeks == case.subscription_weeks
+        assert "first 3 orders" in intros[0].condition.lower()
+    else:
+        assert not intros
+    assert len(fetch.offers) == 2 + len(intros)
 
 
 @pytest.mark.parametrize("case", BP_LISTING_CASES, ids=lambda c: c.slug)

@@ -27,6 +27,7 @@ class PcListingCase:
     unit_price: float
     subscription_price: float
     subscription_weeks: int
+    intro_price: float | None = None
     in_stock: bool = True
 
 
@@ -42,6 +43,7 @@ PC_LISTING_CASES: tuple[PcListingCase, ...] = (
         1.12,
         28.47,
         4,
+        intro_price=26.79,
     ),
     PcListingCase(
         "hills-prescription-diet-td-dental-care-dry-cat-food-1-5kg",
@@ -53,6 +55,7 @@ PC_LISTING_CASES: tuple[PcListingCase, ...] = (
         32.66,
         46.54,
         7,
+        intro_price=39.19,
     ),
     PcListingCase(
         "royal-canin-adult-instinctive-7-plus-gravy-wet-cat-food-pouches-12x85g",

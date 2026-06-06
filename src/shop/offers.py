@@ -21,6 +21,15 @@ class BuyOnceOffer(BaseModel):
         return cls(price=price)
 
 
+class IntroOffer(BaseModel):
+    """Time-limited or new-customer subscription incentive (e.g. Pet Circle AD intro)."""
+
+    kind: Literal["intro"] = "intro"
+    price: float
+    cadence_weeks: int
+    condition: str
+
+
 class SubscriptionOffer(BaseModel):
     kind: Literal["subscription"] = "subscription"
     price: float
@@ -67,7 +76,7 @@ class SubscriptionOffer(BaseModel):
 
 
 Offer = Annotated[
-    BuyOnceOffer | SubscriptionOffer,
+    BuyOnceOffer | SubscriptionOffer | IntroOffer,
     Field(discriminator="kind"),
 ]
 
