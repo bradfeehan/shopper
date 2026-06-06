@@ -1,0 +1,49 @@
+{
+  "sellingPlans": [
+    {
+      "id": "gid://shopify/SellingPlan/1154187400",
+      "name": "Delivery every 2 Weeks",
+      "adjustmentPercentage": 15
+    },
+    {
+      "id": "gid://shopify/SellingPlan/1154220168",
+      "name": "Delivery every 3 Weeks",
+      "adjustmentPercentage": 15
+    },
+    {
+      "id": "gid://shopify/SellingPlan/1154252936",
+      "name": "Delivery every 4 Weeks",
+      "adjustmentPercentage": 15
+    },
+    {
+      "id": "gid://shopify/SellingPlan/1154285704",
+      "name": "Delivery every 5 Weeks",
+      "adjustmentPercentage": 15
+    },
+    {
+      "id": "gid://shopify/SellingPlan/1154318472",
+      "name": "Delivery every 6 Weeks",
+      "adjustmentPercentage": 15
+    },
+    {
+      "id": "gid://shopify/SellingPlan/1154351240",
+      "name": "Delivery every 7 Weeks",
+      "adjustmentPercentage": 15
+    },
+    {
+      "id": "gid://shopify/SellingPlan/1154384008",
+      "name": "Delivery every 8 Weeks",
+      "adjustmentPercentage": 15
+    },
+    {
+      "id": "gid://shopify/SellingPlan/1154416776",
+      "name": "Delivery every 12 Weeks",
+      "adjustmentPercentage": 15
+    },
+    {
+      "id": "gid://shopify/SellingPlan/1154449544",
+      "name": "Delivery every 16 Weeks",
+      "adjustmentPercentage": 15
+    }
+  ]
+}

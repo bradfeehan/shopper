@@ -1,0 +1,86 @@
+{
+  "product": {
+    "id": 7567753478243,
+    "title": "Breeders Choice Plus Probiotic Cat Litter 24L",
+    "body_html": "<p>For those who desire a little more oomph in odour control, Breeders Choice PLUS Probiotic is your go-to. It's the same beloved 99% recycled paper litter with a natural probiotic twist for some extra freshness. Trust me; your nose will thank you!</p>\n<!---->",
+    "vendor": "BREEDERS CHOICE",
+    "product_type": "LITTER",
+    "created_at": "2024-07-12T12:12:19+10:00",
+    "handle": "breeders-choice-plus-probiotic-cat-litter-24l",
+    "updated_at": "2026-06-06T19:58:34+10:00",
+    "published_at": "2024-07-16T11:21:50+10:00",
+    "template_suffix": null,
+    "published_scope": "web",
+    "tags": "Animal_Cat, Brand_Breeders Choice, Cat, Litter and Litter Trays, Variety_Litter, XO, XOP, XP",
+    "variants": [
+      {
+        "id": 42523429437539,
+        "product_id": 7567753478243,
+        "title": "Default Title",
+        "price": "35.99",
+        "sku": "9315087999866",
+        "position": 1,
+        "compare_at_price": "",
+        "fulfillment_service": "manual",
+        "inventory_management": "shopify",
+        "option1": "Default Title",
+        "option2": null,
+        "option3": null,
+        "created_at": "2024-07-12T12:12:19+10:00",
+        "updated_at": "2026-06-06T19:58:34+10:00",
+        "taxable": true,
+        "barcode": null,
+        "grams": 12000,
+        "image_id": null,
+        "weight": 12.0,
+        "weight_unit": "kg",
+        "requires_shipping": true,
+        "quantity_rule": {
+          "min": 1,
+          "max": null,
+          "increment": 1
+        },
+        "price_currency": "AUD",
+        "compare_at_price_currency": "",
+        "quantity_price_breaks": []
+      }
+    ],
+    "options": [
+      {
+        "id": 9821431431267,
+        "product_id": 7567753478243,
+        "name": "Title",
+        "position": 1,
+        "values": [
+          "Default Title"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "id": 32010872881251,
+        "product_id": 7567753478243,
+        "position": 1,
+        "created_at": "2024-07-17T03:04:39+10:00",
+        "updated_at": "2025-04-07T02:08:31+10:00",
+        "alt": "Breeders Choice Plus Probiotic Cat Litter 24L-Habitat Pet Supplies",
+        "width": 625,
+        "height": 625,
+        "src": "https://cdn.shopify.com/s/files/1/2435/6313/files/Breeders-Choice-Plus-Probiotic-Cat-Litter-24L.jpg?v=1743955711",
+        "variant_ids": []
+      }
+    ],
+    "image": {
+      "id": 32010872881251,
+      "product_id": 7567753478243,
+      "position": 1,
+      "created_at": "2024-07-17T03:04:39+10:00",
+      "updated_at": "2025-04-07T02:08:31+10:00",
+      "alt": "Breeders Choice Plus Probiotic Cat Litter 24L-Habitat Pet Supplies",
+      "width": 625,
+      "height": 625,
+      "src": "https://cdn.shopify.com/s/files/1/2435/6313/files/Breeders-Choice-Plus-Probiotic-Cat-Litter-24L.jpg?v=1743955711",
+      "variant_ids": []
+    }
+  }
+}

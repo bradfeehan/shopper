@@ -1,0 +1,184 @@
+{
+  "product": {
+    "id": 6661723291784,
+    "title": "Breeder's Choice Recycled Paper Cat Litter",
+    "body_html": "<p>Breeder's Choice Plus Cat Litter is a premium, eco-friendly solution made in Australia from 99% recycled paper. Designed for pet owners who prioritise sustainability without compromising on performance, this litter offers a natural and chemical-free way to maintain a clean litter tray. Its unique composition makes it a safe choice for cats of all ages, providing a gentle surface for paws while effectively managing household odours.</p><br><p>This highly absorbent litter works by quickly locking in moisture, providing natural odour control without the need for synthetic perfumes or harsh additives. The virtually dust-free pellets ensure a cleaner breathing environment and significantly reduce tracking around the home. For added convenience, the packaging features an easy-pour spout to make refilling the tray simple and mess-free. Being biodegradable and compostable, Breeder's Choice provides a responsible way to manage pet waste while keeping your home smelling fresh and clean.</p><br><br><strong>Features and benefits:</strong><ul>\n<li>\n<b>Eco-friendly choice:</b> Made from 99% recycled paper, this litter is fully biodegradable and compostable, making it an ideal choice for environmentally conscious households.</li>\n<li>\n<b>Natural odour control:</b> Highly absorbent pellets quickly trap moisture and neutralise odours naturally without the use of chemicals or fragrances.</li>\n<li>\n<b>Dust-free and low tracking:</b> Minimises mess around the litter tray and protects the respiratory health of both pets and owners by being virtually dust-free.</li>\n<li>\n<b>Safe and gentle:</b> Free from additives and chemicals, making it suitable for sensitive cats and kittens.</li>\n<li>\n<b>Easy-pour packaging:</b> Designed with a convenient inbuilt spout for effortless, spill-free pouring and tray maintenance.</li>\n</ul><br><table style=\"margin-left: 0; margin-right: auto; text-align:left;\"><tbody>\n<tr>\n<td>Pet type</td>\n<td>Cats</td>\n</tr>\n<tr>\n<td>Application type</td>\n<td>Paper Litter</td>\n</tr>\n<tr><td>Health needs</td></tr>\n</tbody></table>",
+    "vendor": "Breeders Choice",
+    "product_type": "FELI Litter Paper",
+    "created_at": "2021-10-27T03:41:39+11:00",
+    "handle": "breeders-choice-recycled-paper-cat-litter",
+    "updated_at": "2026-06-06T20:06:17+10:00",
+    "published_at": "2021-10-27T03:41:39+11:00",
+    "template_suffix": "",
+    "published_scope": "web",
+    "tags": "allowHomeDelivery, category:Feline, class:FELI Litter, group:FELI Litter Paper, height:132214000002:0.14, length:132214000002:0.61, productId:S0005497, rechargeDiscountPercentage:132214000002:10.0000, rechargePrice:132214000002:28.7900, width:132214000002:0.34",
+    "variants": [
+      {
+        "id": 41859387490440,
+        "product_id": 6661723291784,
+        "title": "30L",
+        "price": "31.99",
+        "sku": "132214000002",
+        "position": 1,
+        "compare_at_price": "0.00",
+        "fulfillment_service": "manual",
+        "inventory_management": "shopify",
+        "option1": "30L",
+        "option2": null,
+        "option3": null,
+        "created_at": "2024-03-07T11:10:30+11:00",
+        "updated_at": "2026-06-06T20:06:17+10:00",
+        "taxable": true,
+        "barcode": "9315087170104",
+        "grams": 11000,
+        "image_id": 47119108931720,
+        "weight": 11.0,
+        "weight_unit": "kg",
+        "requires_shipping": true,
+        "quantity_rule": {
+          "min": 1,
+          "max": null,
+          "increment": 1
+        },
+        "price_currency": "AUD",
+        "compare_at_price_currency": "AUD",
+        "quantity_price_breaks": []
+      },
+      {
+        "id": 43886224310408,
+        "product_id": 6661723291784,
+        "title": "30L x 2",
+        "price": "58.00",
+        "sku": "110000010716",
+        "position": 2,
+        "compare_at_price": "0.00",
+        "fulfillment_service": "manual",
+        "inventory_management": "shopify",
+        "option1": "30L x 2",
+        "option2": null,
+        "option3": null,
+        "created_at": "2025-07-28T15:34:08+10:00",
+        "updated_at": "2026-06-06T20:06:17+10:00",
+        "taxable": true,
+        "barcode": "9315087170104KIT",
+        "grams": 22000,
+        "image_id": 47348111802504,
+        "weight": 22.0,
+        "weight_unit": "kg",
+        "requires_shipping": true,
+        "quantity_rule": {
+          "min": 1,
+          "max": null,
+          "increment": 1
+        },
+        "price_currency": "AUD",
+        "compare_at_price_currency": "AUD",
+        "quantity_price_breaks": []
+      }
+    ],
+    "options": [
+      {
+        "id": 8585935454344,
+        "product_id": 6661723291784,
+        "name": "Size",
+        "position": 1,
+        "values": [
+          "30L",
+          "30L x 2"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "id": 47119108931720,
+        "product_id": 6661723291784,
+        "position": 1,
+        "created_at": "2025-06-24T13:41:18+10:00",
+        "updated_at": "2025-12-10T14:51:45+11:00",
+        "alt": null,
+        "width": 1200,
+        "height": 1200,
+        "src": "https://cdn.shopify.com/s/files/1/0376/6478/4520/files/132214000002-Breeder_27s-Choice-Recycled-Paper-Cat-Litter-30L-01.jpg?v=1765338705",
+        "variant_ids": [
+          41859387490440
+        ]
+      },
+      {
+        "id": 47348111802504,
+        "product_id": 6661723291784,
+        "position": 2,
+        "created_at": "2025-07-28T15:46:02+10:00",
+        "updated_at": "2025-12-10T14:51:45+11:00",
+        "alt": null,
+        "width": 1336,
+        "height": 1335,
+        "src": "https://cdn.shopify.com/s/files/1/0376/6478/4520/files/110000010716-Breeder_27s-Choice-Recycled-Paper-Cat-Litter-30L-01.jpg?v=1765338705",
+        "variant_ids": [
+          43886224310408
+        ]
+      },
+      {
+        "id": 47119109226632,
+        "product_id": 6661723291784,
+        "position": 3,
+        "created_at": "2025-06-24T13:41:36+10:00",
+        "updated_at": "2025-12-10T14:51:45+11:00",
+        "alt": null,
+        "width": 1200,
+        "height": 1200,
+        "src": "https://cdn.shopify.com/s/files/1/0376/6478/4520/files/132214000002-Breeder_27s-Choice-Recycled-Paper-Cat-Litter-30L-02.jpg?v=1765338705",
+        "variant_ids": []
+      },
+      {
+        "id": 49449665167496,
+        "product_id": 6661723291784,
+        "position": 4,
+        "created_at": "2025-12-10T14:51:33+11:00",
+        "updated_at": "2025-12-10T14:51:45+11:00",
+        "alt": null,
+        "width": 1200,
+        "height": 1200,
+        "src": "https://cdn.shopify.com/s/files/1/0376/6478/4520/files/110000010716-breeders-choice-recycled-paper-cat-litter-2.jpg?v=1765338705",
+        "variant_ids": []
+      },
+      {
+        "id": 47119109718152,
+        "product_id": 6661723291784,
+        "position": 5,
+        "created_at": "2025-06-24T13:42:00+10:00",
+        "updated_at": "2025-12-10T14:51:45+11:00",
+        "alt": null,
+        "width": 1200,
+        "height": 1200,
+        "src": "https://cdn.shopify.com/s/files/1/0376/6478/4520/files/132214000002-Breeder_27s-Choice-Recycled-Paper-Cat-Litter-30L-03.jpg?v=1765338705",
+        "variant_ids": []
+      },
+      {
+        "id": 49449665462408,
+        "product_id": 6661723291784,
+        "position": 6,
+        "created_at": "2025-12-10T14:51:40+11:00",
+        "updated_at": "2025-12-10T14:51:45+11:00",
+        "alt": null,
+        "width": 1200,
+        "height": 1200,
+        "src": "https://cdn.shopify.com/s/files/1/0376/6478/4520/files/110000010716-breeders-choice-recycled-paper-cat-litter-3.jpg?v=1765338705",
+        "variant_ids": []
+      }
+    ],
+    "image": {
+      "id": 47119108931720,
+      "product_id": 6661723291784,
+      "position": 1,
+      "created_at": "2025-06-24T13:41:18+10:00",
+      "updated_at": "2025-12-10T14:51:45+11:00",
+      "alt": null,
+      "width": 1200,
+      "height": 1200,
+      "src": "https://cdn.shopify.com/s/files/1/0376/6478/4520/files/132214000002-Breeder_27s-Choice-Recycled-Paper-Cat-Litter-30L-01.jpg?v=1765338705",
+      "variant_ids": [
+        41859387490440
+      ]
+    }
+  }
+}

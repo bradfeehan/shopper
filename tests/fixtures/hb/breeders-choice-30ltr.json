@@ -1,0 +1,98 @@
+{
+  "product": {
+    "id": 498532646942,
+    "title": "Breeders Choice Cat Litter 30L",
+    "body_html": "It\u2019s made in Australia, it\u2019s eco-friendly \u2013 and it\u2019s one of Habitat\u2019s all-time biggest selling products. Cat people, it\u2019s about time you switched your kitty to <strong>Breeder\u2019s Choice Cat Litter</strong>.<br><br> This lightweight litter is made from recycled paper. It's free from nasty chemicals and bleaches, so it\u2019s suitable for kitties of all ages and breeds. Breeder's Choice is also economical, long-lasting and makes cleaning up after your cat easy.\u00a0But\u00a0most importantly, it reduces your cat's environmental pawprint, which is news that will have the whole planet purring.<br><br>\n<ul>\n<li>Made in regional Australia from biodegradable recycled paper</li>\n<li>Unbleached and free from added chemicals</li>\n<li>Suitable for cats of all ages and breeds</li>\n<li>Presented in recyclable, biodegradable packaging</li>\n<li>Highly absorbent, and eliminates odours naturally</li>\n<li>Not convinced Breeder\u2019s Choice is the best litter for your cat? Why not <a href=\"https://www.habitatpets.com.au/collections/cat-litter\" title=\"Cat Litter Trays and Cat Litter Online\">take a look at our whole range of cat litter and litter trays</a>?</li>\n</ul>\n<br><br> Volume: 30 Litres",
+    "vendor": "BREEDERS CHOICE",
+    "product_type": "LITTER",
+    "created_at": "2018-01-23T17:03:29+11:00",
+    "handle": "breeders-choice-30ltr",
+    "updated_at": "2026-06-06T19:58:22+10:00",
+    "published_at": "2023-07-06T16:17:36+10:00",
+    "template_suffix": "",
+    "published_scope": "web",
+    "tags": "Animal_Cat, Brand_Breeders Choice, Cat, Litter and Litter Trays, Variety_Litter, XO, XOP, XP",
+    "variants": [
+      {
+        "id": 7015244300318,
+        "product_id": 498532646942,
+        "title": "Default Title",
+        "price": "31.99",
+        "sku": "9315087170104",
+        "position": 1,
+        "compare_at_price": "",
+        "fulfillment_service": "manual",
+        "inventory_management": "shopify",
+        "option1": "Default Title",
+        "option2": null,
+        "option3": null,
+        "created_at": "2018-01-23T17:03:29+11:00",
+        "updated_at": "2026-06-06T19:58:22+10:00",
+        "taxable": true,
+        "barcode": "0",
+        "grams": 999000,
+        "image_id": null,
+        "weight": 999.0,
+        "weight_unit": "kg",
+        "requires_shipping": true,
+        "quantity_rule": {
+          "min": 1,
+          "max": null,
+          "increment": 1
+        },
+        "price_currency": "AUD",
+        "compare_at_price_currency": "",
+        "quantity_price_breaks": []
+      }
+    ],
+    "options": [
+      {
+        "id": 747780571166,
+        "product_id": 498532646942,
+        "name": "Title",
+        "position": 1,
+        "values": [
+          "Default Title"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "id": 28749732315235,
+        "product_id": 498532646942,
+        "position": 1,
+        "created_at": "2022-01-05T02:54:26+11:00",
+        "updated_at": "2025-04-03T07:54:11+11:00",
+        "alt": "Breeders Choice Cat Litter 30L-Habitat Pet Supplies",
+        "width": 1200,
+        "height": 1200,
+        "src": "https://cdn.shopify.com/s/files/1/2435/6313/products/Breeders-Choice-Cat-Litter-30L.jpg?v=1743627251",
+        "variant_ids": []
+      },
+      {
+        "id": 28749732348003,
+        "product_id": 498532646942,
+        "position": 2,
+        "created_at": "2022-01-05T02:54:30+11:00",
+        "updated_at": "2025-04-03T07:54:13+11:00",
+        "alt": null,
+        "width": 1200,
+        "height": 1200,
+        "src": "https://cdn.shopify.com/s/files/1/2435/6313/products/Breeders-Choice-Cat-Litter-30L-2.jpg?v=1743627253",
+        "variant_ids": []
+      }
+    ],
+    "image": {
+      "id": 28749732315235,
+      "product_id": 498532646942,
+      "position": 1,
+      "created_at": "2022-01-05T02:54:26+11:00",
+      "updated_at": "2025-04-03T07:54:11+11:00",
+      "alt": "Breeders Choice Cat Litter 30L-Habitat Pet Supplies",
+      "width": 1200,
+      "height": 1200,
+      "src": "https://cdn.shopify.com/s/files/1/2435/6313/products/Breeders-Choice-Cat-Litter-30L.jpg?v=1743627251",
+      "variant_ids": []
+    }
+  }
+}

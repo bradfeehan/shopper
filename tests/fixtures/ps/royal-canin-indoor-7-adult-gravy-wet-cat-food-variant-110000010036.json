@@ -1,0 +1,290 @@
+{
+  "product": {
+    "id": 6660848713864,
+    "title": "Royal Canin Indoor 7+ Adult Gravy Wet Cat Food",
+    "body_html": "<p>Royal Canin Indoor 7+ in Gravy is a nutritionally complete and balanced diet specifically formulated to support indoor cats as they enter their senior years. Cats living primarily indoors often lead more sedentary lifestyles, and as they age, their nutritional requirements shift to support vitality and organ health. This recipe features tender chunks in a delicious gravy, providing a highly palatable texture that appeals to mature cats.</p><br><p>This formula is enriched with targeted nutrients, including Omega-3 fatty acids like EPA and DHA, to help your cat face the first signs of ageing. To support a healthy indoor environment, it contains highly digestible proteins that help reduce stool odour and volume. Additionally, the precise mineral balance supports a healthy urinary system, while the adapted phosphorus level helps maintain renal health as your cat transitions through the senior life stage.</p><br><br><strong>Features and benefits:</strong><ul>\n<li>\n<b>Vitality complex:</b> Enriched with targeted nutrients, including EPA and DHA, to help senior cats maintain vitality and face the first signs of ageing.</li>\n<li>\n<b>Stool odour reduction:</b> Formulated with highly digestible proteins to help reduce the quantity and unpleasant odour of stools, ideal for indoor living.</li>\n<li>\n<b>Renal health:</b> Contains an adapted phosphorus level to support healthy kidney function in mature cats.</li>\n<li>\n<b>Urinary health:</b> Helps maintain the health of an adult cat\u2019s urinary system through a balanced mineral profile.</li>\n<li>\n<b>Instinctively preferred:</b> Crafted with a nutritional profile naturally preferred by adult cats to ensure long-term acceptance.</li>\n<li>\n<b>Complete &amp; balanced:</b> Provides all the essential vitamins and minerals required for the daily maintenance of indoor cats aged 7 years and over.</li>\n</ul><br><table style=\"margin-left: 0; margin-right: auto; text-align:left;\"><tbody>\n<tr>\n<td>Life stage</td>\n<td>Senior (7 years+)</td>\n</tr>\n<tr>\n<td>Pet type</td>\n<td>Cats</td>\n</tr>\n<tr>\n<td>Application type</td>\n<td>Wet Food (Pouch)</td>\n</tr>\n<tr>\n<td>Health needs</td>\n<td>Indoor Lifestyle, Healthy Ageing</td>\n</tr>\n</tbody></table>",
+    "vendor": "Royal Canin",
+    "product_type": "FELI Royal Canin",
+    "created_at": "2021-10-26T10:40:56+11:00",
+    "handle": "royal-canin-indoor-7-adult-gravy-wet-cat-food",
+    "updated_at": "2026-06-06T20:06:18+10:00",
+    "published_at": "2021-10-26T10:40:56+11:00",
+    "template_suffix": null,
+    "published_scope": "web",
+    "tags": "afterdark, allowHomeDelivery, Cat-Food:Senior, category:Feline, class:FELI Premium Food, food-type:Wet Food, group:FELI Royal Canin, nationalpetday, productId:S0007964, rechargeDiscountPercentage:110000010036:15.0000, rechargePrice:110000010036:34.8500, wet-dry:Wet Food",
+    "variants": [
+      {
+        "id": 41859596091528,
+        "product_id": 6660848713864,
+        "title": "85g",
+        "price": "3.73",
+        "sku": "100000023153",
+        "position": 1,
+        "compare_at_price": "0.00",
+        "fulfillment_service": "manual",
+        "inventory_management": "shopify",
+        "option1": "85g",
+        "option2": null,
+        "option3": null,
+        "created_at": "2024-03-07T11:47:53+11:00",
+        "updated_at": "2026-06-06T20:06:18+10:00",
+        "taxable": true,
+        "barcode": "9003579013984",
+        "grams": 97,
+        "image_id": 34100599750792,
+        "weight": 97.0,
+        "weight_unit": "g",
+        "requires_shipping": true,
+        "quantity_rule": {
+          "min": 1,
+          "max": null,
+          "increment": 1
+        },
+        "price_currency": "AUD",
+        "compare_at_price_currency": "AUD",
+        "quantity_price_breaks": []
+      },
+      {
+        "id": 43953673011336,
+        "product_id": 6660848713864,
+        "title": "12x85g",
+        "price": "41.00",
+        "sku": "110000010036",
+        "position": 2,
+        "compare_at_price": "0.00",
+        "fulfillment_service": "manual",
+        "inventory_management": "shopify",
+        "option1": "12x85g",
+        "option2": null,
+        "option3": null,
+        "created_at": "2025-08-21T15:55:42+10:00",
+        "updated_at": "2026-06-06T20:06:18+10:00",
+        "taxable": true,
+        "barcode": "9003579013977PACK",
+        "grams": 1200,
+        "image_id": 47525823578248,
+        "weight": 1.2,
+        "weight_unit": "kg",
+        "requires_shipping": true,
+        "quantity_rule": {
+          "min": 1,
+          "max": null,
+          "increment": 1
+        },
+        "price_currency": "AUD",
+        "compare_at_price_currency": "AUD",
+        "quantity_price_breaks": []
+      }
+    ],
+    "options": [
+      {
+        "id": 8584786870408,
+        "product_id": 6660848713864,
+        "name": "Size",
+        "position": 1,
+        "values": [
+          "85g",
+          "12x85g"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "id": 30163691045000,
+        "product_id": 6660848713864,
+        "position": 1,
+        "created_at": "2022-06-04T19:46:08+10:00",
+        "updated_at": "2025-08-21T16:05:00+10:00",
+        "alt": "Royal Canin Indoor 7+ Adult Gravy Wet Cat Food 85g (100000023153) [default_color]",
+        "width": 1200,
+        "height": 1200,
+        "src": "https://cdn.shopify.com/s/files/1/0376/6478/4520/products/100000023153-royal-canin-indoor-7-plus-adult-gravy-wet-cat-food-1_eedfc8b9-a28e-496e-8943-3ea1769b4b87.jpg?v=1755756300",
+        "variant_ids": []
+      },
+      {
+        "id": 30163691077768,
+        "product_id": 6660848713864,
+        "position": 2,
+        "created_at": "2022-06-04T19:46:08+10:00",
+        "updated_at": "2025-08-21T16:05:00+10:00",
+        "alt": "Royal Canin Indoor 7+ Adult Gravy Wet Cat Food 85g (100000023153) [default_color]",
+        "width": 1200,
+        "height": 1200,
+        "src": "https://cdn.shopify.com/s/files/1/0376/6478/4520/products/100000023153-royal-canin-indoor-7-plus-adult-gravy-wet-cat-food-2_3a2e31bb-7fea-4d4e-88ac-e0d61c6e9398.jpg?v=1755756300",
+        "variant_ids": []
+      },
+      {
+        "id": 30163691110536,
+        "product_id": 6660848713864,
+        "position": 3,
+        "created_at": "2022-06-04T19:46:08+10:00",
+        "updated_at": "2025-08-21T16:05:00+10:00",
+        "alt": "Royal Canin Indoor 7+ Adult Gravy Wet Cat Food 85g (100000023153) [default_color]",
+        "width": 1200,
+        "height": 1200,
+        "src": "https://cdn.shopify.com/s/files/1/0376/6478/4520/products/100000023153-royal-canin-indoor-7-plus-adult-gravy-wet-cat-food-3_886447dd-9d29-4bea-bc1e-bcd8b4581a81.jpg?v=1755756300",
+        "variant_ids": []
+      },
+      {
+        "id": 32262974701704,
+        "product_id": 6660848713864,
+        "position": 4,
+        "created_at": "2023-04-14T13:25:16+10:00",
+        "updated_at": "2025-08-21T16:05:00+10:00",
+        "alt": null,
+        "width": 1080,
+        "height": 1080,
+        "src": "https://cdn.shopify.com/s/files/1/0376/6478/4520/products/Royalcanincat_11b1ef34-85af-4707-a994-d68ce4fd6679.jpg?v=1755756300",
+        "variant_ids": []
+      },
+      {
+        "id": 30163691143304,
+        "product_id": 6660848713864,
+        "position": 5,
+        "created_at": "2022-06-04T19:46:08+10:00",
+        "updated_at": "2025-08-21T16:05:00+10:00",
+        "alt": "Royal Canin Indoor 7+ Adult Gravy Wet Cat Food 85g (100000023153) [default_color]",
+        "width": 1200,
+        "height": 1200,
+        "src": "https://cdn.shopify.com/s/files/1/0376/6478/4520/products/100000023153-royal-canin-indoor-7-plus-adult-gravy-wet-cat-food-4_863217ce-6cc2-441e-aaa2-ca4620b8679a.jpg?v=1755756300",
+        "variant_ids": []
+      },
+      {
+        "id": 30163691176072,
+        "product_id": 6660848713864,
+        "position": 6,
+        "created_at": "2022-06-04T19:46:08+10:00",
+        "updated_at": "2025-08-21T16:05:00+10:00",
+        "alt": "Royal Canin Indoor 7+ Adult Gravy Wet Cat Food 85g (100000023153) [default_color]",
+        "width": 1200,
+        "height": 1200,
+        "src": "https://cdn.shopify.com/s/files/1/0376/6478/4520/products/100000023153-royal-canin-indoor-7-plus-adult-gravy-wet-cat-food-5_9ad24752-5e10-40da-94f1-6d73b3e9a947.jpg?v=1755756300",
+        "variant_ids": []
+      },
+      {
+        "id": 30163691208840,
+        "product_id": 6660848713864,
+        "position": 7,
+        "created_at": "2022-06-04T19:46:08+10:00",
+        "updated_at": "2025-08-21T16:05:00+10:00",
+        "alt": "Royal Canin Indoor 7+ Adult Gravy Wet Cat Food 85g (100000023153) [default_color]",
+        "width": 1200,
+        "height": 1200,
+        "src": "https://cdn.shopify.com/s/files/1/0376/6478/4520/products/100000023153-royal-canin-indoor-7-plus-adult-gravy-wet-cat-food-6_73253e9d-573e-4ebb-8017-f8105c8f3581.jpg?v=1755756300",
+        "variant_ids": []
+      },
+      {
+        "id": 34100599750792,
+        "product_id": 6660848713864,
+        "position": 8,
+        "created_at": "2024-04-05T23:30:09+11:00",
+        "updated_at": "2025-08-21T16:05:00+10:00",
+        "alt": null,
+        "width": 1200,
+        "height": 1200,
+        "src": "https://cdn.shopify.com/s/files/1/0376/6478/4520/files/100000023153-royal-canin-indoor-7-adult-gravy-wet-cat-food-1.jpg?v=1755756300",
+        "variant_ids": [
+          41859596091528
+        ]
+      },
+      {
+        "id": 47525823578248,
+        "product_id": 6660848713864,
+        "position": 9,
+        "created_at": "2025-08-21T16:04:08+10:00",
+        "updated_at": "2025-08-21T16:05:00+10:00",
+        "alt": null,
+        "width": 1200,
+        "height": 1200,
+        "src": "https://cdn.shopify.com/s/files/1/0376/6478/4520/files/110000010036-Royal-Canin-Indoor-7_2B-Adult-Gravy-Wet-Cat-Food-01.jpg?v=1755756300",
+        "variant_ids": [
+          43953673011336
+        ]
+      },
+      {
+        "id": 34100607778952,
+        "product_id": 6660848713864,
+        "position": 10,
+        "created_at": "2024-04-05T23:31:50+11:00",
+        "updated_at": "2025-08-21T16:05:00+10:00",
+        "alt": null,
+        "width": 1200,
+        "height": 1200,
+        "src": "https://cdn.shopify.com/s/files/1/0376/6478/4520/files/100000023153-royal-canin-indoor-7-adult-gravy-wet-cat-food-2.jpg?v=1755756300",
+        "variant_ids": []
+      },
+      {
+        "id": 34100608729224,
+        "product_id": 6660848713864,
+        "position": 11,
+        "created_at": "2024-04-05T23:32:00+11:00",
+        "updated_at": "2025-08-21T16:05:00+10:00",
+        "alt": null,
+        "width": 1200,
+        "height": 1200,
+        "src": "https://cdn.shopify.com/s/files/1/0376/6478/4520/files/100000023153-royal-canin-indoor-7-adult-gravy-wet-cat-food-3.jpg?v=1755756300",
+        "variant_ids": []
+      },
+      {
+        "id": 34100584087688,
+        "product_id": 6660848713864,
+        "position": 12,
+        "created_at": "2024-04-05T23:26:55+11:00",
+        "updated_at": "2025-08-21T16:05:00+10:00",
+        "alt": null,
+        "width": 1080,
+        "height": 1080,
+        "src": "https://cdn.shopify.com/s/files/1/0376/6478/4520/files/100000023153-royal-canin-indoor-7-adult-gravy-wet-cat-food-4.jpg?v=1755756300",
+        "variant_ids": []
+      },
+      {
+        "id": 34100584677512,
+        "product_id": 6660848713864,
+        "position": 13,
+        "created_at": "2024-04-05T23:27:02+11:00",
+        "updated_at": "2025-08-21T16:05:00+10:00",
+        "alt": null,
+        "width": 1200,
+        "height": 1200,
+        "src": "https://cdn.shopify.com/s/files/1/0376/6478/4520/files/100000023153-royal-canin-indoor-7-adult-gravy-wet-cat-food-5.jpg?v=1755756300",
+        "variant_ids": []
+      },
+      {
+        "id": 34100595884168,
+        "product_id": 6660848713864,
+        "position": 14,
+        "created_at": "2024-04-05T23:29:16+11:00",
+        "updated_at": "2025-08-21T16:05:00+10:00",
+        "alt": null,
+        "width": 1200,
+        "height": 1200,
+        "src": "https://cdn.shopify.com/s/files/1/0376/6478/4520/files/100000023153-royal-canin-indoor-7-adult-gravy-wet-cat-food-6.jpg?v=1755756300",
+        "variant_ids": []
+      },
+      {
+        "id": 34100580548744,
+        "product_id": 6660848713864,
+        "position": 15,
+        "created_at": "2024-04-05T23:26:14+11:00",
+        "updated_at": "2025-08-21T16:05:00+10:00",
+        "alt": null,
+        "width": 1200,
+        "height": 1200,
+        "src": "https://cdn.shopify.com/s/files/1/0376/6478/4520/files/100000023153-royal-canin-indoor-7-adult-gravy-wet-cat-food-7.jpg?v=1755756300",
+        "variant_ids": []
+      }
+    ],
+    "image": {
+      "id": 30163691045000,
+      "product_id": 6660848713864,
+      "position": 1,
+      "created_at": "2022-06-04T19:46:08+10:00",
+      "updated_at": "2025-08-21T16:05:00+10:00",
+      "alt": "Royal Canin Indoor 7+ Adult Gravy Wet Cat Food 85g (100000023153) [default_color]",
+      "width": 1200,
+      "height": 1200,
+      "src": "https://cdn.shopify.com/s/files/1/0376/6478/4520/products/100000023153-royal-canin-indoor-7-plus-adult-gravy-wet-cat-food-1_eedfc8b9-a28e-496e-8943-3ea1769b4b87.jpg?v=1755756300",
+      "variant_ids": []
+    }
+  }
+}
